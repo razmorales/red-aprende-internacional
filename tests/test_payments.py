@@ -43,6 +43,13 @@ class PaymentTests(unittest.TestCase):
         return enrollments.offer(self.db, A, self.course['id'],
                                  clock=lambda: at)[0]['available']
 
+    def test_payment_one_microsecond_before_expiration(self):
+        at = START + timedelta(minutes=30) - timedelta(microseconds=1)
+        result = self.respond(at=at)
+        self.assertEqual(result['enrollment']['status'], 'confirmed')
+        self.assertEqual(result['payment']['status'], 'approved')
+        self.assertEqual(self.available(at), 0)
+
     def test_approval_confirms_same_seat(self):
         at = START + timedelta(minutes=29, seconds=59)
         result = self.respond(at=at)
@@ -78,7 +85,7 @@ class PaymentTests(unittest.TestCase):
         self.assertEqual(self.db.execute(
             "SELECT COUNT(*) FROM enrollments WHERE status='confirmed'").fetchone()[0], 0)
 
-    def test_exact_boundary_provisional(self):
+    def test_exact_boundary_confirmed(self):
         at = START + timedelta(minutes=30)
         result = self.respond(at=at)
         self.assertEqual(result['payment']['status'], 'approved_late')

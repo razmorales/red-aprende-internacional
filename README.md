@@ -58,3 +58,7 @@ Se preparó un módulo local de configuración y publicación de cursos con Pyth
 Se utilizó ChatGPT (OpenAI) como apoyo para preparar entrevistas, redactar y revisar documentación y organizar esta publicación. La declaración de uso de IA de la entrega académica está incluida en su PDF. El equipo es responsable de revisar las futuras contribuciones antes de integrarlas.
 
 La copia pública del PDF omite la imagen de la firma manuscrita del líder. La entrega académica original conserva su firma.
+
+## Integración del 28 de noviembre
+
+Cursos, grupos, inscripciones y pagos están conectados en la rama de desarrollo. [Estado y pruebas de integración](docs/Integracion_2026-11-28.md).

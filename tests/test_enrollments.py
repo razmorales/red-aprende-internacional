@@ -102,7 +102,7 @@ class EnrollmentTests(unittest.TestCase):
         self.assertEqual(old['payment']['status'], 'expired')
         self.assertNotEqual(old['payment']['id'], second['payment']['id'])
 
-    def test_duplicate_active_reservation_provisional(self):
+    def test_duplicate_active_reservation_confirmed(self):
         enrollments.set_capacity(self.db, ADMIN, self.group['id'], 2, clock=lambda: START)
         self.reserve()
         with self.assertRaises(enrollments.EnrollmentError):

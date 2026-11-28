@@ -37,7 +37,7 @@ Las 35 pruebas incluyen 10 de cursos y 25 de nuestra aportación. Tras añadir R
 | RF-003 / DAT-005 | test_reservation_and_payment_snapshot | Reserva e intento de pago vinculados, plazo de 30 min | OK |
 | RF-004 / CP-004 | test_concurrent_last_seat y escenario Ultimo cupo concurrente | Una reserva y un rechazo, sin sobrecupo; tras aprobación, una confirmada | OK / PASS |
 | RF-004 | test_full_group_alternatives_only_same_course | No crear reserva; mostrar otros grupos disponibles del mismo curso | OK |
-| RF-004 | test_expiration_at_boundary_and_reallocation | Una reserva vencida libera lugar | OK / PASS; frontera exacta provisional |
+| RF-004 | test_expiration_at_boundary_and_reallocation | Una reserva vencida libera lugar | OK / PASS; frontera exacta confirmada |
 | RF-003 / RF-004 | test_rejection_releases_seat_and_allows_new_attempt | Pago rechazado no confirma y libera lugar | OK / PASS |
 | RF-003 / RF-004 | test_late_approval_after_reallocation | Pago tardío registrado, sin confirmar ni quitar el cupo reasignado | OK / PASS |
 | DAT-006 / CP-006 | test_payment_snapshot_and_two_profiles y demostración Moneda e importe en dos perfiles | Mismo identificador, importe y moneda antes y después del pago | OK / PASS; consultas de funciones, no pantallas |
@@ -79,7 +79,7 @@ Confirmados por el acta 1.1 (FUE-007): grupos por sede, sin lista de espera; res
 
 Propuestas técnicas del equipo: IDs UUID, fechas UTC con zona, importe en unidades monetarias menores (entero), sedes CDMX/BOG/MAD, países MX/CO/ES, estados internos en inglés, transacciones SQLite BEGIN IMMEDIATE, auditoría en la misma transacción. Precio de 45.50 EUR solo como dato ficticio de esta demostración. La cifra no es una tarifa real ni una exigencia de la clienta.
 
-Pendientes de confirmación en el hilo del 26 de noviembre: vencimiento exactamente al cumplir 30 min (implementado provisionalmente como vencido); bloqueo de segunda solicitud con reserva vigente o inscripción confirmada; precisión sobre conteo de reservas vigentes junto a confirmadas (ya implementada conforme al SRS trabajado, pendiente de respuesta explícita al nuevo hilo). No atribuir esas respuestas a la clienta.
+Confirmado por Verónica el 27 de noviembre: la reserva vence exactamente a los 30 minutos; una persona solo puede tener una reserva vigente o inscripción confirmada por grupo; la disponibilidad resta reservas vigentes y confirmaciones. Fuente: https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1795822287526159
 
 ## Contrato provisional para integración
 

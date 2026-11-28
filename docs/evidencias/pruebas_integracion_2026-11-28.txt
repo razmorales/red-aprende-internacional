@@ -1,0 +1,45 @@
+test_create_persists_after_reopening (test_courses.CourseTests.test_create_persists_after_reopening) ... ok
+test_draft_update_records_before_and_after (test_courses.CourseTests.test_draft_update_records_before_and_after) ... ok
+test_enrollment_failure_rolls_back_criteria_lock (test_courses.CourseTests.test_enrollment_failure_rolls_back_criteria_lock) ... ok
+test_inactive_user_is_denied (test_courses.CourseTests.test_inactive_user_is_denied) ... ok
+test_invalid_values_do_not_write (test_courses.CourseTests.test_invalid_values_do_not_write) ... ok
+test_locked_update_rejected_without_mutation (test_courses.CourseTests.test_locked_update_rejected_without_mutation) ... ok
+test_publish_is_idempotent_and_visible (test_courses.CourseTests.test_publish_is_idempotent_and_visible) ... ok
+test_published_criteria_editable_before_enrollment (test_courses.CourseTests.test_published_criteria_editable_before_enrollment) ... ok
+test_unauthorized_create_does_not_write (test_courses.CourseTests.test_unauthorized_create_does_not_write) ... ok
+test_unknown_course_does_not_add_events (test_courses.CourseTests.test_unknown_course_does_not_add_events) ... ok
+test_atomic_rollback_on_payment_creation_failure (test_enrollments.EnrollmentTests.test_atomic_rollback_on_payment_creation_failure) ... ok
+test_capacity_cannot_drop_below_occupied (test_enrollments.EnrollmentTests.test_capacity_cannot_drop_below_occupied) ... ok
+test_concurrent_last_seat (test_enrollments.EnrollmentTests.test_concurrent_last_seat) ... ok
+test_duplicate_active_reservation_confirmed (test_enrollments.EnrollmentTests.test_duplicate_active_reservation_confirmed) ... ok
+test_expiration_at_boundary_and_reallocation (test_enrollments.EnrollmentTests.test_expiration_at_boundary_and_reallocation) ... ok
+test_full_group_alternatives_only_same_course (test_enrollments.EnrollmentTests.test_full_group_alternatives_only_same_course) ... ok
+test_reservation_and_payment_snapshot (test_enrollments.EnrollmentTests.test_reservation_and_payment_snapshot) ... ok
+test_scoped_read_and_cancel (test_enrollments.EnrollmentTests.test_scoped_read_and_cancel) ... ok
+test_course_site_and_currency_visible (test_group_catalog.CatalogTests.test_course_site_and_currency_visible) ... ok
+test_empty_filter_and_no_mutation (test_group_catalog.CatalogTests.test_empty_filter_and_no_mutation) ... ok
+test_read_only_and_updated_capacity (test_group_catalog.CatalogTests.test_read_only_and_updated_capacity) ... ok
+test_scoped_catalog (test_group_catalog.CatalogTests.test_scoped_catalog) ... ok
+test_draft_course_cannot_create_group (test_groups.GroupTests.test_draft_course_cannot_create_group) ... ok
+test_foreign_country_cannot_create (test_groups.GroupTests.test_foreign_country_cannot_create) ... ok
+test_invalid_site_and_disabled_teacher (test_groups.GroupTests.test_invalid_site_and_disabled_teacher) ... ok
+test_open_requires_price_and_locks_course (test_groups.GroupTests.test_open_requires_price_and_locks_course) ... ok
+test_open_rolls_back_on_audit_failure (test_groups.GroupTests.test_open_rolls_back_on_audit_failure) ... ok
+test_price_only_director_and_valid_amount (test_groups.GroupTests.test_price_only_director_and_valid_amount) ... ok
+test_scoped_visibility_and_foreign_open (test_groups.GroupTests.test_scoped_visibility_and_foreign_open) ... ok
+test_three_sites_currency_and_timezone (test_groups.GroupTests.test_three_sites_currency_and_timezone) ... ok
+test_approval_confirms_same_seat (test_payments.PaymentTests.test_approval_confirms_same_seat) ... ok
+test_cancel_confirmed_preserves_original_payment (test_payments.PaymentTests.test_cancel_confirmed_preserves_original_payment) ... ok
+test_exact_boundary_confirmed (test_payments.PaymentTests.test_exact_boundary_confirmed) ... ok
+test_idempotent_response_and_conflicting_response (test_payments.PaymentTests.test_idempotent_response_and_conflicting_response) ... ok
+test_late_approval_after_reallocation (test_payments.PaymentTests.test_late_approval_after_reallocation) ... ok
+test_payment_and_confirmation_rollback_together (test_payments.PaymentTests.test_payment_and_confirmation_rollback_together) ... ok
+test_payment_one_microsecond_before_expiration (test_payments.PaymentTests.test_payment_one_microsecond_before_expiration) ... ok
+test_payment_snapshot_and_two_profiles (test_payments.PaymentTests.test_payment_snapshot_and_two_profiles) ... ok
+test_rejection_releases_seat_and_allows_new_attempt (test_payments.PaymentTests.test_rejection_releases_seat_and_allows_new_attempt) ... ok
+test_unauthorized_payment_access (test_payments.PaymentTests.test_unauthorized_payment_access) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 2.673s
+
+OK

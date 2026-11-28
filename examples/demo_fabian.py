@@ -39,7 +39,7 @@ def run(path):
                                'Reloj inyectado en las pruebas de vencimiento; no se espera 30 minutos reales.',
                                'Sin autenticación ni interfaz definitiva; tiempos de funciones locales, no de pantalla.',
                                'Precio de 45.50 EUR elegido como dato ficticio.',
-                               'Vencimiento exacto y bloqueo de duplicados: propuestas pendientes.'],
+                               'Reglas de vencimiento y duplicados confirmadas por Verónica el 27 de noviembre.'],
                   scenarios=[])
     try:
         course = courses.create(db, DIRECTOR, DATA)

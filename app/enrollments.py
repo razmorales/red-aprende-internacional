@@ -176,7 +176,7 @@ def reserve(db, actor, group_id, *, clock=None):
             student_id=? AND (status='confirmed' OR (status='reserved' AND expires_at>?))""",
             (group_id, actor['id'], at)).fetchone()
         if duplicate:
-            # Propuesta pendiente de confirmación de la clienta.
+            # Regla confirmada por Verónica el 27 de noviembre de 2026.
             raise EnrollmentError('Ya existe una reserva vigente o inscripción confirmada.')
         if _occupied(db, group_id, at) >= group['capacity']:
             full = FullGroup([g for g in _offer(db, group['course_id'], at, group_id)
