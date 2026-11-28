@@ -62,3 +62,8 @@ La copia pública del PDF omite la imagen de la firma manuscrita del líder. La 
 ## Integración del 28 de noviembre
 
 Cursos, grupos, inscripciones y pagos están conectados en la rama de desarrollo. [Estado y pruebas de integración](docs/Integracion_2026-11-28.md).
+
+### Revisión con la clienta
+
+- [Informe del avance del 28 de noviembre](docs/Avance_revision_cliente_2026-11-28.pdf). Estado real, resultados esperados y observados, instrucciones y límites.
+- [Aclaraciones incorporadas al SRS](docs/Actualizacion_SRS_2026-11-28.md). Cinco reglas confirmadas por Verónica el 27 de noviembre.
