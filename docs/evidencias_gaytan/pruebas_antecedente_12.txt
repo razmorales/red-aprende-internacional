@@ -1,0 +1,17 @@
+test_enlace_requiere_autorizacion_de_servidor (test_schedules.InternationalScheduleTests.test_enlace_requiere_autorizacion_de_servidor) ... ok
+test_hora_madrid_ambigua_en_dst (test_schedules.InternationalScheduleTests.test_hora_madrid_ambigua_en_dst) ... ok
+test_hora_madrid_inexistente_en_dst (test_schedules.InternationalScheduleTests.test_hora_madrid_inexistente_en_dst) ... ok
+test_madrid_cambia_en_primavera (test_schedules.InternationalScheduleTests.test_madrid_cambia_en_primavera) ... ok
+test_mismo_instante_mexico_bogota_madrid (test_schedules.InternationalScheduleTests.test_mismo_instante_mexico_bogota_madrid) ... ok
+test_otro_grupo_madrid_convierte_mexico (test_schedules.InternationalScheduleTests.test_otro_grupo_madrid_convierte_mexico) ... ok
+test_rechaza_duracion_y_hora_con_offset (test_schedules.InternationalScheduleTests.test_rechaza_duracion_y_hora_con_offset) ... ok
+test_rechaza_url_insegura (test_schedules.InternationalScheduleTests.test_rechaza_url_insegura) ... ok
+test_rechaza_zona_inexistente (test_schedules.InternationalScheduleTests.test_rechaza_zona_inexistente) ... ok
+test_reprogramada_conserva_referencia (test_schedules.InternationalScheduleTests.test_reprogramada_conserva_referencia) ... ok
+test_reprogramada_sin_doble_id (test_schedules.InternationalScheduleTests.test_reprogramada_sin_doble_id) ... ok
+test_sesion_cancelada_oculta_enlace (test_schedules.InternationalScheduleTests.test_sesion_cancelada_oculta_enlace) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK

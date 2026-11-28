@@ -1,0 +1,101 @@
+
+import streamlit as st
+from datetime import datetime, date, time
+from app.interfaces import mostrar_sesiones
+from app.estilos import aplicar_estilos
+from app.recorrido import mostrar_recorrido
+from app.horarios import obtener_horarios
+
+st.set_page_config(
+    page_title="Red Aprende Internacional",
+    page_icon="🌐",
+    layout="wide"
+)
+
+aplicar_estilos()
+
+with st.sidebar:
+    st.title("🌐 RAI")
+    st.write("Red Aprende Internacional")
+
+    st.divider()
+
+    pagina = st.radio(
+        "Menú de navegación",
+        [
+            "Inicio",
+            "Cursos",
+            "Grupos",
+            "Inscripciones",
+            "Sesiones",
+            "Sesiones vinculadas",
+            "Académico",
+            "Constancias"
+        ]
+    )
+
+    st.divider()
+    st.caption("Equipo III | 502-B")
+    st.caption("Ingeniería de Software")
+
+
+if pagina == "Inicio":
+
+    st.markdown("""
+        <div class="encabezado">
+            <h2 style="color:white!important;">
+                Red Aprende Internacional
+            </h2>
+            <p>Plataforma de gestión de capacitación</p>
+            México · Colombia · España
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.info("Entorno de desarrollo. Datos demostrativos.")
+
+    st.subheader("Sedes internacionales")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown("""
+        <div class="tarjeta">
+            🇲🇽 <b>México</b>
+            <p>Ciudad de México</p>
+            America/Mexico_City
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="tarjeta">
+            🇨🇴 <b>Colombia</b>
+            <p>Bogotá</p>
+            America/Bogota
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col3:
+        st.markdown("""
+        <div class="tarjeta">
+            🇪🇸 <b>España</b>
+            <p>Madrid</p>
+            Europe/Madrid
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.divider()
+
+    st.subheader("Recorrido del estudiante")
+
+    st.write(
+        "Cursos → Grupos → Inscripción → Pago simulado "
+        "→ Sesiones → Evaluación → Constancia"
+    )
+
+elif pagina == "Sesiones":
+
+    mostrar_sesiones()
+
+else:
+    mostrar_recorrido(pagina)

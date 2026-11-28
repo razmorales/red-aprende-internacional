@@ -1,0 +1,9 @@
+Fuente: Gaytan_Interfaces_Entrega_Organizada.zip, copia extraída.
+Comando: python -m unittest discover -s tests -v
+Fecha: 28/11/2026
+Horarios: 11/11
+Sesiones: 11/11
+Recorrido: 4/4
+Ran 26 tests in 0.079s
+OK
+Alcance: pruebas de la copia individual. No acredita validación del develop actual, interfaz gráfica ni módulo académico.

@@ -1,0 +1,5 @@
+Aporte de José Ángel — Ejecución local el 27/11/2026
+Comando: python -m unittest discover -s tests -v
+Resultado: 12 pruebas ejecutadas; 12 aprobadas; 0 fallidas; 0 errores.
+Alcance: módulo app/schedules.py. No incluye integración, UI en navegador,
+permisos auténticos, asistencia real ni aceptación de la clienta.
