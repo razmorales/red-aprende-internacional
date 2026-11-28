@@ -4,7 +4,7 @@ Sistema de gestión de capacitación para una red con sedes piloto en Ciudad de 
 
 ## Estado del proyecto
 
-Se completó la etapa de descubrimiento y acuerdo del segundo parcial. El alcance fue aceptado por la clienta con las precisiones incorporadas en el acta 1.1. El repositorio contiene la documentación inicial y las pantallas del prototipo. La implementación y la ejecución de las pruebas quedan pendientes.
+Se completó la etapa de descubrimiento y acuerdo del segundo parcial. El alcance fue aceptado por la clienta con las precisiones incorporadas en el acta 1.1. En develop están integrados cursos, grupos, reservas, pagos simulados, interfaces Streamlit y sesiones con horarios internacionales. La autenticación y el recorrido académico siguen pendientes. El detalle de las comprobaciones está en el informe de integración de Gaytán.
 
 ## Documentación
 
@@ -51,7 +51,7 @@ Las cinco métricas seleccionadas son tiempo de respuesta, tiempo de corrección
 
 ## Desarrollo
 
-Se preparó un módulo local de configuración y publicación de cursos con Python y SQLite como propuesta técnica pendiente de acuerdo del equipo. Las instrucciones, resultados reales de pruebas y límites de integración están en [Avance de Raziel](docs/Avance_Raziel.md). La aplicación web y los escenarios completos de la clienta siguen pendientes.
+La aplicación de demostración usa Python, SQLite y Streamlit. Se ejecuta localmente con identidades ficticias; todavía no es un servicio autenticado. Consulta [las instrucciones de interfaces](docs/LEEME_GAYTAN.md) y [la integración de Gaytán](docs/Integracion_Gaytan_2026-11-28.md). El recorrido académico y la revisión con la clienta siguen pendientes.
 
 ## Uso de IA
 
@@ -67,3 +67,7 @@ Cursos, grupos, inscripciones y pagos están conectados en la rama de desarrollo
 
 - [Informe del avance del 28 de noviembre](docs/Avance_revision_cliente_2026-11-28.pdf). Estado real, resultados esperados y observados, instrucciones y límites.
 - [Aclaraciones incorporadas al SRS](docs/Actualizacion_SRS_2026-11-28.md). Cinco reglas confirmadas por Verónica el 27 de noviembre.
+
+### Interfaces y sesiones integradas
+
+[Resultados de integración de Gaytán](docs/Integracion_Gaytan_2026-11-28.md): 67 pruebas actuales aprobadas, incluida una prueba de pantallas del recorrido parcial, y 12 pruebas históricas ejecutadas por separado.

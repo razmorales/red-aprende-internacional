@@ -21,3 +21,9 @@ Thumbs.db
 *.sqlite3
 *.sqlite3-*
 __pycache__/
+
+# Entorno local de Streamlit
+.venv/
+*.pyc
+*.pyo
+.streamlit/secrets.toml
