@@ -1,5 +1,7 @@
 # Índice de documentación
 
+- [Revisión escrita solicitada por Verónica: ocho casos y estado del recorrido](avance/Revision_escrita_Veronica_2026-11-29.pdf). Repetición del 29/11: ocho escenarios conformes y 96 pruebas de la suite aprobadas.
+
 ## Vigente para revisión
 
 - [Avance actual en PDF](avance/502_B_3_Avance.pdf), copia pública sin firma manuscrita. Consolida cuatro tareas y cinco fichas de calidad; aceptación de la clienta pendiente.

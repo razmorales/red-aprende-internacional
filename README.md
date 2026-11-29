@@ -2,6 +2,8 @@
 
 Proyecto de Ingeniería de Software de la Universidad Tecnológica de la Mixteca, grupo 502-B, equipo III. Piloto de capacitación con sedes en Ciudad de México, Bogotá y Madrid.
 
+- [Revisión escrita solicitada por Verónica: ocho casos y estado del recorrido](docs/avance/Revision_escrita_Veronica_2026-11-29.pdf). Repetición del 29/11: ocho escenarios conformes y 96 pruebas de la suite aprobadas.
+
 ## Avance para revisión
 
 La versión integrada reúne las aportaciones de los cuatro integrantes: cursos, grupos, inscripciones, reservas, pagos simulados, interfaces, sesiones, acceso por cuenta, asistencia, evaluación, cierre y constancias.
