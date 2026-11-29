@@ -1,0 +1,6 @@
+metrica,responsable,meta_interna,resultado_obtenido,evidencia,estado
+Tiempo de respuesta,Fabián,"P95 <=1000 ms;20 usuarios;100 cursos;300 grupos;3000 inscripciones","Fabián reportó P95 cursos 85.439 ms e inscripción 408.251 ms; repetir con autenticación e interfaz",docs/evidencias/evidencia_carga_fabian.json,Medición previa de módulos
+Tiempo de corrección de fallos de seguridad,Luis Antonio,<=48 horas,No calculable sin incidentes con registro y verificación,,Sin casos registrados
+Defectos por gravedad,Fabián,Cero críticos y mayores abiertos,Pendiente consolidación del equipo,,Pendiente
+Pruebas de aceptación,Luis Antonio,100 por ciento aprobadas,93 de 93 pruebas automatizadas de la rama; alcance completo de aceptación pendiente,docs/evidencias/pruebas_arteaga.txt,Ejecutada en entorno local
+Satisfacción de la cliente,Raziel,>=4 de 5,Pendiente respuesta de revisión,,Pendiente

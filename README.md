@@ -4,7 +4,7 @@ Sistema de gestión de capacitación para una red con sedes piloto en Ciudad de 
 
 ## Estado del proyecto
 
-Se completó la etapa de descubrimiento y acuerdo del segundo parcial. El alcance fue aceptado por la clienta con las precisiones incorporadas en el acta 1.1. En develop están integrados cursos, grupos, reservas, pagos simulados, interfaces Streamlit y sesiones con horarios internacionales. La autenticación y el recorrido académico siguen pendientes. El detalle de las comprobaciones está en el informe de integración de Gaytán.
+Se completó la etapa de descubrimiento y acuerdo del segundo parcial. El alcance fue aceptado por la clienta con las precisiones incorporadas en el acta 1.1. En develop están integrados cursos, grupos, reservas, pagos simulados, interfaces Streamlit y sesiones con horarios internacionales. La rama de Arteaga agrega autenticación y recorrido académico con pruebas locales. La publicación e integración de esos cambios están pendientes. El detalle de las comprobaciones está en el informe de integración de Gaytán.
 
 ## Documentación
 
@@ -51,7 +51,7 @@ Las cinco métricas seleccionadas son tiempo de respuesta, tiempo de corrección
 
 ## Desarrollo
 
-La aplicación de demostración usa Python, SQLite y Streamlit. Se ejecuta localmente con identidades ficticias; todavía no es un servicio autenticado. Consulta [las instrucciones de interfaces](docs/LEEME_GAYTAN.md) y [la integración de Gaytán](docs/Integracion_Gaytan_2026-11-28.md). El recorrido académico y la revisión con la clienta siguen pendientes.
+La aplicación de demostración usa Python, SQLite y Streamlit. En la rama de Arteaga se ejecuta localmente con cuentas ficticias autenticadas. Consulta [las instrucciones de interfaces](docs/LEEME_GAYTAN.md) y [la integración de Gaytán](docs/Integracion_Gaytan_2026-11-28.md). El recorrido académico y la revisión con la clienta siguen pendientes.
 
 ## Uso de IA
 
@@ -71,3 +71,16 @@ Cursos, grupos, inscripciones y pagos están conectados en la rama de desarrollo
 ### Interfaces y sesiones integradas
 
 [Resultados de integración de Gaytán](docs/Integracion_Gaytan_2026-11-28.md): 67 pruebas actuales aprobadas, incluida una prueba de pantallas del recorrido parcial, y 12 pruebas históricas ejecutadas por separado.
+
+## Acceso y módulo académico de Arteaga
+
+Consulta [las instrucciones de ejecución y demostración](docs/LEEME_ARTEAGA.md), [los requisitos y su trazabilidad](docs/SRS_ARTEAGA.md), [las actividades y pendientes](docs/ACTIVIDADES_ARTEAGA.md) y [el registro de pruebas](docs/evidencias/pruebas_arteaga.txt).
+
+```bash
+python -m pip install -r requirements.txt
+python -m examples.setup_arteaga
+python -m streamlit run interfaz.py
+python -m unittest discover -s tests -v
+```
+
+El aprovisionamiento solicita una contraseña local para las cuentas nuevas. El seguimiento de las cinco métricas se encuentra en [el registro de métricas](docs/metricas_arteaga.csv).
