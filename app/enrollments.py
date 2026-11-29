@@ -1,5 +1,7 @@
 """Reservas e inscripciones. Identidad y reloj controlados por el servidor."""
 import json
+import sqlite3
+from time import monotonic, sleep
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 from app import groups
@@ -158,6 +160,29 @@ def offer(db, actor, course_id, *, clock=None):
     return _offer(db, course_id, stamp(instant(clock)))
 
 
+def _begin_reservation(db):
+    """Reintentos acotados solo al adquirir el bloqueo; no repetir escrituras."""
+    start = monotonic()
+    timeout = db.execute('PRAGMA busy_timeout').fetchone()[0]
+    deadline = start + timeout / 1000
+    try:
+        while True:
+            remaining = max(0, int((deadline - monotonic()) * 1000))
+            db.execute(f'PRAGMA busy_timeout={min(20, remaining)}')
+            try:
+                db.execute('BEGIN IMMEDIATE')
+                return
+            except sqlite3.OperationalError as exc:
+                code = getattr(exc, 'sqlite_errorcode', 0) or 0
+                remaining_seconds = deadline - monotonic()
+                if ((code & 255) != sqlite3.SQLITE_BUSY
+                        or db.in_transaction or remaining_seconds <= 0):
+                    raise
+                sleep(min(.002, remaining_seconds))
+    finally:
+        db.execute(f'PRAGMA busy_timeout={timeout}')
+
+
 def reserve(db, actor, group_id, *, clock=None):
     """Comprobar y ocupar el cupo en una única transacción SQLite."""
     groups.identity(actor)
@@ -165,7 +190,7 @@ def reserve(db, actor, group_id, *, clock=None):
         raise PermissionError('Solo el estudiante solicita su inscripción.')
     full = None
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        _begin_reservation(db)
         if db.execute("SELECT 1 FROM users WHERE id=? AND role='student' AND active=1",
                       (actor['id'],)).fetchone() is None:
             raise PermissionError('Se requiere un estudiante existente y activo.')
