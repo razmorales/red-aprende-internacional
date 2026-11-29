@@ -1,5 +1,7 @@
 # Descarga PDF y directorio de estudiantes y habilitaciones
 
+> Corte vigente: [integración del PR #6, 143 pruebas aprobadas](INTEGRACION_PR6_2026-11-29.md). El directorio, las habilitaciones por curso y la descarga PDF ya están conectados. Siguen por confirmar quién mantiene las habilitaciones, qué ocurre con los grupos existentes al revocar la habilitación de su docente y la revisión del diseño de constancia por Verónica.
+
 ## Base y alcance
 
 Incremento preparado desde `develop` actualizado, commit `5d8dd8f8d0994bcea13020b5df6560123e2931ee`. Se conserva la rama personal `feature/luis-antonio-acceso-constancias` para proponer integración mediante PR.
@@ -33,7 +35,7 @@ teacher_is_enabled = lambda cid, tid: user_directory.teacher_is_enabled(db, cid,
 
 `list_active_students` es una búsqueda de participantes potenciales, incluso si residen en otro país. No concede permiso para modificar sus inscripciones. `require_active_student` rechaza cuenta inexistente, inactiva o de otro perfil. Fabián debe aplicar esta validación donde admita seleccionar estudiantes por identificador. Los flujos actuales de estudiante autenticado mantienen su validación de sesión.
 
-El nuevo registro es persistente. La variable provisional `RAI_TEACHER_COURSES` de la rama de Gaytán no se importa automáticamente ni reemplaza el registro: hay que registrar las habilitaciones acordadas. Al integrar su pantalla de grupos, cambiar su consulta por `list_enabled_teachers(db, actor, course_id)` y su callback por `teacher_is_enabled`. La prueba `test_group_callback_rejects_active_without_grant_then_accepts_granted` verifica el contrato real con `groups.create`. Conectar esta consulta con la pantalla de grupos de Gaytán sigue pendiente de integración conjunta.
+La pantalla de grupos consulta el registro persistente compartido en SQLite. El módulo de reservas valida que el estudiante exista, esté activo y tenga el perfil de estudiante.
 
 El renderizador `render_pdf` es interno y solo representa un registro ya emitido. Las pantallas deben usar `download_for_session` para descargar y no invocar el renderizador con datos recibidos del cliente. La descarga diferida abre su propia conexión; no conserva la conexión SQLite cerrada del render de Streamlit.
 
@@ -46,7 +48,7 @@ python -m streamlit run interfaz.py --server.address 127.0.0.1
 python -m unittest discover -s tests -v
 ```
 
-Entorno observado: Python 3.12.14, SQLite 3.53.1, Streamlit 1.67.0, ReportLab 4.4.9 y pypdf 6.21.4. El corte inicial de develop tenía 96 pruebas aprobadas. Este incremento tiene 114 pruebas ejecutadas y aprobadas, sin fallidas ni omitidas. No se suman ambos cortes.
+Entorno observado: Python 3.12.14, SQLite 3.53.1, Streamlit 1.67.0, ReportLab 4.4.9 y pypdf 6.21.4. El corte inicial de develop tenía 96 pruebas aprobadas. El corte histórico de este incremento registró 114 pruebas ejecutadas y aprobadas, sin fallidas ni omitidas. No se suman ambos cortes.
 
 Evidencia completa en `docs/evidencias/arteaga_pdf/pruebas_pdf_directorio_2026-11-29.txt`. La muestra `Constancia_PDF_Propuesta.pdf` contiene datos sintéticos con folio `DEMO-PROPUESTA-001`, se generó con el renderizador para revisar el diseño y no representa una emisión académica real. Se inspeccionaron la muestra y el caso de nombre largo renderizados en PNG. Las pruebas del servicio sí parten de una constancia emitida por las reglas académicas.
 
@@ -68,12 +70,12 @@ Evidencia completa en `docs/evidencias/arteaga_pdf/pruebas_pdf_directorio_2026-1
 
 Se amplía RF-LA-003 con descarga PDF y se conserva el cálculo, cierre y emisión definidos por FUE-007/FUE-008. Nuevas fichas propuestas RF-LA-005, DAT-LA-002 y PER-LA-001 se incluyen en `SRS_ARTEAGA.md` con criterios y pruebas. La habilitación se distingue de la cuenta activa; no se supone que una asignación previa demuestre una habilitación formal.
 
-Quedan pendientes la revisión cruzada, revisión del diseño por Verónica, validación de quién mantiene las habilitaciones, adaptación de la pantalla de grupos de Gaytán al registro persistente y aplicación por Fabián de la consulta/validación en sus entradas administrativas. Revocar una habilitación afecta la elegibilidad del callback; la política de sustitución del docente de un grupo ya existente requiere acuerdo y no se inventa en este incremento.
+Las confirmaciones pendientes se indican al inicio de este documento.
 
 ## Uso de IA
 
-Se utilizó ChatGPT (OpenAI) para revisar develop y la propuesta de Gaytán, generar y revisar código y pruebas, ejecutar las comprobaciones y redactar documentación. Se reutilizó el diseño de Gaytán como base identificada, sin atribuirle una coordinación o aceptación que no se haya registrado. La revisión del integrante, del equipo y de Verónica queda pendiente de registro.
+Se utilizó ChatGPT (OpenAI) para revisar develop y la propuesta de Gaytán, generar y revisar código y pruebas, ejecutar las comprobaciones y redactar documentación. Se reutilizó el diseño de Gaytán como base identificada, sin atribuirle una coordinación o aceptación que no se haya registrado. La revisión del diseño por Verónica sigue pendiente.
 
 ## Corte posterior de integración conjunta
 
-La conexión que el corte de 114 pruebas señalaba como pendiente quedó implementada y probada con la pantalla del PR #3 y las correcciones de Fabián. La consulta de grupos usa el registro persistente compartido, y reservas comprueba estudiantes existentes activos antes de modificar datos. Se unificaron ambos formatos históricos de habilitación. El corte integrado tiene 138 pruebas aprobadas. Véase `INTEGRACION_ARTEAGA_PR3_FABIAN_2026-11-29.md` para fuentes, migración, evidencia y pendientes de revisión.
+La conexión que el corte de 114 pruebas señalaba como pendiente quedó implementada y probada con la pantalla del PR #3 y las correcciones de Fabián. La consulta de grupos usa el registro persistente compartido, y reservas comprueba estudiantes existentes activos antes de modificar datos. Se unificaron ambos formatos históricos de habilitación. El corte histórico de integración registró 138 pruebas aprobadas. Véase `INTEGRACION_ARTEAGA_PR3_FABIAN_2026-11-29.md` para fuentes, migración, evidencia y pendientes de revisión.

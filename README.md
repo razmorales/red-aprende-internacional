@@ -74,7 +74,9 @@ Las pruebas usan datos ficticios y bases temporales. Los registros de 39, 40, 67
 - Precio ficticio fijo por grupo y moneda de sede: MXN, COP o EUR. Cada intento conserva importe y moneda. No hay conversión ni cobros reales.
 - Los permisos se verifican por función, país, sede y asignación.
 
-Pendientes declarados: respuesta de la clienta; quién declara celebrada una sesión; política de incorporación tardía; revisión completa de todas las conexiones de Figma; rendimiento web con login; integridad de estudiante inexistente ante llamadas directas; habilitación docente específica por curso. En la rama de Arteaga, la constancia vigente se descarga como PDF con validación al solicitar el archivo. El informe distingue lo observado de lo pendiente y no se presenta como servicio público terminado.
+El equipo ya definió que Administración de Sede declara celebradas las sesiones de su sede y que, para las inscripciones tardías, se cuentan las sesiones celebradas desde la confirmación de la inscripción. Ambas decisiones están pendientes de validación por Verónica.
+
+Pendientes declarados: respuesta de la clienta; revisión completa de todas las conexiones de Figma; rendimiento web con login; confirmar quién mantiene las habilitaciones y qué ocurre con los grupos existentes al revocar la habilitación de su docente; revisión del diseño de constancia por Verónica. La constancia vigente se descarga como PDF con validación al solicitar el archivo. El informe distingue lo observado de lo pendiente y no se presenta como servicio público terminado.
 
 ## Método y calidad
 
@@ -97,11 +99,11 @@ Se utilizó ChatGPT (OpenAI) como apoyo en entrevistas, documentación, generaci
 
 [Resultados, contrato para Fabián/Gaytán y pendientes](docs/ARTEAGA_PDF_DIRECTORIO_2026-11-29.md). Base develop 5d8dd8f. Descarga PDF con revalidación al pulsar, folio idempotente, invalidaciones y sustituciones; directorio mínimo de estudiantes activos y habilitación docente persistente por curso. La pantalla Usuarios y habilitaciones permite consultar y registrar con los permisos propuestos del piloto.
 
-[Registro de 114 pruebas](docs/evidencias/arteaga_pdf/pruebas_pdf_directorio_2026-11-29.txt) y [muestra visual con datos sintéticos](docs/evidencias/arteaga_pdf/Constancia_PDF_Propuesta.pdf). Los resultados anteriores pertenecen a sus respectivos cortes. Diseño y autoridad de mantenimiento de habilitaciones pendientes de revisión.
+[Antecedente de 114 pruebas](docs/evidencias/arteaga_pdf/pruebas_pdf_directorio_2026-11-29.txt) y [muestra visual con datos sintéticos](docs/evidencias/arteaga_pdf/Constancia_PDF_Propuesta.pdf). Los resultados anteriores pertenecen a sus respectivos cortes. Diseño y autoridad de mantenimiento de habilitaciones pendientes de revisión.
 
 ## Integración conjunta de grupos, cuentas y PDF
 
-El PR #4 conecta el trabajo de Gaytán (PR #3) y las correcciones de Fabián con el registro persistente de Arteaga. [Contrato, migración y resultados](docs/INTEGRACION_ARTEAGA_PR3_FABIAN_2026-11-29.md). La pantalla de grupos consulta la base compartida y el backend valida cuentas/habilitaciones. [138 pruebas aprobadas en el corte integrado](docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt). La revisión del equipo y de Verónica sigue pendiente.
+El PR #4 conecta el trabajo de Gaytán (PR #3) y las correcciones de Fabián con el registro persistente de Arteaga. [Contrato, migración y resultados](docs/INTEGRACION_ARTEAGA_PR3_FABIAN_2026-11-29.md). La pantalla de grupos consulta la base compartida y el backend valida cuentas/habilitaciones. [Antecedente de 138 pruebas aprobadas](docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt). La revisión del diseño por Verónica sigue pendiente.
 
 ## Integración más reciente
 
