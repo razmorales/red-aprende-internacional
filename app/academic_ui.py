@@ -1,5 +1,6 @@
 """Pantallas conectadas a identidad del servidor y reglas académicas."""
 from contextlib import closing
+from functools import partial
 from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 from app import academics as a, auth, groups
@@ -121,7 +122,10 @@ def show(st, db, actor, page):
             st.rerun()
         if state['certificate']:
             st.json(state['certificate'])
-            st.download_button('Descargar constancia', json_certificate(state['certificate']), file_name='constancia.txt')
+            from app.recorrido import DB
+            generate = partial(a.download_for_session, DB, st.session_state['login_token'], state['certificate']['id'])
+            st.download_button('Descargar constancia', generate,
+                               file_name='constancia-' + state['certificate']['id'] + '.pdf', mime='application/pdf')
         return
     if actor['role'] == 'teacher':
         with st.form('grade'):
@@ -157,8 +161,3 @@ def save_or_request(db, actor, gid, student, field, value, reason, session_id=No
     if a.closed(db, gid):
         return a.request_correction(db, actor, gid, student, field, value, reason, session_id)
     return a.record(db, actor, gid, student, field, value, session_id, reason)
-
-
-def json_certificate(item):
-    import json
-    return json.dumps(item, ensure_ascii=False, indent=2)

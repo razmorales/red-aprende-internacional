@@ -31,7 +31,9 @@ with st.sidebar:
             "Sesiones",
             "Sesiones vinculadas",
             "Académico",
-            "Constancias"
+            "Constancias",
+            *(["Usuarios y habilitaciones"] if actor["role"] in
+              ("international_director", "country_coordinator", "site_admin") else [])
         ]
     )
 

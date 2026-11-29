@@ -3,7 +3,7 @@ import argparse
 import getpass
 import sqlite3
 from contextlib import closing
-from app import academics, auth, courses, groups
+from app import academics, auth, courses, groups, user_directory
 from app.recorrido import DB
 
 ACCOUNTS = [
@@ -27,11 +27,13 @@ def seed(db, password):
     if found is None:
         found = courses.create(db, director, dict(name='RAI · Piloto Arteaga', description='Datos ficticios del piloto', objectives='Demostrar el recorrido integrado', attendance_min=80, grade_min=70))
         courses.publish(db, director, found['id'])
+    if db.execute('SELECT 1 FROM teacher_courses WHERE course_id=? AND teacher_id=?', (found['id'], 'demo-teacher-ja')).fetchone() is None:
+        user_directory.set_teacher_enabled(db, director, found['id'], 'demo-teacher-ja', True)
     for country, (site, _, _) in groups.SEDES.items():
         coordinator = {'id': 'demo-coord-ja' if country == 'MX' else 'demo-coord-co' if country == 'CO' else 'demo-coord-es', 'role': 'country_coordinator', 'country': country, 'active': True}
         found_group = next((g for g in groups.list_groups(db, director, found['id']) if g['country'] == country), None)
         if found_group is None:
-            found_group = groups.create(db, coordinator, found['id'], 'Piloto '+country, country, site, 'demo-teacher-ja', 10, teacher_is_enabled=lambda cid, tid: bool(db.execute("SELECT 1 FROM users WHERE id=? AND role='teacher' AND active=1", (tid,)).fetchone()))
+            found_group = groups.create(db, coordinator, found['id'], 'Piloto '+country, country, site, 'demo-teacher-ja', 10, teacher_is_enabled=lambda cid, tid: user_directory.teacher_is_enabled(db, cid, tid))
             groups.set_price(db, director, found_group['id'], '350.00')
             groups.open_enrollment(db, coordinator, found_group['id'])
 

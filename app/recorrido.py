@@ -128,6 +128,9 @@ def mostrar_recorrido(pagina, actor=None):
                                 if col.button(label,key=out+p['id']):
                                     m['payments'].respond(db,actor,p['id'],out); st.rerun()
                         if p['status']=='approved_late': st.warning('Aprobación tardía: no confirma la inscripción.')
+            elif pagina == 'Usuarios y habilitaciones':
+                from app.directory_ui import show
+                show(st, db, actor)
             elif pagina in ('Académico','Constancias'):
                 from app.academic_ui import show
                 show(st, db, actor, pagina)
