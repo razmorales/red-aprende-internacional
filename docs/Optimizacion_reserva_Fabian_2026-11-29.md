@@ -20,6 +20,28 @@ Mismo guion de carga: 20 hilos, cinco rondas, 100 cursos, 300 grupos, 3,000 insc
 
 Solo reserve adquiere BEGIN IMMEDIATE mediante esperas de hasta 20 ms y reintentos separados por hasta 2 ms. Se conserva el presupuesto original busy_timeout de la conexión (10 s por defecto), se restaura incluso ante excepciones, y solo se reintenta SQLITE_BUSY antes de iniciar la transacción. No se reintentan INSERT, UPDATE, COMMIT ni otros errores. Se conservan validaciones, reloj posterior a adquirir bloqueo, atomicidad, expiración, duplicados, historial, cupos y configuración de durabilidad. No se cambia WAL ni se reduce carga. El plazo de espera es acotado de forma aproximada por reloj monotónico; el planificador puede añadir latencia. No garantiza equidad ni tiempo máximo de respuesta.
 
-## Verificación pendiente del código definitivo
+## Verificación del código definitivo
 
-Repetir el guion original sin instrumentación en dos bases temporales, conservar JSON, ejecutar suite completa y ocho escenarios RV. Registrar resultados reales antes del PR. El experimento previo cumple la meta, pero no sustituye la medición del código incorporado. Si falla, investigar distribución de esperas y equidad antes de ajustar parámetros o plantear otro motor. No confundir con medición HTTP/UI.
+Commit probado: acf9191a484fa940b9ff8dd9fd00ccd60fe9bbe5, ejecutado por Fabián en Ubuntu. Se mantuvo el guion original, sin instrumentación adicional, con las mismas condiciones y meta.
+
+| Indicador (ms) | Primera ejecución | Segunda ejecución |
+|---|---:|---:|
+| P95 consulta | 99.788 | 99.005 |
+| P95 reserva | 136.350 | 136.596 |
+| Media reserva | 70.602 | 73.298 |
+| Máximo reserva | 148.422 | 148.835 |
+
+Cada ejecución: 100/100 consultas y 100/100 reservas exitosas, cero fallos, cero sobrecupos y consistencia verificada. Ambas cumplen la meta local P95 <= 1,000 ms. Frente al diagnóstico base instrumentado (1,234.764 ms), el P95 de la primera ejecución definitiva disminuyó 88.96%; la comparación tiene la limitación de que el diagnóstico sí incluía instrumentación.
+
+Suite: 143/143 aprobadas en 30.179 s, incluidas las cuatro pruebas nuevas de adquisición, reintento, agotamiento del tiempo de espera y propagación de otros errores. Ocho escenarios RV aprobados por separado. El recorrido E2E mantiene grupo, pagos, elegibilidad y descarga de constancia.
+
+### Evidencias generadas localmente, pendientes de incorporación por Fabián
+
+- docs/evidencias/diagnostico_reserva_base_2026-11-29.json
+- docs/evidencias/diagnostico_reserva_optimizado_2026-11-29.json
+- docs/evidencias/carga_optimizada_2026-11-29.json
+- docs/evidencias/carga_optimizada_2026-11-29_r2.json
+- docs/evidencias/pruebas_optimizacion_2026-11-29.txt
+- docs/evidencias/revision_optimizada_2026-11-29.json
+
+Conclusión: la meta local se cumple en las dos repeticiones definitivas. Se conservan las mediciones históricas fallidas y el experimento WAL como antecedentes. No se declara cumplimiento extremo a extremo HTTP/UI ni garantía de equidad o latencia bajo otras cargas. Pendiente revisión del equipo y fusión del nuevo PR. La actualización del SRS consolidado queda a cargo del líder; no se modifica desde esta rama.
