@@ -35,7 +35,7 @@ Cada ejecución: 100/100 consultas y 100/100 reservas exitosas, cero fallos, cer
 
 Suite: 143/143 aprobadas en 30.179 s, incluidas las cuatro pruebas nuevas de adquisición, reintento, agotamiento del tiempo de espera y propagación de otros errores. Ocho escenarios RV aprobados por separado. El recorrido E2E mantiene grupo, pagos, elegibilidad y descarga de constancia.
 
-### Evidencias generadas localmente, pendientes de incorporación por Fabián
+### Evidencias incorporadas en GitHub (d07f2fe)
 
 - docs/evidencias/diagnostico_reserva_base_2026-11-29.json
 - docs/evidencias/diagnostico_reserva_optimizado_2026-11-29.json
