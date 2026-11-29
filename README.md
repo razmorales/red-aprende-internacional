@@ -88,3 +88,7 @@ El aprovisionamiento solicita una contraseña local para las cuentas nuevas. El 
 ## Informe individual de Luis Antonio
 
 [Informe individual en PDF](output/pdf/Informe_Individual_Luis_Antonio_Red_Aprende.pdf). Incluye la prueba continua del mismo estudiante y sus resultados esperados y obtenidos. El corte de verificación registra 94 pruebas aprobadas.
+
+## Ajuste de demostración a cuatro tareas
+
+[Informe individual actualizado v2](output/pdf/Informe_Individual_Luis_Antonio_Red_Aprende_v2.pdf) y [selección propuesta, cambios y comprobaciones de calidad](docs/AJUSTE_TAREAS_ARTEAGA.md). La selección requiere acuerdo del equipo. El informe distingue las 94 pruebas verificadas de las mediciones y revisiones pendientes.
