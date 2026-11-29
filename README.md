@@ -74,7 +74,9 @@ Las pruebas usan datos ficticios y bases temporales. Los registros de 39, 40, 67
 - Precio ficticio fijo por grupo y moneda de sede: MXN, COP o EUR. Cada intento conserva importe y moneda. No hay conversión ni cobros reales.
 - Los permisos se verifican por función, país, sede y asignación.
 
-Pendientes declarados: respuesta de la clienta; quién declara celebrada una sesión; política de incorporación tardía; revisión completa de todas las conexiones de Figma; rendimiento web con login; confirmar quién mantiene las habilitaciones y qué ocurre con los grupos existentes al revocar la habilitación de su docente; revisión del diseño de constancia por Verónica. La constancia vigente se descarga como PDF con validación al solicitar el archivo. El informe distingue lo observado de lo pendiente y no se presenta como servicio público terminado.
+El equipo ya definió que Administración de Sede declara celebradas las sesiones de su sede y que, para las inscripciones tardías, se cuentan las sesiones celebradas desde la confirmación de la inscripción. Ambas decisiones están pendientes de validación por Verónica.
+
+Pendientes declarados: respuesta de la clienta; revisión completa de todas las conexiones de Figma; rendimiento web con login; confirmar quién mantiene las habilitaciones y qué ocurre con los grupos existentes al revocar la habilitación de su docente; revisión del diseño de constancia por Verónica. La constancia vigente se descarga como PDF con validación al solicitar el archivo. El informe distingue lo observado de lo pendiente y no se presenta como servicio público terminado.
 
 ## Método y calidad
 

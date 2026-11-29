@@ -47,4 +47,4 @@ La integración conjunta ya está disponible en `develop`. Las confirmaciones pe
 
 ## Uso de IA
 
-Se utilizó ChatGPT (OpenAI) para comparar las ramas, resolver conflictos, unificar el esquema, adaptar las pruebas, ejecutarlas y actualizar documentación y enlaces. Los resultados corresponden a las ejecuciones conservadas. 
+Se utilizó ChatGPT (OpenAI) para comparar las ramas, resolver conflictos, unificar el esquema, adaptar las pruebas, ejecutarlas y actualizar documentación y enlaces. Los resultados corresponden a las ejecuciones conservadas.
