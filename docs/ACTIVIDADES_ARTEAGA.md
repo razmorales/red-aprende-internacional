@@ -6,7 +6,7 @@
 | Asistencia y calificación | Luis Antonio | 2 horas | Implementada y probada localmente | Sesiones y confirmación de inscripción |
 | Cierre, constancias y correcciones | Luis Antonio | 3 horas | Implementada y probada localmente | Reglas FUE-007 y FUE-008 |
 | Pruebas, documentación y métricas | Luis Antonio | 2 horas | Evidencia local preparada | Revisión cruzada y mediciones de los responsables |
-| Publicación e integración | Luis Antonio y Raziel | 1 hora | Bloqueada por permisos de GitHub | Habilitar acceso de la integración al repositorio |
+| Publicación e integración | Luis Antonio y Raziel | 1 hora | Rama publicada; integración pendiente | Revisión del equipo antes de integrar |
 
 Las estimaciones son propuestas de planificación, no horas trabajadas medidas.
 
@@ -17,11 +17,11 @@ Las estimaciones son propuestas de planificación, no horas trabajadas medidas.
 - Los casos de pantalla anteriores dependían del selector de perfiles. Se actualizaron para entrar y cerrar sesión con cuentas reales del piloto.
 - Se agregaron controles de cierre, prohibición de nuevas inscripciones tras el cierre, historial atómico, autorización de correcciones y emisión idempotente.
 - Durante la ejecución se corrigieron entradas de prueba de asistencia, que deben usar valores booleanos, y la ubicación de los casos de concurrencia y migración en la fixture académica. Los resultados definitivos se encuentran en el informe de pruebas.
-- La integración de GitHub devolvió 403 al crear la rama. No hay publicación remota confirmada.
+- La integración de GitHub devolvió 403 al crear la rama. Después de actualizarse los permisos se creó la rama y se publicaron los tres commits preparados.
 
 ## Riesgos y pendientes del equipo
 
-Revisión por otra persona, consistencia con Figma, validación de propuestas de cuentas y sesiones, incorporación tardía, medición de rendimiento y revisión con Verónica. La falta de acceso remoto puede retrasar la integración. No se realizó ninguna modificación manual de registros para hacer pasar las pruebas. Los escenarios usan datos ficticios y relojes de prueba declarados.
+Revisión por otra persona, consistencia con Figma, validación de propuestas de cuentas y sesiones, incorporación tardía, medición de rendimiento y revisión con Verónica. Los permisos remotos quedaron resueltos; sigue pendiente la revisión antes de integrar. No se realizó ninguna modificación manual de registros para hacer pasar las pruebas. Los escenarios usan datos ficticios y relojes de prueba declarados.
 
 ## Uso de IA
 

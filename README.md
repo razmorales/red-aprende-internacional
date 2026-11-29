@@ -4,7 +4,7 @@ Sistema de gestión de capacitación para una red con sedes piloto en Ciudad de 
 
 ## Estado del proyecto
 
-Se completó la etapa de descubrimiento y acuerdo del segundo parcial. El alcance fue aceptado por la clienta con las precisiones incorporadas en el acta 1.1. En develop están integrados cursos, grupos, reservas, pagos simulados, interfaces Streamlit y sesiones con horarios internacionales. La rama de Arteaga agrega autenticación y recorrido académico con pruebas locales. La publicación e integración de esos cambios están pendientes. El detalle de las comprobaciones está en el informe de integración de Gaytán.
+Se completó la etapa de descubrimiento y acuerdo del segundo parcial. El alcance fue aceptado por la clienta con las precisiones incorporadas en el acta 1.1. En develop están integrados cursos, grupos, reservas, pagos simulados, interfaces Streamlit y sesiones con horarios internacionales. La rama de Arteaga agrega autenticación y recorrido académico con pruebas locales. Los cambios están publicados en feature/luis-antonio-acceso-constancias y quedan pendientes de revisión e integración. El detalle de las comprobaciones está en el informe de integración de Gaytán.
 
 ## Documentación
 

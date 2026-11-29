@@ -57,7 +57,7 @@ Las pruebas usan bases temporales y datos ficticios. El resultado completo queda
 
 ## Publicación y revisión
 
-Rama local `feature/luis-antonio-acceso-constancias`, basada en `develop` (5372c81d319f64c176f62580e0718754ea8c5e2d). GitHub identificó `Luis-Arteagaa`, pero devolvió 403 al crear la rama mediante la integración. La publicación y revisión por otro integrante quedan pendientes. El paquete conserva un parche y los commits locales para publicar sin reconstruir los cambios.
+Rama local `feature/luis-antonio-acceso-constancias`, basada en `develop` (5372c81d319f64c176f62580e0718754ea8c5e2d). GitHub identificó `Luis-Arteagaa`, pero devolvió 403 al crear la rama mediante la integración. La creación de la rama se reintentó con el permiso actualizado y la publicación se completó. La revisión por otro integrante queda pendiente. El paquete conserva un parche y los commits locales para publicar sin reconstruir los cambios.
 
 ## Publicar los commits conservados en el paquete
 
