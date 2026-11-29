@@ -162,6 +162,7 @@ def run(path):
                dict(late_payment=late_payment, second_payment=second_payment, group=final_state))
 
         bench = new_group('Madrid - medición local', 20)
+        seed_users(db, [(f'benchmark-{i}', 'student') for i in range(20)])
         query_times, reserve_times = [], []
         for i in range(20):
             actor = dict(A, id=f'benchmark-{i}')
