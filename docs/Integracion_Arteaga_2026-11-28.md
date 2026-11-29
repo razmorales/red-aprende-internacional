@@ -49,3 +49,30 @@ El aprovisionamiento solicita una contraseña local, no publicada. Se puede usar
 ## Uso de IA
 
 Se utilizó ChatGPT (OpenAI) como apoyo en revisión del código, ajustes de integración, pruebas adicionales y registro de evidencias. Los resultados indicados proceden de ejecuciones reales de la suite. La aceptación del alcance 1.1 no se interpreta como aceptación de este incremento.
+
+
+## Revisión visual posterior
+
+Se abrió la aplicación local en navegador con una base de demostración separada. Se comprobó login, catálogo de México/Colombia/España, reserva, pago simulado aprobado de 350.00 MXN, persistencia de su consulta después de reiniciar el servidor y el aviso académico de asistencia no calculable y nota pendiente sin registros. Se detectó un defecto visual menor: el tema oscuro heredado mostraba los lugares disponibles con poco contraste sobre el fondo claro. Se fijó el tema claro del proyecto en .streamlit/config.toml y se comprobó nuevamente en navegador. No se cambiaron reglas académicas.
+
+Capturas con datos ficticios:
+
+- [Catálogo con contraste corregido](evidencias/visual/grupos_contraste_corregido.jpg).
+- [Pago confirmado](evidencias/visual/pago_confirmado.jpg).
+- [Académico sin registros](evidencias/visual/academico_sin_registros.jpg).
+
+En Figma se recorrieron enlaces de botones del flujo Inicio → Explorar cursos → Consultar grupos → Solicitar inscripción → Simular aprobación → Consultar resultados → Consultar constancia. También se comprobó el botón «sin cupo», que muestra la ausencia de reserva y las alternativas sin lista de espera. Se observaron los nodos 2-332, 2-2, 2-30, 2-58, 2-114, 2-86, 2-142 y 2-170. El camino consultado termina en emisión bloqueada, no en una constancia emitida. La barra lateral contiene elementos visuales sin navegación comprobada; el recorrido revisado usa los botones inferiores. Esta revisión es parcial: no se declara que todas las conexiones de los 13 marcos hayan sido verificadas. La emisión real se comprueba en la aplicación mediante las pruebas autenticadas.
+
+- [Figma: constancia bloqueada](evidencias/visual/figma_constancia_bloqueada.jpg).
+- [Figma: sin cupo](evidencias/visual/figma_sin_cupo.jpg).
+
+### Propuestas concretas para validación de Verónica
+
+1. Administración de Sede registra que una sesión se celebró, dentro de su ámbito. Una sesión futura no puede declararse celebrada; la decisión queda en el historial. El docente registra después la asistencia. Se propone mantener esta separación para no confundir celebración de la sesión con presencia de un estudiante.
+2. Para inscripciones tardías, se propone contar las sesiones celebradas desde la confirmación de la inscripción; las anteriores no generan ausencias. Sin sesiones aplicables se bloquea la constancia por asistencia no calculable. El fallback de registros antiguos a la fecha de solicitud es solo una compatibilidad técnica que también debe aclararse antes de usar datos migrados.
+
+Ambas decisiones continúan pendientes de confirmación. El equipo puede demostrar los casos acordados usando inscripciones confirmadas antes de las sesiones. No se solicitan cambios sobre los cinco acuerdos ya confirmados el 27 de noviembre ni se registra aceptación de la clienta por adelantado.
+
+### Guion de revisión
+
+Comenzar por reserva, pago justo antes del vencimiento, pago en el límite, rechazo y competencia por el último lugar, como pidió Verónica. Continuar con permisos por sede, horarios/cancelación, misma operación en EUR y el recorrido académico del mismo estudiante. Mostrar resultado esperado y obtenido en cada caso y la evidencia correspondiente. El aprovisionamiento de curso y grupo se explica como paso ejecutado por funciones del sistema; todavía falta su flujo completo de formularios. Terminar solicitando observaciones y valoración de satisfacción real, sin completarla por la clienta.
