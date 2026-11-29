@@ -1,12 +1,14 @@
 """Interfaz de integración LOCAL. Identidades ficticias, nunca autenticación real."""
 from contextlib import closing
+from app import academics
 from decimal import Decimal
 from pathlib import Path
 from datetime import datetime, timezone
 import importlib
 import sqlite3
+import os
 
-DB = str(Path(__file__).resolve().parents[1] / 'rai_integracion_demo.sqlite3')
+DB = os.environ.get('RAI_DB_PATH', str(Path(__file__).resolve().parents[1] / 'rai_integracion_demo.sqlite3'))
 ACTORES = {
     'Estudiante demo': {'id':'demo-student-ja','role':'student','active':True},
     'Dirección demo': {'id':'demo-director-ja','role':'international_director','active':True},
@@ -49,22 +51,21 @@ def preparar_demo(m, db):
             g.open_enrollment(db,coord,grupo['id'])
     return curso['id']
 
-def mostrar_recorrido(pagina):
+def mostrar_recorrido(pagina, actor=None):
     import streamlit as st
     st.title(pagina)
-    st.warning('Laboratorio local con identidades ficticias. No usar datos reales ni publicar como servicio autenticado.')
+    st.caption('Piloto local con datos ficticios y acceso por cuenta.')
     try:
         m = cargar_modulos()
     except ImportError as exc:
         st.info('Falta incorporar la rama feature/grupos-fabian (incluye cursos de Raziel).')
         st.caption(str(exc))
         return
-    actor = ACTORES[st.sidebar.selectbox('Perfil de laboratorio',list(ACTORES),key='perfil_demo')]
+    if actor is None:
+        raise PermissionError('Se requiere una cuenta autenticada.')
     try:
-        with closing(m['enrollments'].connect(DB)) as db:
-            if st.sidebar.button('Preparar datos ficticios'):
-                preparar_demo(m,db)
-                st.sidebar.success('Catálogo demo preparado.')
+        with closing(academics.connect(DB)) as db:
+
             if pagina=='Sesiones vinculadas':
                 mostrar_sesiones_vinculadas(st,m,db,actor)
             elif pagina=='Cursos':
@@ -86,6 +87,13 @@ def mostrar_recorrido(pagina):
                         if c['status']=='draft' and st.button('Publicar '+c['name'],key='pub'+c['id']):
                             m['courses'].publish(db,actor,c['id']); st.rerun()
             elif pagina=='Grupos':
+                if actor['role'] == 'site_admin':
+                    with st.form('capacity_authorized'):
+                        target = st.text_input('Identificador del grupo para modificar cupo')
+                        capacity = st.number_input('Nuevo cupo', min_value=1, value=10)
+                        if st.form_submit_button('Modificar cupo'):
+                            m['enrollments'].set_capacity(db, actor, target, int(capacity))
+                            st.success('Cupo actualizado en la sede autorizada.')
                 items=m['group_catalog'].list_available(db,actor)
                 if not items: st.info('No hay grupos visibles. Prepara datos ficticios desde el menú.')
                 for g in items:
@@ -121,54 +129,12 @@ def mostrar_recorrido(pagina):
                                     m['payments'].respond(db,actor,p['id'],out); st.rerun()
                         if p['status']=='approved_late': st.warning('Aprobación tardía: no confirma la inscripción.')
             elif pagina in ('Académico','Constancias'):
-                st.info('Integración académica pendiente de Luis. No se fabrican calificaciones ni constancias.')
-                if actor['role']=='student':
-                    st.write('Grupos con inscripción confirmada:',len(grupos_confirmados(db,actor)))
-                st.warning('Asistencia no calculable mientras no se disponga de sesiones celebradas y registros académicos verificables. Emisión deshabilitada.')
-                if pagina=='Constancias': st.button('Emitir constancia',disabled=True)
+                from app.academic_ui import show
+                show(st, db, actor, pagina)
     except (ValueError,PermissionError,sqlite3.Error) as exc:
         st.error(str(exc))
 
 
-def mostrar_sesiones_vinculadas(st,m,db,actor):
-    from app import sesiones
-    from app.horarios import ZONAS_HORARIAS
-    from zoneinfo import ZoneInfo
-    from datetime import date,time
-    sesiones.actualizar_estructura()
-    paises={'MX':'México','CO':'Colombia','ES':'España'}
-    if actor['role']=='student':
-        ids=grupos_confirmados(db,actor)
-        grupos=[g for g in m['groups'].list_groups(db,actor) if g['id'] in ids]
-    elif actor['role']=='site_admin':
-        grupos=m['groups'].list_groups(db,actor)
-    else:
-        st.info('Selecciona estudiante o administración de sede demo.'); return
-    if not grupos: st.info('No hay grupos autorizados para esta vista.'); return
-    indice={g['id']:g for g in grupos}
-    gid=st.selectbox('Grupo vinculado',list(indice),format_func=lambda x:indice[x]['name'])
-    g=indice[gid]; sede=paises[g['country']]
-    if actor['role']=='site_admin':
-        with st.form('sesion_vinculada'):
-            nombre=st.text_input('Nombre de sesión'); fecha=st.date_input('Fecha de sede',value=date(2026,11,30)); hora=st.time_input('Hora de sede',value=time(18)); enlace=st.text_input('Enlace HTTPS de prueba')
-            if st.form_submit_button('Registrar sesión vinculada'):
-                sesiones.registrar_sesion(gid,nombre,sede,datetime.combine(fecha,hora),enlace); st.rerun()
-    pais=st.selectbox('Zona del usuario',list(ZONAS_HORARIAS))
-    items=[x for x in sesiones.consultar_sesiones() if x['grupo_id']==gid]
-    if not items: st.info('No hay sesiones vinculadas a este grupo.')
-    for item in items:
-        with st.container(border=True):
-            st.subheader(item['nombre']); st.write(item['estado'])
-            instante=datetime.fromisoformat(item['fecha_utc'])
-            for etiqueta,zona in [('Sede',g['timezone']),('Usuario',ZONAS_HORARIAS[pais])]:
-                st.write(etiqueta+': '+instante.astimezone(ZoneInfo(zona)).strftime('%d/%m/%Y %H:%M %Z'))
-            if item['estado']=='PROGRAMADA':
-                if actor['role']=='student': st.link_button('Acceder a sesión',item['enlace'])
-                if actor['role']=='site_admin' and st.button('Cancelar sesión vinculada',key='cv'+item['id']):
-                    sesiones.cancelar_sesion(item['id']); st.rerun()
-            else: st.info('Acceso no disponible.')
-            if item['estado']=='CANCELADA' and actor['role']=='site_admin' and not any(x.get('sesion_original_id')==item['id'] for x in items):
-                with st.form('rv'+item['id']):
-                    fecha=st.date_input('Nueva fecha',value=instante.astimezone(ZoneInfo(g['timezone'])).date()); hora=st.time_input('Nueva hora',value=time(18)); enlace=st.text_input('Enlace',value=item['enlace'])
-                    if st.form_submit_button('Reprogramar sesión vinculada'):
-                        sesiones.reprogramar_sesion(item['id'],datetime.combine(fecha,hora),enlace); st.rerun()
+def mostrar_sesiones_vinculadas(st, m, db, actor):
+    from app.academic_ui import show_sessions
+    show_sessions(st, db, actor)

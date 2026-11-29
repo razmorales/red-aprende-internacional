@@ -1,7 +1,7 @@
 
 import streamlit as st
 from datetime import datetime, date, time
-from app.interfaces import mostrar_sesiones
+from app.academic_ui import require_login
 from app.estilos import aplicar_estilos
 from app.recorrido import mostrar_recorrido
 from app.horarios import obtener_horarios
@@ -13,6 +13,7 @@ st.set_page_config(
 )
 
 aplicar_estilos()
+actor = require_login(st)
 
 with st.sidebar:
     st.title("🌐 RAI")
@@ -95,7 +96,7 @@ if pagina == "Inicio":
 
 elif pagina == "Sesiones":
 
-    mostrar_sesiones()
+    mostrar_recorrido('Sesiones vinculadas', actor)
 
 else:
-    mostrar_recorrido(pagina)
+    mostrar_recorrido(pagina, actor)
