@@ -121,7 +121,11 @@ def show(st, db, actor, page):
             st.rerun()
         if state['certificate']:
             st.json(state['certificate'])
-            st.download_button('Descargar constancia', json_certificate(state['certificate']), file_name='constancia.txt')
+            from app.certificate_pdf import render_pdf
+            st.caption("Diseño PDF propuesto, pendiente de revisión de Verónica.")
+            st.download_button("Descargar constancia PDF (propuesta)",
+                render_pdf(state["certificate"]), file_name="constancia_propuesta.pdf",
+                mime="application/pdf")
         return
     if actor['role'] == 'teacher':
         with st.form('grade'):

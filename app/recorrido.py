@@ -87,6 +87,8 @@ def mostrar_recorrido(pagina, actor=None):
                         if c['status']=='draft' and st.button('Publicar '+c['name'],key='pub'+c['id']):
                             m['courses'].publish(db,actor,c['id']); st.rerun()
             elif pagina=='Grupos':
+                from app.group_ui import mostrar as mostrar_gestion_grupos
+                mostrar_gestion_grupos(st, db, actor)
                 if actor['role'] == 'site_admin':
                     with st.form('capacity_authorized'):
                         target = st.text_input('Identificador del grupo para modificar cupo')
