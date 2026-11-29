@@ -1,5 +1,7 @@
 # Actualización de requisitos de Arteaga
 
+> Corte vigente: [integración del PR #6, 143 pruebas aprobadas](INTEGRACION_PR6_2026-11-29.md). El directorio, las habilitaciones por curso y la descarga PDF ya están conectados. Siguen por confirmar quién mantiene las habilitaciones, qué ocurre con los grupos existentes al revocar la habilitación de su docente y la revisión del diseño de constancia por Verónica.
+
 Las fuentes funcionales son FUE-005, FUE-007 (acta 1.1) y FUE-008 tal como aparecen en el documento compartido actual. Los siguientes IDs amplían los existentes sin sustituir PER-001 a PER-005 ni RN-028-04 y RN-028-05. Se propone incorporarlos a la línea base del equipo.
 
 | ID | Obligación observable | Fuente y estado | Criterio y prueba |
@@ -40,4 +42,4 @@ Los criterios anteriores son ampliaciones evolutivas para revisión del SRS, sin
 
 ## Evidencia de conexión con las ramas del equipo
 
-RF-LA-005, DAT-LA-002 y la ampliación PDF de RF-LA-003 se probaron conectados con la pantalla de grupos del PR #3 y el backend de Fabián. La reserva valida cuenta existente, perfil estudiante y estado activo dentro de la transacción. La creación de grupo exige cuenta docente activa y relación habilitada del curso, con independencia del callback. Una sola tabla compatible conserva habilitación, revocación, fechas e historial. Resultado integrado: 138 pruebas aprobadas, con registro en `docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt`. El permiso de mantenimiento PER-LA-001 sigue propuesto para revisión.
+RF-LA-005, DAT-LA-002 y la ampliación PDF de RF-LA-003 se probaron conectados con la pantalla de grupos del PR #3 y el backend de Fabián. La reserva valida cuenta existente, perfil estudiante y estado activo dentro de la transacción. La creación de grupo exige cuenta docente activa y relación habilitada del curso, con independencia del callback. Una sola tabla compatible conserva habilitación, revocación, fechas e historial. Corte histórico de integración: 138 pruebas aprobadas, con registro en `docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt`. El permiso de mantenimiento PER-LA-001 sigue propuesto para revisión.

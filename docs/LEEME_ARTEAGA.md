@@ -1,5 +1,7 @@
 # Entrega de Luis Antonio Arteaga Lázaro
 
+> Corte vigente: [integración del PR #6, 143 pruebas aprobadas](INTEGRACION_PR6_2026-11-29.md). El directorio, las habilitaciones por curso y la descarga PDF ya están conectados. Siguen por confirmar quién mantiene las habilitaciones, qué ocurre con los grupos existentes al revocar la habilitación de su docente y la revisión del diseño de constancia por Verónica.
+
 ## Preparación y ejecución
 
 Requiere Python 3.12 y las dependencias existentes del repositorio. Desde la raíz:
@@ -79,4 +81,4 @@ El caso `test_mismo_estudiante_desde_inscripcion_hasta_constancia` conserva los 
 
 ## PDF y registro de participantes/habilitaciones
 
-La nueva página Usuarios y habilitaciones consulta estudiantes existentes activos y registra habilitaciones docentes por curso. La cuenta activa y la habilitación son requisitos distintos. Dirección mantiene el registro como propuesta del piloto. El aprovisionamiento habilita explícitamente a su docente para su curso de muestra. Consulta [el contrato de integración y las 114 pruebas](ARTEAGA_PDF_DIRECTORIO_2026-11-29.md). La descarga genera el PDF al pulsar, revalidando token y folio vigentes.
+La nueva página Usuarios y habilitaciones consulta estudiantes existentes activos y registra habilitaciones docentes por curso. La cuenta activa y la habilitación son requisitos distintos. Dirección mantiene el registro como propuesta del piloto. El aprovisionamiento habilita explícitamente a su docente para su curso de muestra. Consulta [el contrato de integración y el antecedente de 114 pruebas](ARTEAGA_PDF_DIRECTORIO_2026-11-29.md). La descarga genera el PDF al pulsar, revalidando token y folio vigentes.
