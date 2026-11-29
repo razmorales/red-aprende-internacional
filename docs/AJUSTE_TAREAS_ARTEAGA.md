@@ -1,42 +1,24 @@
-# Ajuste de demostración a cuatro procesos completos
+# Cuatro tareas seleccionadas para demostrar el avance
 
-Esta selección es una propuesta para acuerdo del equipo basada en las nuevas indicaciones compartidas por el integrante. No implica aceptación de Raziel o Verónica ni elimina requisitos del alcance acordado.
+Selección consolidada por el líder para esta entrega. Sustituye, para la demostración, la propuesta individual anterior que incluía publicación de cursos y apertura de grupos como T1. No elimina funciones del alcance aceptado.
 
-| Proceso | Usuarios y responsables | Inicio y término | Estado de evidencia |
-|---|---|---|---|
-| T1 Publicar curso y abrir grupo | Dirección y Coordinación; Raziel/Fabián | Identificación, curso y mínimos, publicación, sede/docente/precio y apertura | Requisitos RF-001/002 y permisos existentes. Comprobación continua de esta etapa por responsables pendiente. |
-| T2 Inscripción y pago | Estudiante; Fabián/José Ángel | Importe/moneda visibles, reserva, pago y resultado | Recorrido de aprobación verificado por pantallas. Último cupo, rechazo y vencimiento en pruebas específicas. |
-| T3 Participación y registro | Estudiante, Administración y Docente; José Ángel/Luis | Horario/enlace, estado de sesión, asistencia y nota | Recorrido académico verificado. Horarios, cancelaciones y reprogramaciones en casos separados. RF-LA-002 y RN-LA-001. |
-| T4 Cierre y constancia | Coordinación, Administración y Estudiante; Luis | Registros completos, cierre, emisión/rechazo y consulta | Caso continuo del mismo grupo y estudiante aprobado. RF-LA-003/004 y RN-028-04/05. |
-
-En cada proceso se explican usuarios, autorización, datos, interfaz, validaciones, resultado y excepción. La preparación del catálogo publicado es una precondición explícita del caso continuo de Arteaga, no una prueba por pantallas de T1.
-
-## Registro de cambios
-
-| Ajuste respecto a necesidad o estado anterior | Motivo y vínculo | Clasificación |
+| Tarea | Usuarios | Inicio y término |
 |---|---|---|
-| Aprobación general a mínimos y tratamiento de cancelaciones, reprogramaciones y cero celebradas | Acta 1.1 / FUE-007, RN-LA-001 y RF-LA-003 | Evolutivo confirmado. |
-| Cierre/corrección general a cierre por país y corrección autorizada aplicada por docente | FUE-008, RN-028-04/05 y PER-002/004 | Evolutivo confirmado en SRS. |
-| Selector de identidades a cuentas del servidor | RF-LA-001 y PER-001 a PER-005 | Evolutivo de implementación. Configuración técnica propuesta. |
-| Bases separadas a sesiones y académico conectados | DAT-LA-001 | Evolutivo técnico, con conservación de IDs. |
-| Casos separados a un caso continuo del mismo estudiante | CP-LA-E2E-001 | Evolutivo de verificación ejecutado. |
-| Demostración amplia a cuatro procesos completos | Nueva indicación compartida por el integrante | Propuesta pendiente de acuerdo del equipo. |
-| Incorporación tardía a cómputo desde confirmación | DEC-LA-002 | Propuesta pendiente de validación de negocio. |
+| T1 Inscripción y pago simulado | Estudiante | Identificación, precio/moneda, reserva, pago y confirmación, rechazo o vencimiento. |
+| T2 Gestión y consulta de sesiones | Administración y estudiante | Identificación, programación y consulta internacional; cancelación/reprogramación con resultado persistido. |
+| T3 Registro y cierre académico | Docente y Coordinación | Asistencia y nota; cierre con registros completos o motivo exacto del bloqueo. |
+| T4 Emisión y consulta de constancias | Administración y estudiante | Comprobación de cierre y mínimos, folio o rechazo, consulta y descarga por titular. |
 
-No se propone sustituir el objetivo ni las tecnologías del proyecto. Un cambio radical, como introducir banca real o videollamadas propias, requeriría análisis y nuevo acuerdo antes de implementarse.
+Curso publicado, grupo abierto y cuentas son precondiciones preparadas por funciones del sistema. No se declara un flujo completo de formularios para crear grupos. Cada tarea se explica mediante usuario, permiso, entrada, pantalla, regla, salida y excepción. Los seis escenarios de Verónica se presentan dentro de estas tareas.
 
-## Cinco comprobaciones de calidad
+## Guion de diez minutos
 
-1. Rendimiento, Fabián. Entrada de 20 usuarios, 100 cursos, 300 grupos y 3000 inscripciones. Registrar tiempos y fallos por operación, calcular P95 y comparar con 1000 ms. Resultados previos de módulos conservados. Repetición con acceso e interfaz pendiente.
-2. Seguridad, Luis. Ejecutar operación propia/ajena, comparar datos y demostrar rechazo. Para medir tiempo de corrección se necesita detección, corrección y verificación fechadas. Control de acceso verificado; tiempo no calculable sin incidente documentado. Un ejercicio controlado debe identificarse como tal.
-3. Defectos, Fabián. Registrar hallazgos, reproducción, gravedad, corrección y nueva ejecución. Consolidación del equipo pendiente. Distinguir problemas de preparación de pruebas de defectos del producto.
-4. Aceptación, Luis. Comparar entradas, resultados esperados y obtenidos. La suite ejecutada registra 94/94, con fallidas, omitidas y bloqueadas en cero dentro de la ejecución. Revisión por otro integrante pendiente.
-5. Satisfacción, Raziel. Demostrar las cuatro tareas, pedir valoración real de 1 a 5 y observaciones, guardar respuesta y enlace. Pendiente de Verónica. La aceptación del alcance no reemplaza esa valoración.
+Contexto y usuarios: un minuto. Cuatro tareas: dos minutos cada una. Resultados y pendientes: un minuto. El equipo elige quién expone y todos se preparan para explicar la demostración. La fecha de presentación requiere confirmación del profesor.
 
-## Propuesta de presentación de diez minutos
+## Calidad y cambios
 
-Contexto/usuarios 1 minuto; cada una de las cuatro tareas 2 minutos; resultados y pendientes 1 minuto. El equipo elige presentador y prepara a cualquier integrante para explicar el proceso. La fecha aproximada alrededor del 10 de diciembre requiere confirmación del profesor.
+Corte integrado: 96 pruebas aprobadas, sin fallos ni omisiones, incluidas tres de pantallas. Los cortes individuales de 94 y anteriores son antecedentes. Rendimiento medido a nivel de módulos; tiempo de corrección de seguridad no calculable sin incidente fechado; satisfacción pendiente de una respuesta real de Verónica. Las cinco fichas vigentes están en el SRS actualizado.
 
-## Evidencia y uso de IA
+Son cambios evolutivos las precisiones del acta 1.1, cierre y corrección de FUE-008, autenticación, base compartida, prueba continua y correcciones de integración. No se acordaron cambios radicales como banca real o videoconferencias propias. Las propuestas de incorporación tardía y responsable de declarar celebrada una sesión siguen pendientes de confirmación.
 
-Las pruebas ya ejecutadas se conservan en docs/evidencias/pruebas_arteaga.txt y el caso continuo en tests/test_interfaces_integradas.py. El informe v2 no añade cambios funcionales al sistema. Se utilizó ChatGPT (OpenAI) para organizar la propuesta, redactar el registro de cambios y actualizar el informe y sus enlaces. La revisión personal y del equipo queda pendiente de registro.
+[Informe y evidencia actual](Integracion_Arteaga_2026-11-28.md). El PDF individual v2 de Arteaga se conserva como antecedente de su propuesta; esta selección consolidada prevalece para la demostración del equipo.
