@@ -8,13 +8,13 @@ Proyecto de Ingeniería de Software de la Universidad Tecnológica de la Mixteca
 
 La versión integrada reúne las aportaciones de los cuatro integrantes: cursos, grupos, inscripciones, reservas, pagos simulados, interfaces, sesiones, acceso por cuenta, asistencia, evaluación, cierre y constancias.
 
-**Corte funcional comprobado: 139 pruebas aprobadas, cero fallidas y cero omitidas**, incluidos recorridos de pantallas autenticadas. La reserva conserva un pendiente de rendimiento: P95 de 1,137.353 ms frente a 1,000 ms en la carga local actual. La aceptación del acta 1.1 corresponde al alcance. La aceptación de este incremento por Verónica sigue pendiente.
+**Corte funcional comprobado: 143 pruebas aprobadas, cero fallidas y cero omitidas**, incluidos recorridos de pantallas autenticadas. La optimización del PR #6 cumple la meta local de reserva: P95 de 145.212 y 146.774 ms en dos repeticiones independientes, frente a 1,000 ms. La aceptación del acta 1.1 corresponde al alcance. La aceptación de este incremento por Verónica sigue pendiente.
 
 - [PDF del avance enviado a la primera revisión, copia pública sin firma manuscrita](docs/avance/502_B_3_Avance.pdf).
 - [Documento de trabajo y SRS actualizado](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
 - [Prototipo navegable en Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332).
 - [Informe de integración, seis escenarios y revisión visual](docs/Integracion_Arteaga_2026-11-28.md).
-- [Salida de las 139 pruebas actuales](docs/evidencias/integracion_pr4_pr5/pruebas_2026-11-29.txt).
+- [Salida de las 143 pruebas actuales](docs/evidencias/integracion_pr6/pruebas_2026-11-29.txt).
 - [Índice de documentos y antecedentes](docs/README.md).
 
 ## Cuatro tareas de la demostración
@@ -105,4 +105,8 @@ El PR #4 conecta el trabajo de Gaytán (PR #3) y las correcciones de Fabián con
 
 ## Integración más reciente
 
-[Revisión de los PR #3, #4 y #5](docs/INTEGRACION_PR4_PR5_2026-11-29.md): estudiantes activos, habilitaciones persistentes, formularios y descarga PDF conectados. Ocho escenarios de Verónica conformes; carga de 200 operaciones sin fallos ni sobrecupos. Consulta cumple; reserva todavía no alcanza la meta de rendimiento.
+[Revisión de los PR #3, #4 y #5](docs/INTEGRACION_PR4_PR5_2026-11-29.md): estudiantes activos, habilitaciones persistentes, formularios y descarga PDF conectados. Ocho escenarios de Verónica conformes; carga de 200 operaciones sin fallos ni sobrecupos. Corte histórico: consulta cumplía y reserva aún no alcanzaba la meta. El PR #6 corrige posteriormente esa desviación.
+
+## Optimización comprobada de reserva
+
+[Revisión independiente del PR #6](docs/INTEGRACION_PR6_2026-11-29.md): 143 pruebas y ocho escenarios conformes; 400 operaciones en dos cargas finales sin fallos ni sobrecupos. Consulta y reserva cumplen la meta local, sin modificar durabilidad. La medición HTTP/UI y la revisión de la clienta permanecen separadas.

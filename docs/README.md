@@ -4,7 +4,9 @@
 
 ## Vigente para revisión
 
-- [Integración de PR #3, #4 y #5](INTEGRACION_PR4_PR5_2026-11-29.md): 139 pruebas y resultados de carga actuales; meta de reserva pendiente.
+- [PR #6: optimización de reserva comprobada](INTEGRACION_PR6_2026-11-29.md): corte actual de 143 pruebas; meta local cumplida en dos repeticiones.
+
+- [Integración de PR #3, #4 y #5](INTEGRACION_PR4_PR5_2026-11-29.md): antecedente de 139 pruebas y desviación de reserva posteriormente corregida por PR #6.
 
 - [Avance actual en PDF](avance/502_B_3_Avance.pdf), copia pública sin firma manuscrita. Consolida cuatro tareas y cinco fichas de calidad; aceptación de la clienta pendiente.
 - [SRS y documento colaborativo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
