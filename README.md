@@ -84,3 +84,7 @@ python -m unittest discover -s tests -v
 ```
 
 El aprovisionamiento solicita una contraseña local para las cuentas nuevas. El seguimiento de las cinco métricas se encuentra en [el registro de métricas](docs/metricas_arteaga.csv).
+
+## Informe individual de Luis Antonio
+
+[Informe individual en PDF](output/pdf/Informe_Individual_Luis_Antonio_Red_Aprende.pdf). Incluye la prueba continua del mismo estudiante y sus resultados esperados y obtenidos. El corte de verificación registra 94 pruebas aprobadas.
