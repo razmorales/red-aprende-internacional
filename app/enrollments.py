@@ -169,6 +169,9 @@ def reserve(db, actor, group_id, *, clock=None):
         moment = instant(clock)
         at = stamp(moment)
         group = groups.load(db, group_id)
+        academic_table = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='academic_groups'").fetchone()
+        if academic_table and db.execute('SELECT 1 FROM academic_groups WHERE group_id=? AND closed_at IS NOT NULL', (group_id,)).fetchone():
+            raise EnrollmentError('El grupo tiene cierre académico.')
         if group['status'] != 'open' or group['price_minor'] is None:
             raise EnrollmentError('El grupo no tiene inscripciones abiertas.')
         _expire(db, at, group_id)

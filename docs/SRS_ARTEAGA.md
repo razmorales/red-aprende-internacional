@@ -1,0 +1,28 @@
+# Actualización de requisitos de Arteaga
+
+Las fuentes funcionales son FUE-005, FUE-007 (acta 1.1) y FUE-008 tal como aparecen en el documento compartido actual. Los siguientes IDs amplían los existentes sin sustituir PER-001 a PER-005 ni RN-028-04 y RN-028-05. Se propone incorporarlos a la línea base del equipo.
+
+| ID | Obligación observable | Fuente y estado | Criterio y prueba |
+|---|---|---|---|
+| RF-LA-001 | Para acceder al recorrido, el sistema valida usuario y contraseña, resuelve su perfil y ámbito desde los datos del servidor y rechaza credenciales inválidas, sesiones vencidas y cuentas inactivas. El cierre de sesión revoca el acceso. | PER-001 a PER-005. Mecanismo local propuesto por el equipo. | CA-LA-001 / CP-LA-001, tests/test_auth.py y prueba Streamlit |
+| RF-LA-002 | Solo el docente asignado registra y corrige la asistencia y la calificación de estudiantes confirmados de su grupo. Una corrección anterior al cierre exige motivo y conserva valor anterior, nuevo, usuario y fecha. | FUE-005, PER-004, confirmado | CA-LA-002 / CP-LA-002, test_student_and_unassigned_teacher_cannot_record y test_preclose_correction_requires_reason_and_has_history |
+| RN-LA-001 | La asistencia usa únicamente sesiones celebradas a las que el estudiante debía asistir. Las canceladas se excluyen y no generan ausencia. Una reprogramación conserva la referencia original y solo cuenta la celebrada. Sin sesiones aplicables, se muestra «Asistencia no calculable» y se bloquea la emisión. El cumplimiento se compara sin redondeo hacia arriba. | FUE-007, confirmado. Política de incorporación tardía pendiente según DEC-LA-002. | CA-LA-003 / CP-LA-003, test_cancelled_not_absence_and_rescheduled_counted_once, test_zero_held_blocks_certificate_even_with_high_grade y test_attendance_not_rounded_up |
+| RF-LA-003 | Al emitir una constancia, el sistema comprueba cierre, registros completos y ambos umbrales del curso. Solo Administración de la sede puede emitirla. El folio es único, incluye estudiante, curso, grupo y fecha y repetir la operación conserva la misma constancia activa. El rechazo presenta su causa concreta. | FUE-005, FUE-007, PER-003 y RN-028-04, confirmado | CA-LA-004 / CP-LA-004, test_two_students_and_idempotent_certificate, test_grade_below_threshold_rejected y test_concurrent_emission_returns_one_certificate |
+| RF-LA-004 | El estudiante consulta únicamente sus propios resultados y constancias. Un usuario de otra sede o un docente no asignado no accede ni modifica registros fuera de su ámbito. Dirección consulta la red, Coordinación su país y Administración su sede. | PER-001 a PER-005, confirmado | CA-LA-005 / CP-LA-005, test_student_cannot_read_another_student y test_admin_other_site_cannot_modify_and_data_unchanged |
+| DAT-LA-001 | Los cambios académicos y su historial se guardan en la misma transacción. Si falla la persistencia del historial, se revierte la modificación. Las sesiones importadas conservan sus IDs y referencias y los conflictos se rechazan. | Decisión técnica propuesta para cumplir la conservación del historial | CA-LA-006 / CP-LA-006, test_failed_audit_rolls_back_academic_change y test_import_old_sessions_preserves_records_and_rejects_conflict |
+
+## Criterios existentes cubiertos
+
+RN-028-04 / CA-RN-028-04: Coordinación cierra solo grupos de su país, con todas las sesiones celebradas o canceladas, asistencia completa y calificación final para cada estudiante confirmado. Pruebas `test_closure_requires_all_records_and_same_country` y `test_planned_sessions_block_closure`.
+
+RN-028-05 / CA-RN-028-05: el docente solicita con motivo, Coordinación del país autoriza sin autoautorización y el docente solicitante aplica exclusivamente el nuevo valor aprobado. Se conserva el cierre y el historial de solicitante, autorizador, ejecutor y fechas. La constancia afectada se invalida y la sustituta conserva referencia a la anterior. Pruebas `test_authorized_correction_invalidates_and_links_certificate` y `test_correction_below_minimum_prevents_reissue`.
+
+## Propuestas y pendientes
+
+DEC-LA-001: autenticación local, ocho horas por sesión, mínimo de doce caracteres y aprovisionamiento por consola. Un perfil por cuenta. Requiere revisión técnica del equipo.
+
+DEC-LA-002: considerar aplicables las sesiones celebradas desde la confirmación de la inscripción; en datos anteriores sin evento de confirmación usar la fecha de solicitud. La política de incorporación tardía requiere validación de la cliente.
+
+PEN-LA-001: confirmar quién declara celebrada una sesión. La implementación asigna esa operación a Administración de Sede.
+
+PEN-LA-002: revisión por otro integrante, validación de las propuestas, revisión visual y demostración con Verónica. La ejecución automatizada no registra estas revisiones como realizadas.
