@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from uuid import uuid4
-from app import courses
+from app import courses, auth, teacher_courses
 
 SEDES = {
     'MX': ('CDMX', 'America/Mexico_City', 'MXN'),
@@ -18,6 +18,8 @@ class GroupError(ValueError):
 
 def connect(path):
     db = courses.connect(path)
+    auth.initialize(db)
+    teacher_courses.initialize(db)
     db.executescript("""
         CREATE TABLE IF NOT EXISTS groups (
             id TEXT PRIMARY KEY,
@@ -83,8 +85,8 @@ def record(db, actor, action, before, after):
 
 
 def create(db, actor, course_id, name, country, site_id, teacher_id, capacity,
-           *, teacher_is_enabled):
-    """teacher_is_enabled(course_id, teacher_id): consulta confiable de servidor."""
+           *, teacher_is_enabled=None):
+    """La habilitación persistida es obligatoria; el callback solo añade restricciones."""
     coordinator(actor, country)
     if country not in SEDES or SEDES[country][0] != site_id:
         raise GroupError('Sede no válida para el país.')
@@ -100,7 +102,8 @@ def create(db, actor, course_id, name, country, site_id, teacher_id, capacity,
         db.execute('BEGIN IMMEDIATE')
         if courses.load(db, course_id)['status'] != 'published':
             raise GroupError('Se requiere un curso publicado.')
-        if not teacher_is_enabled(course_id, teacher_id):
+        if (not teacher_courses.is_enabled(db, course_id, teacher_id)
+                or (teacher_is_enabled is not None and not teacher_is_enabled(course_id, teacher_id))):
             raise GroupError('Docente no habilitado para el curso.')
         db.execute("""INSERT INTO groups
             (id,course_id,name,country,site_id,timezone,teacher_id,capacity,currency,created_by,updated_at)

@@ -4,6 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import Barrier
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import courses, groups, enrollments
 
 DIRECTOR = dict(id='director', active=True, role='international_director')
@@ -23,6 +25,7 @@ class EnrollmentTests(unittest.TestCase):
         self.db = enrollments.connect(self.path)
         self.course = courses.create(self.db, DIRECTOR, DATA)
         courses.publish(self.db, DIRECTOR, self.course['id'])
+        seed_users(self.db, [(A['id'], 'student'), (B['id'], 'student'), ('teacher-1', 'teacher')])
         self.group = self.make_group('Madrid', 1)
 
     def tearDown(self):
@@ -30,6 +33,7 @@ class EnrollmentTests(unittest.TestCase):
         self.temp.cleanup()
 
     def make_group(self, name, capacity, course_id=None):
+        teacher_courses.enable(self.db, course_id or self.course['id'], 'teacher-1')
         group = groups.create(self.db, COORD, course_id or self.course['id'], name,
                               'ES', 'MAD', 'teacher-1', capacity,
                               teacher_is_enabled=lambda c, t: True)

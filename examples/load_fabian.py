@@ -14,6 +14,7 @@ from pathlib import Path
 from threading import Barrier
 from time import perf_counter_ns
 from app import courses, groups, enrollments
+from examples.fixture_accounts import seed_users
 
 USERS = 20
 ROUNDS = 5
@@ -38,10 +39,15 @@ def seed(db):
                 eid = f'{gid}-enrollment-{j}'
                 registrations.append((eid, gid, f'{gid}-student-{j}', 'confirmed', at, expires, at))
                 payments.append((f'{eid}-payment', eid, price, currency, 'approved', at, at, at))
+    seed_users(db, [('load-teacher', 'teacher')]
+               + [(r[2], 'student') for r in registrations]
+               + [(f'load-user-{i}-{r}', 'student') for i in range(USERS) for r in range(ROUNDS)])
     with db:
         db.executemany("""INSERT INTO courses
             (id,name,description,objectives,attendance_min,grade_min,status,created_by,updated_at,academic_locked)
             VALUES (?,?,?,?,?,?,?,?,?,?)""", catalog)
+        db.executemany('INSERT INTO teacher_courses VALUES (?,?,?)',
+                       ((r[0], 'load-teacher', at) for r in catalog))
         db.executemany("""INSERT INTO groups
             (id,course_id,name,country,site_id,timezone,teacher_id,capacity,price_minor,currency,status,created_by,updated_at)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""", group_rows)
@@ -138,7 +144,7 @@ def run(path):
                     integrity=dict(overbooked_groups=overbooked, consistent=consistent),
                     limitations=['20 hilos locales, no sesiones web autenticadas.',
                                  'La carga crece con las reservas exitosas.',
-                                 'Los usuarios de prueba son identidades ficticias; no valida existencia en módulo real.',
+                                 'Los usuarios de prueba son ficticios, aprovisionados antes de medir; la reserva valida existencia, rol y estado en SQLite.',
                                  'Cumplimiento local de la meta no equivale a aceptación de rendimiento extremo a extremo.'])
     finally:
         db.close()

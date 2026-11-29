@@ -9,6 +9,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import courses, enrollments, groups, payments
 from examples.demo_fabian import run as run_concurrent_demo
 
@@ -27,7 +29,7 @@ def run():
         'conditions': ['Bases SQLite temporales y datos ficticios.',
                        'Reloj de servidor inyectado; no se esperaron treinta minutos reales.',
                        'Esta evidencia ejecuta reglas del dominio; no simula un despliegue web.',
-                       'Identidades de prueba confiables y habilitación docente mediante callback sintético; login se verifica en la suite integrada.'],
+                       'Cuentas sintéticas persistidas y habilitación docente por curso; login se verifica en la suite integrada.'],
         'cases': []}
     with tempfile.TemporaryDirectory() as tmp:
         db = enrollments.connect(Path(tmp)/'limites.sqlite3')
@@ -36,10 +38,12 @@ def run():
                 description='Datos ficticios', objectives='Verificar reserva y pago',
                 attendance_min=80, grade_min=70))
             courses.publish(db, DIRECTOR, course['id'])
+            seed_users(db, [(A['id'], 'student'), ('revision-docente', 'teacher')])
+            teacher_courses.enable(db, course['id'], 'revision-docente')
 
             def prepare(name):
                 g = groups.create(db, COORD, course['id'], name, 'ES','MAD','revision-docente',1,
-                                  teacher_is_enabled=lambda c,t: True)
+                                  teacher_is_enabled=lambda c,t: teacher_courses.is_enabled(db, c, t))
                 groups.set_price(db, DIRECTOR, g['id'], '45.50')
                 g = groups.open_enrollment(db, COORD, g['id'])
                 return g, enrollments.reserve(db, A, g['id'], clock=lambda: START)

@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import academics as a, auth, courses, enrollments, groups, payments
 from app.academic_ui import change_session
 
@@ -28,6 +30,9 @@ class AcademicTests(unittest.TestCase):
         self.student_b = actor('student-b', 'student')
         c = courses.create(self.db, self.director, dict(name='Curso', description='Piloto', objectives='Aprender', attendance_min=80, grade_min=70))
         courses.publish(self.db, self.director, c['id'])
+        seed_users(self.db, [(self.student['id'], 'student'), (self.student_b['id'], 'student'), ('third', 'student')])
+        auth.create_user(self.db, 'docente', 'Prueba-local-2026', 'teacher', 'ES', user_id='teacher')
+        teacher_courses.enable(self.db, c['id'], 'teacher')
         self.group = groups.create(self.db, self.coord, c['id'], 'Grupo', 'MX', 'CDMX', 'teacher', 5, teacher_is_enabled=lambda cid, tid: True)
         self.gid = self.group['id']
         groups.set_price(self.db, self.director, self.gid, '350.00')
