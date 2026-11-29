@@ -64,9 +64,12 @@ test_mismo_instante (test_horarios.TestHorarios.test_mismo_instante) ... ok
 test_pais_destino_invalido (test_horarios.TestHorarios.test_pais_destino_invalido) ... ok
 test_pais_origen_invalido (test_horarios.TestHorarios.test_pais_origen_invalido) ... ok
 test_tres_paises (test_horarios.TestHorarios.test_tres_paises) ... ok
-test_academic_screens_emit_reject_and_correct_after_closure (test_interfaces_integradas.InterfacesIntegradasTests.test_academic_screens_emit_reject_and_correct_after_closure) ... 2026-11-28 22:51:57.280 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_academic_screens_emit_reject_and_correct_after_closure (test_interfaces_integradas.InterfacesIntegradasTests.test_academic_screens_emit_reject_and_correct_after_closure) ... 2026-11-28 23:07:17.901 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_inscripcion_pago_sesion_cancelacion_y_reprogramacion (test_interfaces_integradas.InterfacesIntegradasTests.test_inscripcion_pago_sesion_cancelacion_y_reprogramacion) ... 2026-11-28 22:51:59.462 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_inscripcion_pago_sesion_cancelacion_y_reprogramacion (test_interfaces_integradas.InterfacesIntegradasTests.test_inscripcion_pago_sesion_cancelacion_y_reprogramacion) ... 2026-11-28 23:07:19.897 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_mismo_estudiante_desde_inscripcion_hasta_constancia (test_interfaces_integradas.InterfacesIntegradasTests.test_mismo_estudiante_desde_inscripcion_hasta_constancia)
+Un único caso conserva el grupo y los estudiantes durante todo el recorrido. ... 2026-11-28 23:07:22.095 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_approval_confirms_same_seat (test_payments.PaymentTests.test_approval_confirms_same_seat) ... ok
 test_cancel_confirmed_preserves_original_payment (test_payments.PaymentTests.test_cancel_confirmed_preserves_original_payment) ... ok
@@ -95,6 +98,7 @@ test_reprogramar_sesion (test_sesiones.TestSesiones.test_reprogramar_sesion) ...
 test_reprogramar_sin_cancelar (test_sesiones.TestSesiones.test_reprogramar_sin_cancelar) ... ok
 
 ----------------------------------------------------------------------
-Ran 93 tests in 6.140s
+Ran 94 tests in 8.169s
 
 OK
+E2E observado: mismo grupo; dos pagos aprobados de 350.00 MXN; estudiante A 100% y 70/100 con constancia; estudiante B 0% y 70/100 rechazado; A consulta y descarga su constancia al volver a entrar.

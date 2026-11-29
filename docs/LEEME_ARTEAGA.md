@@ -72,3 +72,7 @@ git push -u origin feature/luis-antonio-acceso-constancias
 ```
 
 El push requiere una cuenta autorizada en el repositorio. Los parches del directorio `parches` permiten revisar cada commit por separado. No incluir las bases SQLite locales ni contraseñas en el envío.
+
+## Prueba continua del mismo estudiante
+
+El caso `test_mismo_estudiante_desde_inscripcion_hasta_constancia` conserva los identificadores de estudiante y grupo desde la inscripción hasta la consulta de constancia. Consulta [las precondiciones y resultados esperados](PRUEBA_INICIO_FIN_ARTEAGA.md). El corte actual registra 94 pruebas aprobadas, incluidas tres pruebas de pantallas.
