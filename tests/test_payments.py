@@ -2,6 +2,8 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import courses, groups, enrollments, payments
 
 DIRECTOR = dict(id='director', active=True, role='international_director')
@@ -20,6 +22,8 @@ class PaymentTests(unittest.TestCase):
         self.db = enrollments.connect(Path(self.temp.name) / 'test.sqlite3')
         self.course = courses.create(self.db, DIRECTOR, DATA)
         courses.publish(self.db, DIRECTOR, self.course['id'])
+        seed_users(self.db, [(A['id'], 'student'), (B['id'], 'student'), ('teacher-1', 'teacher')])
+        teacher_courses.enable(self.db, self.course['id'], 'teacher-1')
         item = groups.create(self.db, COORD, self.course['id'], 'Madrid',
                              'ES', 'MAD', 'teacher-1', 1,
                              teacher_is_enabled=lambda c, t: True)

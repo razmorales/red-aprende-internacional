@@ -98,7 +98,6 @@ class InterfacesIntegradasTests(unittest.TestCase):
         fixture.complete(fixture.sessions())
         for username, identifier, role, country, site in [
                 ('admin','admin','site_admin','MX','CDMX'),
-                ('docente','teacher','teacher','ES',None),
                 ('coord','coordinator','country_coordinator','MX',None)]:
             auth.create_user(fixture.db, username, 'Prueba-local-2026', role, country, site, user_id=identifier)
         with patch.object(recorrido, 'DB', fixture.path):
@@ -235,6 +234,8 @@ class InterfacesIntegradasTests(unittest.TestCase):
                 certificate = state_a['certificate']
                 self.assertEqual(certificate['group_id'],gid)
                 self.assertEqual(certificate['student_id'],'demo-student-ja')
+                pdf = academics.download_for_session(recorrido.DB, at.session_state['login_token'], certificate['id'])
+                self.assertTrue(pdf.startswith(b'%PDF-'))
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM enrollments WHERE group_id=? AND status='confirmed'",(gid,)).fetchone()[0],2)
                 self.assertEqual(db.execute('SELECT COUNT(*) FROM certificates').fetchone()[0],1)
             print('E2E observado: mismo grupo; dos pagos aprobados de 350.00 MXN; estudiante A 100% y 70/100 con constancia; estudiante B 0% y 70/100 rechazado; A consulta y descarga su constancia al volver a entrar.')

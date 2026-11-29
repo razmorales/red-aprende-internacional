@@ -26,3 +26,18 @@ DEC-LA-002: considerar aplicables las sesiones celebradas desde la confirmación
 PEN-LA-001: confirmar quién declara celebrada una sesión. La implementación asigna esa operación a Administración de Sede.
 
 PEN-LA-002: revisión por otro integrante, validación de las propuestas, revisión visual y demostración con Verónica. La ejecución automatizada no registra estas revisiones como realizadas.
+
+## Incremento PDF y directorio del 29 de noviembre
+
+| ID propuesto | Obligación y criterio | Evidencia |
+|---|---|---|
+| RF-LA-003, ampliación | La constancia vigente se descarga como PDF con folio, participante, curso, grupo y fecha ya guardados. No crea folios. La descarga revalida identidad, ámbito, invalidación y elegibilidad al solicitar el archivo. | tests/test_certificate_download.py y recorrido de tests/test_interfaces_integradas.py |
+| RF-LA-005 / CA-LA-007 | Personal autorizado consulta identificador, nombre de usuario y país de estudiantes existentes y activos. La selección por ID rechaza inactivos, inexistentes y otro perfil. El directorio no concede permisos sobre inscripciones. | tests/test_user_directory.py y tests/test_directory_ui.py |
+| DAT-LA-002 / CA-LA-008 | Registrar habilitación por par curso-docente, estado e historial de valor anterior/nuevo, usuario y fecha. Ser docente activo no implica habilitación. Se exigen ambas condiciones, y se conserva información previa sin crear habilitaciones implícitas. | tests/test_user_directory.py |
+| PER-LA-001, propuesta | Dirección registra y revoca habilitaciones; personal autorizado consulta el directorio. Este permiso de mantenimiento requiere revisión del equipo y la cliente. | tests/test_user_directory.py y tests/test_directory_ui.py |
+
+Los criterios anteriores son ampliaciones evolutivas para revisión del SRS, sin alterar los mínimos de aprobación ni el flujo autorizado de correcciones. La muestra PDF es diseño propuesto basado en Gaytán. Resultados, contrato de integración y pendientes en `ARTEAGA_PDF_DIRECTORIO_2026-11-29.md`.
+
+## Evidencia de conexión con las ramas del equipo
+
+RF-LA-005, DAT-LA-002 y la ampliación PDF de RF-LA-003 se probaron conectados con la pantalla de grupos del PR #3 y el backend de Fabián. La reserva valida cuenta existente, perfil estudiante y estado activo dentro de la transacción. La creación de grupo exige cuenta docente activa y relación habilitada del curso, con independencia del callback. Una sola tabla compatible conserva habilitación, revocación, fechas e historial. Resultado integrado: 138 pruebas aprobadas, con registro en `docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt`. El permiso de mantenimiento PER-LA-001 sigue propuesto para revisión.

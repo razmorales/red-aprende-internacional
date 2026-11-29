@@ -2,6 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import courses, groups, enrollments, group_catalog
 
 D = dict(id='director', role='international_director', active=True)
@@ -17,6 +19,9 @@ class CatalogTests(unittest.TestCase):
         c = courses.create(self.db, D, dict(name='Piloto', description='Prueba',
             objectives='Practicar', attendance_min=80, grade_min=70))
         self.course = courses.publish(self.db, D, c['id'])
+        seed_users(self.db, [(A['id'], 'student'), (B['id'], 'student'), ('teacher-mx', 'teacher'), ('teacher-es', 'teacher')])
+        for tid in ('teacher-mx', 'teacher-es'):
+            teacher_courses.enable(self.db, self.course['id'], tid)
         self.mx = self.make('MX', 'CDMX', 'teacher-mx', True)
         self.es = self.make('ES', 'MAD', 'teacher-es', True)
         self.draft = self.make('ES', 'MAD', 'teacher-es', False)

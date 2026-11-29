@@ -4,12 +4,13 @@ from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 from uuid import uuid4
-from app import auth, courses, enrollments, groups
+from app import auth, courses, enrollments, groups, user_directory
 
 
 def connect(path):
     db = enrollments.connect(path)
     auth.initialize(db)
+    user_directory.initialize(db)
     db.executescript('''
         CREATE TABLE IF NOT EXISTS sesiones (
             id TEXT PRIMARY KEY, grupo_id TEXT NOT NULL, nombre TEXT NOT NULL,
@@ -343,3 +344,32 @@ def apply_correction(db, actor, identifier):
         db.execute('''UPDATE certificates SET invalidated_at=?,reason=?
             WHERE group_id=? AND student_id=? AND invalidated_at IS NULL''', (at, row['reason'], row['group_id'], row['student_id']))
         audit(db, actor, row['group_id'], 'correction_applied', row['old_value'], row['new_value'], row['reason'])
+
+
+def download_certificate(db, actor, certificate_id):
+    """Lee el registro vigente, valida acceso y genera PDF sin emitir otro folio."""
+    from app.certificate_pdf import render_pdf
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        groups.identity(actor)
+        row = db.execute('SELECT * FROM certificates WHERE id=?', (certificate_id,)).fetchone()
+        if row is None:
+            raise ValueError('La constancia no existe.')
+        item = dict(row)
+        group = groups.load(db, item['group_id'])
+        if not (actor['role'] == 'student' and actor['id'] == item['student_id']):
+            authorize(actor, group, 'read')
+        if item['invalidated_at']:
+            raise ValueError('La constancia fue invalidada. Consulta la sustituta vigente.')
+        current = result(db, actor, group['id'], item['student_id'])
+        if not current['eligible'] or not current['certificate'] or current['certificate']['id'] != certificate_id:
+            raise ValueError('La constancia no está vigente o no cumple los requisitos actuales.')
+        return render_pdf(item)
+
+
+def download_for_session(path, token, certificate_id):
+    """Generación diferida al descargar: sesión y registro actuales del servidor."""
+    from contextlib import closing
+    with closing(connect(path)) as db:
+        actor = auth.resolve(db, token)
+        return download_certificate(db, actor, certificate_id)

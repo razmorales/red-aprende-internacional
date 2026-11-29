@@ -13,6 +13,8 @@ from pathlib import Path
 from threading import Barrier
 from time import perf_counter_ns
 
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import courses, groups, enrollments, payments
 
 DIRECTOR = dict(id='direccion-demo', role='international_director', active=True)
@@ -44,10 +46,12 @@ def run(path):
     try:
         course = courses.create(db, DIRECTOR, DATA)
         courses.publish(db, DIRECTOR, course['id'])
+        seed_users(db, [(A['id'], 'student'), (B['id'], 'student'), ('docente-demo', 'teacher')])
+        teacher_courses.enable(db, course['id'], 'docente-demo')
 
         def new_group(name, capacity):
             g = groups.create(db, COORD, course['id'], name, 'ES', 'MAD',
-                              'docente-demo', capacity, teacher_is_enabled=lambda c, t: True)
+                              'docente-demo', capacity, teacher_is_enabled=lambda c, t: teacher_courses.is_enabled(db, c, t))
             groups.set_price(db, DIRECTOR, g['id'], '45.50')
             return groups.open_enrollment(db, COORD, g['id'])
 

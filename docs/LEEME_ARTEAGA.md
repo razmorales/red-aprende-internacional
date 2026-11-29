@@ -52,7 +52,7 @@ Las pruebas usan bases temporales y datos ficticios. El resultado completo queda
 - Aprovisionamiento desde consola y un perfil por cuenta. La combinación de varios perfiles requiere un acuerdo adicional.
 - Administración de Sede marca una sesión como celebrada. Se evita marcar sesiones futuras. La responsabilidad exacta de declarar la celebración necesita confirmación del equipo y la cliente.
 - Para determinar qué sesiones debía atender cada estudiante se usa la fecha de confirmación de su inscripción. En registros antiguos sin evento de confirmación se utiliza la fecha de solicitud conservada. Esta política de incorporación tardía es una propuesta pendiente de validación.
-- La constancia del piloto se consulta y descarga como texto con sus datos y folio. Su diseño gráfico no está acordado.
+- El incremento del 29 de noviembre permite descargar PDF de la constancia vigente con los datos y folio existentes. El diseño reutiliza la propuesta de Gaytán y queda pendiente de revisión de Verónica.
 - No se han medido carga ni satisfacción con la cliente. El inicio de sesión local requiere revisión adicional antes de un despliegue público, incluida la política de intentos de acceso y recuperación de cuentas.
 
 ## Publicación y revisión
@@ -76,3 +76,7 @@ El push requiere una cuenta autorizada en el repositorio. Los parches del direct
 ## Prueba continua del mismo estudiante
 
 El caso `test_mismo_estudiante_desde_inscripcion_hasta_constancia` conserva los identificadores de estudiante y grupo desde la inscripción hasta la consulta de constancia. Consulta [las precondiciones y resultados esperados](PRUEBA_INICIO_FIN_ARTEAGA.md). El corte actual registra 94 pruebas aprobadas, incluidas tres pruebas de pantallas.
+
+## PDF y registro de participantes/habilitaciones
+
+La nueva página Usuarios y habilitaciones consulta estudiantes existentes activos y registra habilitaciones docentes por curso. La cuenta activa y la habilitación son requisitos distintos. Dirección mantiene el registro como propuesta del piloto. El aprovisionamiento habilita explícitamente a su docente para su curso de muestra. Consulta [el contrato de integración y las 114 pruebas](ARTEAGA_PDF_DIRECTORIO_2026-11-29.md). La descarga genera el PDF al pulsar, revalidando token y folio vigentes.

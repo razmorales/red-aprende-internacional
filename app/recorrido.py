@@ -1,6 +1,6 @@
 """Interfaz del piloto local con cuentas e identidades resueltas por el servidor."""
 from contextlib import closing
-from app import academics
+from app import academics, teacher_courses
 from decimal import Decimal
 from pathlib import Path
 from datetime import datetime, timezone
@@ -42,10 +42,11 @@ def preparar_demo(m, db):
     if curso is None:
         curso = c.create(db, director, dict(name='RAI demo · Introducción a Python',description='Datos ficticios para integración',objectives='Resolver ejercicios básicos',attendance_min=80,grade_min=70))
     curso = c.publish(db, director, curso['id'])
+    teacher_courses.enable(db, curso['id'], 'demo-teacher-ja')
     for nombre in ('Demo México A','Demo México B'):
         grupo = next((x for x in g.list_groups(db, coord, curso['id']) if x['name']==nombre),None)
         if grupo is None:
-            grupo = g.create(db,coord,curso['id'],nombre,'MX','CDMX','demo-teacher-ja',2,teacher_is_enabled=lambda cid,tid: tid=='demo-teacher-ja')
+            grupo = g.create(db,coord,curso['id'],nombre,'MX','CDMX','demo-teacher-ja',2,teacher_is_enabled=lambda cid,tid: teacher_courses.is_enabled(db, cid, tid))
         if grupo['status']=='draft':
             g.set_price(db,director,grupo['id'],'350.00')
             g.open_enrollment(db,coord,grupo['id'])
@@ -87,6 +88,8 @@ def mostrar_recorrido(pagina, actor=None):
                         if c['status']=='draft' and st.button('Publicar '+c['name'],key='pub'+c['id']):
                             m['courses'].publish(db,actor,c['id']); st.rerun()
             elif pagina=='Grupos':
+                from app.group_ui import mostrar as mostrar_gestion_grupos
+                mostrar_gestion_grupos(st, db, actor)
                 if actor['role'] == 'site_admin':
                     with st.form('capacity_authorized'):
                         target = st.text_input('Identificador del grupo para modificar cupo')
@@ -128,6 +131,9 @@ def mostrar_recorrido(pagina, actor=None):
                                 if col.button(label,key=out+p['id']):
                                     m['payments'].respond(db,actor,p['id'],out); st.rerun()
                         if p['status']=='approved_late': st.warning('Aprobación tardía: no confirma la inscripción.')
+            elif pagina == 'Usuarios y habilitaciones':
+                from app.directory_ui import show
+                show(st, db, actor)
             elif pagina in ('Académico','Constancias'):
                 from app.academic_ui import show
                 show(st, db, actor, pagina)
