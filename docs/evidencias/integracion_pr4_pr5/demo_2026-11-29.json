@@ -1,0 +1,419 @@
+{
+  "executed_at": "2026-11-29T17:35:53.828966+00:00",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "limitations": [
+    "Base temporal, datos e identidades ficticias.",
+    "Reloj inyectado en las pruebas de vencimiento; no se espera 30 minutos reales.",
+    "Sin autenticación ni interfaz definitiva; tiempos de funciones locales, no de pantalla.",
+    "Precio de 45.50 EUR elegido como dato ficticio.",
+    "Reglas de vencimiento y duplicados confirmadas por Verónica el 27 de noviembre."
+  ],
+  "scenarios": [
+    {
+      "case": "Ultimo cupo concurrente",
+      "requirement": "RF-004 / CP-004",
+      "expected": "Una reserva y un rechazo; tras pagar, una confirmada y cero disponibles.",
+      "actual": {
+        "requests": [
+          {
+            "student": "estudiante-mx-demo",
+            "response": "reserved",
+            "enrollment": {
+              "id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+              "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+              "student_id": "estudiante-mx-demo",
+              "status": "reserved",
+              "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+              "expires_at": "2026-11-29T18:05:53.828966+00:00",
+              "updated_at": "2026-11-29T17:35:53.828966+00:00"
+            },
+            "payment": {
+              "id": "9bb6363b-721e-46cf-80f1-0b595ab8aa25",
+              "enrollment_id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+              "amount_minor": 4550,
+              "currency": "EUR",
+              "status": "pending",
+              "created_at": "2026-11-29T17:35:53.828966+00:00",
+              "updated_at": "2026-11-29T17:35:53.828966+00:00",
+              "responded_at": null,
+              "simulated": 1
+            }
+          },
+          {
+            "student": "estudiante-co-demo",
+            "response": "full",
+            "message": "No hay cupo disponible en este grupo.",
+            "alternatives": [
+              {
+                "id": "dfd06854-ae94-4c7e-b537-4b4e59bae5d1",
+                "course_id": "0f72a621-99b9-4f17-95db-44388ffe53c6",
+                "name": "Madrid - alternativo",
+                "country": "ES",
+                "site_id": "MAD",
+                "timezone": "Europe/Madrid",
+                "capacity": 3,
+                "price_minor": 4550,
+                "currency": "EUR",
+                "available": 3
+              }
+            ]
+          }
+        ],
+        "after_reservation": {
+          "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "reserved": 1
+          }
+        },
+        "payment_result": {
+          "enrollment": {
+            "id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+            "student_id": "estudiante-mx-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00"
+          },
+          "payment": {
+            "id": "9bb6363b-721e-46cf-80f1-0b595ab8aa25",
+            "enrollment_id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00",
+            "responded_at": "2026-11-29T17:36:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "after_payment": {
+          "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "confirmed": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "Moneda e importe en dos perfiles",
+      "requirement": "RF-003 / DAT-006 / CP-006",
+      "expected": "Estudiante extranjero paga 45.50 EUR ficticios y Administración consulta la misma operación.",
+      "actual": {
+        "offer": {
+          "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+          "amount_minor": 4550,
+          "currency": "EUR"
+        },
+        "initial_payment": {
+          "id": "9bb6363b-721e-46cf-80f1-0b595ab8aa25",
+          "enrollment_id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+          "amount_minor": 4550,
+          "currency": "EUR",
+          "status": "pending",
+          "created_at": "2026-11-29T17:35:53.828966+00:00",
+          "updated_at": "2026-11-29T17:35:53.828966+00:00",
+          "responded_at": null,
+          "simulated": 1
+        },
+        "student": {
+          "enrollment": {
+            "id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+            "student_id": "estudiante-mx-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00"
+          },
+          "payment": {
+            "id": "9bb6363b-721e-46cf-80f1-0b595ab8aa25",
+            "enrollment_id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00",
+            "responded_at": "2026-11-29T17:36:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "site_admin": {
+          "enrollment": {
+            "id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+            "student_id": "estudiante-mx-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00"
+          },
+          "payment": {
+            "id": "9bb6363b-721e-46cf-80f1-0b595ab8aa25",
+            "enrollment_id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00",
+            "responded_at": "2026-11-29T17:36:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "student_country": "MX"
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "Cancelacion de inscripcion pagada",
+      "requirement": "RF-004 / DAT-006",
+      "expected": "Libera cupo y conserva pago aprobado original.",
+      "actual": {
+        "operation": {
+          "enrollment": {
+            "id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+            "student_id": "estudiante-mx-demo",
+            "status": "cancelled",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T17:37:53.828966+00:00"
+          },
+          "payment": {
+            "id": "9bb6363b-721e-46cf-80f1-0b595ab8aa25",
+            "enrollment_id": "e8ba641f-f502-4488-9b13-737d34ca7b97",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00",
+            "responded_at": "2026-11-29T17:36:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "group_id": "5493b65a-918a-4c66-a9f3-9a6408b746c1",
+          "capacity": 1,
+          "occupied": 0,
+          "available": 1,
+          "statuses": {
+            "cancelled": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "Pago rechazado",
+      "requirement": "RF-003 / RF-004 / CP-003",
+      "expected": "No confirma y libera el lugar.",
+      "actual": {
+        "operation": {
+          "enrollment": {
+            "id": "f90e267a-76bd-45c8-ad35-cb6d4d2bef58",
+            "group_id": "4658b8e7-1794-421d-9e60-ecd5f38f0f88",
+            "student_id": "estudiante-mx-demo",
+            "status": "rejected",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00"
+          },
+          "payment": {
+            "id": "fb40764d-9a98-4e39-9f0f-af4ed524e4d8",
+            "enrollment_id": "f90e267a-76bd-45c8-ad35-cb6d4d2bef58",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "rejected",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T17:36:53.828966+00:00",
+            "responded_at": "2026-11-29T17:36:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "group_id": "4658b8e7-1794-421d-9e60-ecd5f38f0f88",
+          "capacity": 1,
+          "occupied": 0,
+          "available": 1,
+          "statuses": {
+            "rejected": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "Reserva vencida",
+      "requirement": "RF-004 / CP-004",
+      "expected": "La reserva deja de ocupar cupo y conserva intento.",
+      "actual": {
+        "operation": {
+          "enrollment": {
+            "id": "206b1a93-6f05-444f-8af5-eb8c59c52c60",
+            "group_id": "60195c30-d180-493d-bb47-1cae47286dcd",
+            "student_id": "estudiante-mx-demo",
+            "status": "expired",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T18:05:53.828966+00:00"
+          },
+          "payment": {
+            "id": "c36b6cdd-b84a-4051-9aad-5bf69b47b294",
+            "enrollment_id": "206b1a93-6f05-444f-8af5-eb8c59c52c60",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "expired",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T18:05:53.828966+00:00",
+            "responded_at": null,
+            "simulated": 1
+          }
+        },
+        "group": {
+          "group_id": "60195c30-d180-493d-bb47-1cae47286dcd",
+          "capacity": 1,
+          "occupied": 0,
+          "available": 1,
+          "statuses": {
+            "expired": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case": "Pago aprobado despues del vencimiento",
+      "requirement": "RF-003 / RF-004 / CP-003",
+      "expected": "Se registra sin confirmar; el nuevo estudiante mantiene su lugar.",
+      "actual": {
+        "late_payment": {
+          "enrollment": {
+            "id": "206b1a93-6f05-444f-8af5-eb8c59c52c60",
+            "group_id": "60195c30-d180-493d-bb47-1cae47286dcd",
+            "student_id": "estudiante-mx-demo",
+            "status": "expired",
+            "reserved_at": "2026-11-29T17:35:53.828966+00:00",
+            "expires_at": "2026-11-29T18:05:53.828966+00:00",
+            "updated_at": "2026-11-29T18:05:53.828966+00:00"
+          },
+          "payment": {
+            "id": "c36b6cdd-b84a-4051-9aad-5bf69b47b294",
+            "enrollment_id": "206b1a93-6f05-444f-8af5-eb8c59c52c60",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved_late",
+            "created_at": "2026-11-29T17:35:53.828966+00:00",
+            "updated_at": "2026-11-29T18:06:53.828966+00:00",
+            "responded_at": "2026-11-29T18:06:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "second_payment": {
+          "enrollment": {
+            "id": "e7130cf0-57b3-4936-b028-1e12de144992",
+            "group_id": "60195c30-d180-493d-bb47-1cae47286dcd",
+            "student_id": "estudiante-co-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-11-29T18:06:53.828966+00:00",
+            "expires_at": "2026-11-29T18:36:53.828966+00:00",
+            "updated_at": "2026-11-29T18:06:53.828966+00:00"
+          },
+          "payment": {
+            "id": "4d494481-a6af-4d26-a7d5-a9f2b7562ec1",
+            "enrollment_id": "e7130cf0-57b3-4936-b028-1e12de144992",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-11-29T18:06:53.828966+00:00",
+            "updated_at": "2026-11-29T18:06:53.828966+00:00",
+            "responded_at": "2026-11-29T18:06:53.828966+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "group_id": "60195c30-d180-493d-bb47-1cae47286dcd",
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "confirmed": 1,
+            "expired": 1
+          }
+        }
+      },
+      "result": "PASS"
+    }
+  ],
+  "production_metrics": {
+    "course_query": {
+      "n": 20,
+      "mean_ms": 0.107,
+      "median_ms": 0.089,
+      "max_ms": 0.284,
+      "samples_ms": [
+        0.284,
+        0.145,
+        0.101,
+        0.063,
+        0.075,
+        0.113,
+        0.087,
+        0.083,
+        0.169,
+        0.13,
+        0.081,
+        0.135,
+        0.063,
+        0.078,
+        0.091,
+        0.075,
+        0.08,
+        0.11,
+        0.107,
+        0.075
+      ]
+    },
+    "enrollment_reservation": {
+      "n": 20,
+      "mean_ms": 5.564,
+      "median_ms": 5.327,
+      "max_ms": 7.585,
+      "samples_ms": [
+        6.905,
+        5.283,
+        5.999,
+        4.976,
+        5.372,
+        6.849,
+        5.865,
+        4.691,
+        7.585,
+        4.474,
+        6.069,
+        5.241,
+        4.898,
+        5.149,
+        5.196,
+        6.822,
+        5.385,
+        5.508,
+        3.782,
+        5.235
+      ]
+    },
+    "environment": "SQLite local; una consulta y reserva por iteración, 20 iteraciones.",
+    "target": "Pendiente de cotejar meta exacta del SRS."
+  },
+  "defects": {
+    "scenario_failures": 0,
+    "note": "Sin fallos en estos escenarios; no sustituye el registro de defectos abiertos por gravedad."
+  }
+}

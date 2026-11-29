@@ -4,6 +4,8 @@
 
 ## Vigente para revisión
 
+- [Integración de PR #3, #4 y #5](INTEGRACION_PR4_PR5_2026-11-29.md): 139 pruebas y resultados de carga actuales; meta de reserva pendiente.
+
 - [Avance actual en PDF](avance/502_B_3_Avance.pdf), copia pública sin firma manuscrita. Consolida cuatro tareas y cinco fichas de calidad; aceptación de la clienta pendiente.
 - [SRS y documento colaborativo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
 - [Integración de los cuatro integrantes y resultados](Integracion_Arteaga_2026-11-28.md).
@@ -22,7 +24,7 @@
 
 - [Cursos, grupos, reservas y pagos](Integracion_2026-11-28.md): corte previo de 40 pruebas.
 - [Gaytán](Integracion_Gaytan_2026-11-28.md): corte previo de 67 pruebas.
-- [Arteaga](Integracion_Arteaga_2026-11-28.md): corte vigente de 96 pruebas y revisión visual parcial.
+- [Arteaga](Integracion_Arteaga_2026-11-28.md): corte anterior de 96 pruebas y revisión visual parcial.
 - [Aclaraciones de Verónica incorporadas al SRS](Actualizacion_SRS_2026-11-28.md).
 
 Las propuestas individuales, los informes PDF y los registros anteriores se conservan como antecedentes con su contexto; no sustituyen el corte vigente. Los conteos no se acumulan entre versiones. El informe de revisión para la clienta preparado antes de integrar Gaytán y Arteaga también es histórico.

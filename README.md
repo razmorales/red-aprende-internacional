@@ -8,13 +8,13 @@ Proyecto de Ingeniería de Software de la Universidad Tecnológica de la Mixteca
 
 La versión integrada reúne las aportaciones de los cuatro integrantes: cursos, grupos, inscripciones, reservas, pagos simulados, interfaces, sesiones, acceso por cuenta, asistencia, evaluación, cierre y constancias.
 
-**Corte funcional comprobado: 96 pruebas aprobadas, cero fallidas y cero omitidas**, incluidas tres de pantallas autenticadas. La aceptación del acta 1.1 corresponde al alcance. La aceptación de este incremento por Verónica sigue pendiente.
+**Corte funcional comprobado: 139 pruebas aprobadas, cero fallidas y cero omitidas**, incluidos recorridos de pantallas autenticadas. La reserva conserva un pendiente de rendimiento: P95 de 1,137.353 ms frente a 1,000 ms en la carga local actual. La aceptación del acta 1.1 corresponde al alcance. La aceptación de este incremento por Verónica sigue pendiente.
 
-- [PDF actual del avance, copia pública sin firma manuscrita](docs/avance/502_B_3_Avance.pdf).
+- [PDF del avance enviado a la primera revisión, copia pública sin firma manuscrita](docs/avance/502_B_3_Avance.pdf).
 - [Documento de trabajo y SRS actualizado](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
 - [Prototipo navegable en Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332).
 - [Informe de integración, seis escenarios y revisión visual](docs/Integracion_Arteaga_2026-11-28.md).
-- [Salida completa de las 96 pruebas](docs/evidencias/pruebas_integracion_arteaga_2026-11-28.txt).
+- [Salida de las 139 pruebas actuales](docs/evidencias/integracion_pr4_pr5/pruebas_2026-11-29.txt).
 - [Índice de documentos y antecedentes](docs/README.md).
 
 ## Cuatro tareas de la demostración
@@ -26,7 +26,7 @@ La versión integrada reúne las aportaciones de los cuatro integrantes: cursos,
 | T3. Registro y cierre académico | Docente y Coordinación de País | Asistencia y nota, revisión de registros y cierre; rechazo con detalle si falta información o autorización. |
 | T4. Emisión y consulta de constancias | Administración de Sede y estudiante | Verificación de mínimos y cierre; emisión con folio o rechazo motivado; consulta del titular. |
 
-Curso publicado, grupo abierto y cuentas aprovisionadas son precondiciones explicadas. No se cuentan como tareas adicionales ni se afirma que la creación de grupos tenga un flujo completo de formularios. Los seis escenarios de Verónica se verifican dentro de estas cuatro tareas.
+Curso publicado, grupo abierto y cuentas aprovisionadas son precondiciones explicadas. No se cuentan como tareas adicionales. Su gestión ya dispone de formularios; se conserva la selección de cuatro tareas de esta revisión. Los seis escenarios de Verónica se verifican dentro de estas cuatro tareas.
 
 ## Ejecutar localmente
 
@@ -48,7 +48,7 @@ El aprovisionamiento solicita una contraseña local para las cuentas ficticias n
 python -m unittest discover -s tests -v
 ```
 
-Las pruebas usan datos ficticios y bases temporales. Los registros de 39, 40, 67, 93 y 94 pertenecen a versiones anteriores; no se suman. Las 12 pruebas del paquete inicial de Gaytán son un antecedente separado.
+Las pruebas usan datos ficticios y bases temporales. Los registros de 39, 40, 67, 93, 94, 96, 104, 108 y 138 pertenecen a versiones anteriores; no se suman. Las 12 pruebas del paquete inicial de Gaytán son un antecedente separado.
 
 ## Organización
 
@@ -102,3 +102,7 @@ Se utilizó ChatGPT (OpenAI) como apoyo en entrevistas, documentación, generaci
 ## Integración conjunta de grupos, cuentas y PDF
 
 El PR #4 conecta el trabajo de Gaytán (PR #3) y las correcciones de Fabián con el registro persistente de Arteaga. [Contrato, migración y resultados](docs/INTEGRACION_ARTEAGA_PR3_FABIAN_2026-11-29.md). La pantalla de grupos consulta la base compartida y el backend valida cuentas/habilitaciones. [138 pruebas aprobadas en el corte integrado](docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt). La revisión del equipo y de Verónica sigue pendiente.
+
+## Integración más reciente
+
+[Revisión de los PR #3, #4 y #5](docs/INTEGRACION_PR4_PR5_2026-11-29.md): estudiantes activos, habilitaciones persistentes, formularios y descarga PDF conectados. Ocho escenarios de Verónica conformes; carga de 200 operaciones sin fallos ni sobrecupos. Consulta cumple; reserva todavía no alcanza la meta de rendimiento.

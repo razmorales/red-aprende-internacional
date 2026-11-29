@@ -46,7 +46,7 @@ def seed(db):
         db.executemany("""INSERT INTO courses
             (id,name,description,objectives,attendance_min,grade_min,status,created_by,updated_at,academic_locked)
             VALUES (?,?,?,?,?,?,?,?,?,?)""", catalog)
-        db.executemany('INSERT INTO teacher_courses VALUES (?,?,?)',
+        db.executemany('INSERT INTO teacher_courses(course_id,teacher_id,enabled_at) VALUES (?,?,?)',
                        ((r[0], 'load-teacher', at) for r in catalog))
         db.executemany("""INSERT INTO groups
             (id,course_id,name,country,site_id,timezone,teacher_id,capacity,price_minor,currency,status,created_by,updated_at)
