@@ -37,3 +37,7 @@ PEN-LA-002: revisión por otro integrante, validación de las propuestas, revisi
 | PER-LA-001, propuesta | Dirección registra y revoca habilitaciones; personal autorizado consulta el directorio. Este permiso de mantenimiento requiere revisión del equipo y la cliente. | tests/test_user_directory.py y tests/test_directory_ui.py |
 
 Los criterios anteriores son ampliaciones evolutivas para revisión del SRS, sin alterar los mínimos de aprobación ni el flujo autorizado de correcciones. La muestra PDF es diseño propuesto basado en Gaytán. Resultados, contrato de integración y pendientes en `ARTEAGA_PDF_DIRECTORIO_2026-11-29.md`.
+
+## Evidencia de conexión con las ramas del equipo
+
+RF-LA-005, DAT-LA-002 y la ampliación PDF de RF-LA-003 se probaron conectados con la pantalla de grupos del PR #3 y el backend de Fabián. La reserva valida cuenta existente, perfil estudiante y estado activo dentro de la transacción. La creación de grupo exige cuenta docente activa y relación habilitada del curso, con independencia del callback. Una sola tabla compatible conserva habilitación, revocación, fechas e historial. Resultado integrado: 138 pruebas aprobadas, con registro en `docs/evidencias/arteaga_pdf/integracion_pr3_fabian_2026-11-29.txt`. El permiso de mantenimiento PER-LA-001 sigue propuesto para revisión.

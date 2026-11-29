@@ -1,10 +1,7 @@
-import os
-import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
-from app import academics, auth, courses, groups, group_ui
+from app import academics, auth, courses, groups, group_ui, teacher_courses
 from app.certificate_pdf import render_pdf
 
 class GroupUITests(unittest.TestCase):
@@ -18,8 +15,8 @@ class GroupUITests(unittest.TestCase):
         self.cid = courses.create(self.db,self.director,dict(name="Piloto",description="Demo",objectives="Practicar",attendance_min=80,grade_min=70))["id"]
         courses.publish(self.db,self.director,self.cid)
         self.tid = auth.create_user(self.db,"teacher_demo","fake-test-password","teacher")
-        env = patch.dict(os.environ, {"RAI_TEACHER_COURSES":json.dumps({self.cid:[self.tid]})})
-        env.start(); self.addCleanup(env.stop)
+        teacher_courses.enable(self.db,self.cid,self.tid)
+
     def create(self):
         return group_ui.crear(self.db,self.coord,self.cid,"Grupo piloto",self.tid,10)
     def test_create_price_open(self):
@@ -36,9 +33,9 @@ class GroupUITests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             groups.open_enrollment(self.db,dict(self.coord,country="CO"),g["id"])
     def test_teacher_not_enabled(self):
-        with patch.dict(os.environ,{"RAI_TEACHER_COURSES":"{}"}):
-            with self.assertRaises(groups.GroupError):
-                self.create()
+        teacher_courses.set_enabled(self.db,self.cid,self.tid,False)
+        with self.assertRaises(groups.GroupError):
+            self.create()
     def test_inactive_teacher(self):
         with self.db:
             self.db.execute("UPDATE users SET active=0 WHERE id=?", (self.tid,))

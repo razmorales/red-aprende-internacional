@@ -166,6 +166,9 @@ def reserve(db, actor, group_id, *, clock=None):
     full = None
     with db:
         db.execute('BEGIN IMMEDIATE')
+        if db.execute("SELECT 1 FROM users WHERE id=? AND role='student' AND active=1",
+                      (actor['id'],)).fetchone() is None:
+            raise PermissionError('Se requiere un estudiante existente y activo.')
         moment = instant(clock)
         at = stamp(moment)
         group = groups.load(db, group_id)

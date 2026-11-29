@@ -98,7 +98,6 @@ class InterfacesIntegradasTests(unittest.TestCase):
         fixture.complete(fixture.sessions())
         for username, identifier, role, country, site in [
                 ('admin','admin','site_admin','MX','CDMX'),
-                ('docente','teacher','teacher','ES',None),
                 ('coord','coordinator','country_coordinator','MX',None)]:
             auth.create_user(fixture.db, username, 'Prueba-local-2026', role, country, site, user_id=identifier)
         with patch.object(recorrido, 'DB', fixture.path):

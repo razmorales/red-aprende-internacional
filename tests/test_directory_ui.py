@@ -43,3 +43,49 @@ class DirectoryUITests(unittest.TestCase):
             self.assertEqual(list(app.exception),[])
             self.assertTrue(any('docente' in str(x.value) for x in app.dataframe))
             self.assertFalse(any(x.label=='Guardar habilitación' for x in app.button))
+
+    def test_group_screen_uses_shared_registry_and_student_account_for_reservation(self):
+        from streamlit.testing.v1 import AppTest
+        with tempfile.TemporaryDirectory() as tmp, patch.object(recorrido,'DB',str(Path(tmp)/'groups-ui.sqlite3')):
+            with academics.connect(recorrido.DB) as db:
+                seed(db,'Prueba-local-2026')
+            app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'interfaz.py'),default_timeout=20).run()
+            def button(label):
+                return next(x for x in app.button if x.label==label)
+            def login(username):
+                if any(x.label=='Cerrar sesión' for x in app.button): button('Cerrar sesión').click().run()
+                next(x for x in app.text_input if x.label=='Usuario').set_value(username)
+                next(x for x in app.text_input if x.label=='Contraseña').set_value('Prueba-local-2026')
+                button('Entrar').click().run()
+                self.assertEqual(list(app.exception),[])
+            def groups_page():
+                app.sidebar.radio[0].set_value('Grupos').run()
+                self.assertEqual(list(app.exception),[])
+            login('coordinacion_mx')
+            groups_page()
+            next(x for x in app.text_input if x.label=='Nombre del grupo').set_value('Grupo conectado')
+            next(x for x in app.selectbox if x.label=='Docente habilitado').set_value('demo-teacher-ja')
+            button('Crear grupo en borrador').click().run()
+            self.assertEqual(list(app.exception),[])
+            with academics.connect(recorrido.DB) as db:
+                group=db.execute("SELECT * FROM groups WHERE name='Grupo conectado'").fetchone()
+                gid=group['id']
+                self.assertEqual(group['status'],'draft')
+                self.assertTrue(user_directory.teacher_is_enabled(db,group['course_id'],group['teacher_id']))
+            login('direccion')
+            groups_page()
+            next(x for x in app.text_input if x.label=='Precio ficticio (MXN)').set_value('480.00')
+            button('Fijar precio').click().run()
+            login('coordinacion_mx')
+            groups_page()
+            next(x for x in app.checkbox if x.label=='Confirmo apertura y bloqueo de criterios académicos').check()
+            button('Abrir inscripciones').click().run()
+            self.assertEqual(list(app.exception),[])
+            login('estudiante_a')
+            groups_page()
+            next(x for x in app.button if x.key=='reserve'+gid).click().run()
+            self.assertEqual(list(app.exception),[])
+            with academics.connect(recorrido.DB) as db:
+                row=db.execute("SELECT * FROM enrollments WHERE group_id=?",(gid,)).fetchone()
+                self.assertEqual(row['student_id'],'demo-student-ja')
+                self.assertEqual(row['status'],'reserved')

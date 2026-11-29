@@ -95,6 +95,9 @@ class CertificateDownloadTests(unittest.TestCase):
     def token(self):
         from app import auth
         c = self.case
+        # Sustituir solo la cuenta sintética sin credenciales de esta base temporal.
+        with c.db:
+            c.db.execute("DELETE FROM users WHERE id='student'")
         auth.create_user(c.db, 'participante', 'Clave-local-2026', 'student', user_id='student')
         return auth.login(c.db, 'participante', 'Clave-local-2026')
 

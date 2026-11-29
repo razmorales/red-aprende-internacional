@@ -1,6 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
+from examples.fixture_accounts import seed_users
+from app import teacher_courses
 from app import courses, groups
 
 DIRECTOR = dict(id='direction-1', role='international_director', active=True)
@@ -16,6 +18,8 @@ class GroupTests(unittest.TestCase):
         self.db = groups.connect(Path(self.temp.name) / 'test.sqlite3')
         self.course = courses.create(self.db, DIRECTOR, DATA)
         courses.publish(self.db, DIRECTOR, self.course['id'])
+        seed_users(self.db, [('teacher-1', 'teacher')])
+        teacher_courses.enable(self.db, self.course['id'], 'teacher-1')
 
     def tearDown(self):
         self.db.close()

@@ -73,3 +73,7 @@ Quedan pendientes la revisión cruzada, revisión del diseño por Verónica, val
 ## Uso de IA
 
 Se utilizó ChatGPT (OpenAI) para revisar develop y la propuesta de Gaytán, generar y revisar código y pruebas, ejecutar las comprobaciones y redactar documentación. Se reutilizó el diseño de Gaytán como base identificada, sin atribuirle una coordinación o aceptación que no se haya registrado. La revisión del integrante, del equipo y de Verónica queda pendiente de registro.
+
+## Corte posterior de integración conjunta
+
+La conexión que el corte de 114 pruebas señalaba como pendiente quedó implementada y probada con la pantalla del PR #3 y las correcciones de Fabián. La consulta de grupos usa el registro persistente compartido, y reservas comprueba estudiantes existentes activos antes de modificar datos. Se unificaron ambos formatos históricos de habilitación. El corte integrado tiene 138 pruebas aprobadas. Véase `INTEGRACION_ARTEAGA_PR3_FABIAN_2026-11-29.md` para fuentes, migración, evidencia y pendientes de revisión.

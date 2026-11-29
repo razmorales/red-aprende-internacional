@@ -2,25 +2,11 @@
 
 Recibe identidades resueltas por auth.resolve, igual que los módulos del piloto.
 """
-from app import groups, courses
+from app import groups, courses, teacher_courses
 
 
 def initialize(db):
-    db.executescript('''
-        CREATE TABLE IF NOT EXISTS teacher_courses (
-            course_id TEXT NOT NULL REFERENCES courses(id),
-            teacher_id TEXT NOT NULL REFERENCES users(id),
-            enabled INTEGER NOT NULL CHECK(enabled IN (0,1)),
-            changed_by TEXT NOT NULL, changed_at TEXT NOT NULL,
-            PRIMARY KEY(course_id,teacher_id)
-        );
-        CREATE TABLE IF NOT EXISTS teacher_course_events (
-            id INTEGER PRIMARY KEY, course_id TEXT NOT NULL REFERENCES courses(id),
-            teacher_id TEXT NOT NULL REFERENCES users(id),
-            before_enabled INTEGER, after_enabled INTEGER NOT NULL,
-            actor_id TEXT NOT NULL, occurred_at TEXT NOT NULL
-        );
-    ''')
+    teacher_courses.initialize(db)
 
 
 def _staff(actor):
@@ -54,10 +40,8 @@ def require_active_student(db, actor, student_id):
 
 
 def teacher_is_enabled(db, course_id, teacher_id):
-    """Callback confiable para groups.create. Activo Y habilitado en este curso."""
-    return db.execute('''SELECT 1 FROM teacher_courses tc JOIN users u ON u.id=tc.teacher_id
-        WHERE tc.course_id=? AND tc.teacher_id=? AND tc.enabled=1
-        AND u.role='teacher' AND u.active=1''', (course_id, teacher_id)).fetchone() is not None
+    """Consulta compartida por grupos y directorio; cuenta activa Y habilitación."""
+    return teacher_courses.is_enabled(db, course_id, teacher_id)
 
 
 def list_enabled_teachers(db, actor, course_id):
@@ -76,24 +60,7 @@ def set_teacher_enabled(db, actor, course_id, teacher_id, enabled):
         raise PermissionError('Dirección Internacional registra las habilitaciones del piloto.')
     if type(enabled) is not bool:
         raise ValueError('Indica habilitar o deshabilitar.')
-    with db:
-        db.execute('BEGIN IMMEDIATE')
-        courses.load(db, course_id)
-        teacher = db.execute('SELECT role,active FROM users WHERE id=?', (teacher_id,)).fetchone()
-        if teacher is None or teacher['role'] != 'teacher' or (enabled and not teacher['active']):
-            raise ValueError('Se requiere un docente existente y activo para habilitarlo.')
-        before = db.execute('SELECT enabled FROM teacher_courses WHERE course_id=? AND teacher_id=?', (course_id, teacher_id)).fetchone()
-        if before is not None and bool(before['enabled']) == enabled:
-            return
-        at = groups.now()
-        db.execute('''INSERT INTO teacher_courses VALUES (?,?,?,?,?)
-            ON CONFLICT(course_id,teacher_id) DO UPDATE SET enabled=excluded.enabled,
-            changed_by=excluded.changed_by,changed_at=excluded.changed_at''',
-            (course_id, teacher_id, int(enabled), actor['id'], at))
-        db.execute('''INSERT INTO teacher_course_events
-            (course_id,teacher_id,before_enabled,after_enabled,actor_id,occurred_at)
-            VALUES (?,?,?,?,?,?)''', (course_id, teacher_id, before['enabled'] if before else None,
-                                    int(enabled), actor['id'], at))
+    return teacher_courses.set_enabled(db, course_id, teacher_id, enabled, actor['id'])
 
 
 def list_active_teachers(db, actor):

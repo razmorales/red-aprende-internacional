@@ -1,21 +1,10 @@
 """Pantalla de gestión de grupos; delega reglas al módulo de Fabián."""
-import json
-import os
-from app import groups, courses
+from app import groups, courses, teacher_courses
 
 def habilitados(db, course_id):
-    """Registro de habilitaciones por curso, configurado fuera de la UI.
-    No equivale a una autorización de negocio: sin configuración, falla cerrado.
-    """
-    raw = json.loads(os.environ.get("RAI_TEACHER_COURSES", "{}"))
-    if not isinstance(raw, dict):
-        raise ValueError("Configuración docente inválida.")
-    ids = raw.get(course_id, [])
-    if not isinstance(ids, list) or not all(isinstance(x, str) for x in ids):
-        raise ValueError("Configuración docente inválida.")
-    return [dict(r) for r in db.execute(
-        "SELECT id,username FROM users WHERE role='teacher' AND active=1 ORDER BY username"
-    ) if r["id"] in ids]
+    """Consulta persistente compartida con Fabián y Arteaga."""
+    return teacher_courses.list_enabled(db, course_id)
+
 
 def crear(db, actor, course_id, name, teacher_id, capacity):
     country = actor.get("country")

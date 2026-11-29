@@ -17,6 +17,8 @@ class UserDirectoryTests(unittest.TestCase):
         for identifier, role, active, country in [('student','student',1,'CO'),('inactive','student',0,'MX'),('teacher','teacher',1,'ES'),('teacher-off','teacher',0,'MX')]:
             self.db.execute('INSERT INTO users(id,username,password_hash,salt,role,country,active) VALUES (?,?,?,?,?,?,?)', (identifier, identifier, 'not-a-password', 'salt', role, country, active))
         self.db.commit()
+        self.db.execute("INSERT INTO users(id,username,password_hash,salt,role) VALUES ('director','director','!fixture','00','international_director')")
+        self.db.commit()
         self.course = self.course_named('Curso A')
         self.other_course = self.course_named('Curso B')
 
@@ -95,5 +97,5 @@ class UserDirectoryTests(unittest.TestCase):
     def test_schema_upgrade_preserves_earlier_rows_without_auto_grants(self):
         u.initialize(self.db)
         u.initialize(self.db)
-        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM users').fetchone()[0], 4)
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM users').fetchone()[0], 5)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM teacher_courses').fetchone()[0], 0)
