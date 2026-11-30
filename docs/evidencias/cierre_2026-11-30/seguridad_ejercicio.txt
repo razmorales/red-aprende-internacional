@@ -1,0 +1,28 @@
+ANTES (fallo inyectado esperado)
+test_unknown_student (test_integridad_fabian.IntegrityTests.test_unknown_student) ... FAIL
+
+======================================================================
+FAIL: test_unknown_student (test_integridad_fabian.IntegrityTests.test_unknown_student)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/raziel/Documentos/ChatGPT/Ing. de Software/red-aprende-internacional/tests/test_integridad_fabian.py", line 63, in test_unknown_student
+    self.rejected_student('unknown')
+  File "/home/raziel/Documentos/ChatGPT/Ing. de Software/red-aprende-internacional/tests/test_integridad_fabian.py", line 46, in rejected_student
+    with self.assertRaises(PermissionError):
+AssertionError: PermissionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)
+
+DESPUÉS (corrección verificada)
+test_unknown_student (test_integridad_fabian.IntegrityTests.test_unknown_student) ... ok
+test_inactive_student_despite_active_actor (test_integridad_fabian.IntegrityTests.test_inactive_student_despite_active_actor) ... ok
+test_nonstudent_account_despite_student_actor (test_integridad_fabian.IntegrityTests.test_nonstudent_account_despite_student_actor) ... ok
+test_existing_active_student (test_integridad_fabian.IntegrityTests.test_existing_active_student) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK

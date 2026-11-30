@@ -1,0 +1,16 @@
+{
+  "tipo": "Ejercicio controlado de regresión y restauración; NO incidente real ni tiempo de desarrollo de una corrección nueva",
+  "commit_base": "85be1e4; código funcional probado f004115",
+  "entrada": "Identidad declarada de estudiante inexistente; base SQLite temporal y grupo abierto",
+  "problema_inyectado": "Retiro temporal en memoria de validación de existencia, perfil y estado activo",
+  "antes": "La prueba test_unknown_student detecta el fallo: PermissionError no lanzado",
+  "deteccion_utc": "2026-11-30T13:12:47.344142+00:00",
+  "verificacion_utc": "2026-11-30T13:12:47.364610+00:00",
+  "duracion_segundos": 0.02046748300199397,
+  "duracion_horas": 5.685411944998325e-06,
+  "meta_horas": 48,
+  "cumple_en_ejercicio": true,
+  "correccion": "Restauración de función original con validación transaccional; sin cambios en archivos productivos",
+  "salida": "4/4 verificaciones aprobadas: desconocido, inactivo, perfil incorrecto rechazados sin efectos; estudiante válido admitido",
+  "limitacion": "Mide restauración/verificación de un control conocido en laboratorio; no estima respuesta a incidentes reales ni cierra CP-007 ante la clienta"
+}
