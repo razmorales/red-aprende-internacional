@@ -12,7 +12,7 @@ La versión integrada reúne las aportaciones de los cuatro integrantes: cursos,
 
 - [PDF del avance enviado a la primera revisión, copia pública sin firma manuscrita](docs/avance/502_B_3_Avance.pdf).
 - [Documento de trabajo y SRS actualizado](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
-- [Prototipo navegable en Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332). 18 marcos; [actualización de Gaytán y alcance de la revisión estructural](docs/Avance_Gaytan_2026-11-29.md).
+- [Prototipo navegable en Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332). 34 marcos; [índice de cuatro recorridos de prueba](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) y [actualización de Gaytán y alcance de la revisión estructural](docs/Avance_Gaytan_2026-11-29.md).
 - [Informe de integración, seis escenarios y revisión visual](docs/Integracion_Arteaga_2026-11-28.md).
 - [Salida de las 143 pruebas actuales](docs/evidencias/integracion_pr6/pruebas_2026-11-29.txt).
 - [Índice de documentos y antecedentes](docs/README.md).
