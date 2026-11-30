@@ -12,7 +12,7 @@ La versión integrada reúne las aportaciones de los cuatro integrantes: cursos,
 
 - [PDF del avance enviado a la primera revisión, copia pública sin firma manuscrita](docs/avance/502_B_3_Avance.pdf).
 - [Documento de trabajo y SRS actualizado](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
-- [Prototipo navegable en Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332). 34 marcos; [índice de cuatro recorridos de prueba](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) y [actualización de Gaytán y alcance de la revisión estructural](docs/Avance_Gaytan_2026-11-29.md).
+- [Prototipo navegable en Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332). 46 marcos; [índice de cuatro recorridos de prueba](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) y [actualización de Gaytán y alcance de la revisión estructural](docs/Avance_Gaytan_2026-11-29.md).
 - [Informe de integración, seis escenarios y revisión visual](docs/Integracion_Arteaga_2026-11-28.md).
 - [Salida de las 143 pruebas actuales](docs/evidencias/integracion_pr6/pruebas_2026-11-29.txt).
 - [Índice de documentos y antecedentes](docs/README.md).
@@ -76,7 +76,7 @@ Las pruebas usan datos ficticios y bases temporales. Los registros de 39, 40, 67
 
 El equipo ya definió que Administración de Sede declara celebradas las sesiones de su sede y que, para las inscripciones tardías, se cuentan las sesiones celebradas desde la confirmación de la inscripción. Ambas decisiones están pendientes de validación por Verónica.
 
-Pendientes declarados: respuesta de la clienta; comprobación manual de la navegación en modo presentación y acceso anónimo al Figma (destinos de las conexiones nuevas y excepciones inspeccionados estructuralmente); rendimiento web con login; confirmar quién mantiene las habilitaciones y qué ocurre con los grupos existentes al revocar la habilitación de su docente; revisión del diseño de constancia por Verónica. La constancia vigente se descarga como PDF con validación al solicitar el archivo. El informe distingue lo observado de lo pendiente y no se presenta como servicio público terminado.
+Pendientes declarados: respuesta de la clienta; revisión visual del PDF exportado de Drive; Figma con recorridos principales y retornos probados por Gaytán, acceso anónimo confirmado por el usuario y 102 destinos inspeccionados estructuralmente (sin afirmar clic individual de todos); rendimiento web con login; confirmar quién mantiene las habilitaciones y qué ocurre con los grupos existentes al revocar la habilitación de su docente; revisión del diseño de constancia por Verónica. La constancia vigente se descarga como PDF con validación al solicitar el archivo. El informe distingue lo observado de lo pendiente y no se presenta como servicio público terminado.
 
 ## Método y calidad
 
