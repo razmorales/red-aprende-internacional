@@ -38,3 +38,28 @@ Se compararon el README, las tareas del documento compartido, [los ocho escenari
 | T4. Emisión y consulta de constancias | 35:339 | Emisión administrativa, consulta del titular, rechazo e invalidación | test_certificate_download, test_academics y test_mismo_estudiante_desde_inscripcion_hasta_constancia |
 
 Curso publicado, grupo abierto y cuentas aprovisionadas siguen siendo precondiciones, no nuevas tareas. Se incorporaron cinco capturas adicionales del prototipo al apartado 5.7 de Drive (índice y una por tarea); la escritura fue confirmada. No se publican capturas privadas en GitHub. El diseño PDF y las decisiones de negocio pendientes conservan su estado de revisión por Verónica. El prototipo representa los escenarios mediante datos ficticios y botones de navegación, no reproduce la concurrencia ni ejecuta las reglas; los 143 resultados corresponden a la evidencia previa, no a una nueva ejecución. Se utilizó ChatGPT (OpenAI) como apoyo en la comparación, edición e inspección estructural. Queda pendiente recorrido manual, acceso anónimo y revisión visual de la maquetación de Drive.
+
+## Validación manual del prototipo — cierre del 29/11/2026
+
+Gaytán recorrió el prototipo en modo presentación y remitió capturas de los escenarios; confirmó acceso anónimo y funcionamiento de los retornos y cancelaciones probados. Inspección estructural final: 46 marcos, 102 acciones de navegación, cero destinos inexistentes y cero marcos sin salida configurada. Los 34 marcos y 42 conexiones nuevas corresponden al corte anterior. No se afirma que los 102 enlaces se hayan pulsado individualmente.
+
+| Recorrido o escenario | Resultado esperado | Resultado observado | Estado | Problema/corrección |
+|---|---|---|---|---|
+| Acceso anónimo e índice | Abrir y navegar sin permisos | Usuario confirma acceso sin sesión y cuatro recorridos accesibles | Conforme según comprobación del usuario | Sin cambio de permisos |
+| T1 reserva y aprobación | Madrid, 45.50 EUR, 30 min, mismo cupo | Capturas P-MAD-01, MAD-DEMO-01, confirmado, 0 disponibles | Conforme tras repetir | Antes saltaba a 350 MXN; separado escenario Madrid |
+| T1 dos perfiles | Mismo pago, moneda y estado | Estudiante y Administración muestran P-MAD-01, 45.50 EUR, aprobado | Conforme visual | Se añadió consulta administrativa |
+| T1 rechazo, vencimiento y límite | No confirmar, liberar cupo, conservar intento | Capturas de rechazo, vencimiento a 16:30 y límite exacto | Conforme visual | No ejecuta reloj real |
+| T1 duplicado y último cupo | Rechazo duplicado; uno confirmado | Pantallas muestran rechazo y un confirmado, cero disponibles | Conforme visual | No ejecuta concurrencia |
+| T1 grupo lleno y alternativa | Alternativa Madrid mismo curso | Captura 45.50 EUR, 3 lugares, original lleno; retornos confirmados | Conforme tras repetir | Antes retornaba a México; se separaron pantallas |
+| T2 programación y consulta | Horario local en tres países | 10/11 18:00 México, 19:00 Bogotá, 11/11 01:00 Madrid | Conforme visual | Sin cambio |
+| T2 cancelación y reprogramación | Sin acceso ni ausencia; nueva fecha y referencia | Cancelación visible; SES-MX-02 refiere SES-MX-01, 12/11 México/Bogotá y 13/11 Madrid | Conforme tras repetir | Antes mostraba fecha original; nueva pantalla |
+| T2 sede ajena | Rechazo, datos intactos | Pantalla de restricción y retornos confirmados | Conforme visual | No prueba permisos reales |
+| T3 captura y cierre | A 100%, B 0%, ambos 70/100; cierre por Coordinación | Capturas de captura, cierre y emisión administrativa | Conforme visual | Se precisó estado previo al cierre |
+| T3 registro faltante | Identificar alumno, sesión y dato | B, SES-MX-02, asistencia faltante | Conforme tras repetir | Se añadió identificador específico |
+| T3 corrección | Solicitud, autorización independiente, aplicación | COR-MX-01, 70→65, tres perfiles/pasos representados; retornos confirmados | Conforme tras repetir | Antes resumido en un marco; se separaron tres etapas |
+| T4 emisión y consulta | A, mismo grupo y folio | Vista previa A, RAI-DEMO-001, 100%, 70/100; retorno confirmado | Conforme tras repetir | Antes participante distinto; vista separada y folio visible |
+| T4 rechazo y sin celebradas | B no cumple; asistencia no calculable bloquea | Capturas de rechazo, asistencia no calculable y emisión bloqueada | Conforme visual | Sin ejecución real |
+| T4 invalidación | Folio invalidado tras nota 65 | COR-MX-01, RAI-DEMO-001, descarga rechazada | Conforme visual | Se precisó identificador y motivo |
+| PDF de Drive | Capturas legibles y enlace funcional | Pendiente revisión visual del PDF exportado | Pendiente | No acreditar hasta abrir PDF |
+
+Las capturas son evidencia de navegación conceptual con datos ficticios, no de pagos, concurrencia, permisos del backend ni generación real de constancia. Las 143 pruebas de aplicación corresponden al PR #6. El diseño de constancia y acuerdos pendientes no se consideran aceptados por Verónica. No se agregaron funciones de aplicación. ChatGPT apoyó edición, revisión de capturas e inspección estructural; Gaytán efectuó los clics manuales.
