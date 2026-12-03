@@ -39,6 +39,24 @@ jobs:
           python -m unittest discover -s tests -v 2>&1 | tee ci-evidence/sqlite.txt
       - name: Regresión PostgreSQL 16 y carga
         run: python -m examples.postgres_lab --output-dir ci-evidence/postgresql
+      - name: Respaldo y restauración en bases nuevas
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+          RAI_DATABASE_URL: postgresql://postgres@127.0.0.1:5432/rai_backup_source
+        run: |
+          docker exec "$PG_CONTAINER" createdb -U postgres rai_backup_source
+          docker exec "$PG_CONTAINER" createdb -U postgres rai_backup_restored
+          python -m examples.setup_postgresql --credentials-file "$RUNNER_TEMP/rai-ci.credentials.json"
+          python -m examples.backup_smoke prepare
+          docker exec "$PG_CONTAINER" pg_dump -U postgres -d rai_backup_source -Fc --no-owner --no-privileges -f /tmp/rai-demo.dump
+          docker exec "$PG_CONTAINER" pg_restore -U postgres -d rai_backup_restored --no-owner --no-privileges --exit-on-error --single-transaction /tmp/rai-demo.dump
+          python -m examples.backup_smoke verify --output ci-evidence/postgresql/backup_restore.json
+          rm -f "$RUNNER_TEMP/rai-ci.credentials.json"
+      - name: Resumen de resultados
+        if: always()
+        run: |
+          if [ -f ci-evidence/postgresql/summary.json ]; then cat ci-evidence/postgresql/summary.json; fi
+          if [ -f ci-evidence/postgresql/backup_restore.json ]; then cat ci-evidence/postgresql/backup_restore.json; fi
       - name: Evidencia de laboratorio
         if: always()
         uses: actions/upload-artifact@v4

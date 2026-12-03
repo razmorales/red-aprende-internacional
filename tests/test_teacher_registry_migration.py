@@ -11,6 +11,7 @@ class TeacherRegistryMigrationTests(unittest.TestCase):
         self.addCleanup(db.close)
         db.executescript("CREATE TABLE courses(id TEXT PRIMARY KEY); CREATE TABLE users(id TEXT PRIMARY KEY,username TEXT,role TEXT,active INTEGER); INSERT INTO courses VALUES ('c'); INSERT INTO users VALUES ('t','docente','teacher',1);")
         db.execute('CREATE TABLE teacher_courses ('+definition+')')
+        db.commit()  # La preparación del esquema debe terminar antes de la migración PG.
         return db
 
     def test_fabian_grant_preserves_date_and_becomes_revocable(self):
