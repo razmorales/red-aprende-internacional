@@ -1,4 +1,5 @@
 """Compatibilidad entre los formatos persistentes de Fabián y Arteaga."""
+from app import database
 import sqlite3
 import unittest
 from app import teacher_courses
@@ -6,10 +7,9 @@ from app import teacher_courses
 
 class TeacherRegistryMigrationTests(unittest.TestCase):
     def database(self, definition):
-        db=sqlite3.connect(':memory:')
-        db.row_factory=sqlite3.Row
+        db=database.connect(':memory:')
         self.addCleanup(db.close)
-        db.executescript("CREATE TABLE courses(id TEXT PRIMARY KEY); CREATE TABLE users(id TEXT PRIMARY KEY,username,role,active); INSERT INTO courses VALUES ('c'); INSERT INTO users VALUES ('t','docente','teacher',1);")
+        db.executescript("CREATE TABLE courses(id TEXT PRIMARY KEY); CREATE TABLE users(id TEXT PRIMARY KEY,username TEXT,role TEXT,active INTEGER); INSERT INTO courses VALUES ('c'); INSERT INTO users VALUES ('t','docente','teacher',1);")
         db.execute('CREATE TABLE teacher_courses ('+definition+')')
         return db
 

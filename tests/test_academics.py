@@ -1,4 +1,6 @@
 """Escenarios de aceptación de Arteaga. Bases temporales y reloj de inscripción fijo."""
+from app import database
+from test_db_support import fail_write
 import sqlite3
 import tempfile
 import unittest
@@ -245,8 +247,8 @@ class AcademicTests(unittest.TestCase):
 
     def test_failed_audit_rolls_back_academic_change(self):
         with self.db:
-            self.db.execute("CREATE TRIGGER reject_academic_audit BEFORE INSERT ON academic_events BEGIN SELECT RAISE(ABORT,'Fallo simulado de persistencia'); END")
-        with self.assertRaises(sqlite3.IntegrityError):
+            fail_write(self.db, 'reject_academic_audit', 'academic_events', 'INSERT')
+        with self.assertRaises(database.INTEGRITY_ERRORS):
             a.record(self.db, self.teacher, self.gid, 'student', 'grade', 100)
         self.assertIsNone(a.value_at(self.db, self.gid, 'student', 'grade'))
 

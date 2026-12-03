@@ -1,12 +1,13 @@
+from app import database
 import sqlite3
 import unittest
 from app.recorrido import importe, propias, grupos_confirmados, ACTORES
 
 class TestRecorrido(unittest.TestCase):
     def setUp(self):
-        self.db=sqlite3.connect(':memory:')
+        self.db=database.connect(':memory:')
         self.addCleanup(self.db.close)
-        self.db.execute('CREATE TABLE enrollments(id,group_id,student_id,status,reserved_at)')
+        self.db.execute('CREATE TABLE enrollments(id TEXT,group_id TEXT,student_id TEXT,status TEXT,reserved_at TEXT)')
         self.actor=ACTORES['Estudiante demo']
         self.db.executemany('INSERT INTO enrollments VALUES (?,?,?,?,?)', [
             ('a','g1',self.actor['id'],'confirmed','1'),('b','g2',self.actor['id'],'reserved','2'),('c','g3','other','confirmed','3')])

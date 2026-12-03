@@ -1,3 +1,4 @@
+from app import database
 import tempfile
 import unittest
 from pathlib import Path
@@ -59,7 +60,7 @@ class CourseTests(unittest.TestCase):
         item = courses.create(self.db, DIRECTOR, DATA)
         courses.publish(self.db, DIRECTOR, item['id'])
         with self.db:
-            self.db.execute('BEGIN IMMEDIATE')
+            database.begin_write(self.db)
             courses.lock_academic_criteria(self.db, DIRECTOR, item['id'])
         with self.assertRaises(courses.CourseError):
             courses.update(self.db, DIRECTOR, item['id'], dict(DATA, attendance_min=1))
@@ -76,7 +77,7 @@ class CourseTests(unittest.TestCase):
         courses.publish(self.db, DIRECTOR, item['id'])
         with self.assertRaises(RuntimeError):
             with self.db:
-                self.db.execute('BEGIN IMMEDIATE')
+                database.begin_write(self.db)
                 courses.lock_academic_criteria(self.db, DIRECTOR, item['id'])
                 raise RuntimeError('La apertura del grupo falló')
         self.assertFalse(courses.load(self.db, item['id'])['academic_locked'])
