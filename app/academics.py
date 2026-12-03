@@ -10,8 +10,17 @@ from app import auth, courses, enrollments, groups, user_directory
 
 def connect(path):
     db = enrollments.connect(path)
-    auth.initialize(db)
-    user_directory.initialize(db)
+    try:
+        auth.initialize(db)
+        user_directory.initialize(db)
+        database.ensure_schema(db, 'academics-v1', _initialize)
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def _initialize(db):
     database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS sesiones (
             id TEXT PRIMARY KEY, grupo_id TEXT NOT NULL, nombre TEXT NOT NULL,
@@ -58,7 +67,6 @@ def connect(path):
             suffix = ' DEFERRABLE INITIALLY IMMEDIATE' if database.is_postgres(db) else ''
             db.execute('ALTER TABLE sesiones ADD COLUMN sesion_original_id TEXT REFERENCES sesiones(id)' + suffix)
         db.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_sesion_original ON sesiones(sesion_original_id)')
-    return db
 
 
 def audit(db, actor, group_id, action, before=None, after=None, reason=None):

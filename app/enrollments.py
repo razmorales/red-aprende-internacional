@@ -22,6 +22,15 @@ class FullGroup(EnrollmentError):
 
 def connect(path):
     db = groups.connect(path)
+    try:
+        database.ensure_schema(db, 'enrollments-v1', _initialize)
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def _initialize(db):
     database.schema_script(db, """
         CREATE TABLE IF NOT EXISTS enrollments (
             id TEXT PRIMARY KEY,
@@ -66,7 +75,6 @@ def connect(path):
             occurred_at TEXT NOT NULL
         );
     """)
-    return db
 
 
 def instant(clock=None):

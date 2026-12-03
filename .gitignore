@@ -27,3 +27,10 @@ __pycache__/
 *.pyc
 *.pyo
 .streamlit/secrets.toml
+
+# PostgreSQL y respaldos locales: no publicar credenciales ni datos
+*.dump
+*.backup
+*.pgpass
+*.credentials.json
+.rai-demo-credentials.json

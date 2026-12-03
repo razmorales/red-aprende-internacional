@@ -8,7 +8,6 @@ import os
 import re
 import sqlite3
 from contextlib import contextmanager
-from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 try:
@@ -194,6 +193,22 @@ def atomic_write(db):
         db._atomic = False
 
 
+def ensure_schema(db, key, initializer):
+    """Migraciones versionadas; no ejecutar DDL en cada consulta PostgreSQL."""
+    if not is_postgres(db):
+        return initializer(db)
+    def installed():
+        return table_exists(db, 'rai_schema_versions') and db.execute(
+            'SELECT 1 FROM rai_schema_versions WHERE version=?', (key,)).fetchone() is not None
+    if installed():
+        return
+    with atomic_write(db):
+        db.execute('CREATE TABLE IF NOT EXISTS rai_schema_versions(version TEXT PRIMARY KEY)')
+        if not installed():
+            initializer(db)
+            db.execute('INSERT INTO rai_schema_versions(version) VALUES (?)', (key,))
+
+
 def schema_script(db, script):
     if is_postgres(db):
         # IDs de eventos generados por el servidor; IDs de dominio siguen siendo texto.
@@ -228,6 +243,10 @@ def defer_foreign_keys(db):
         db.execute('SET CONSTRAINTS ALL DEFERRED')
     else:
         db.execute('PRAGMA defer_foreign_keys=ON')
+
+
+def testing_postgres():
+    return _test_factory is not None
 
 
 def version_info(db):

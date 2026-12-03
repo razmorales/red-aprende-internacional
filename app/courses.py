@@ -15,6 +15,15 @@ class CourseError(ValueError):
 
 def connect(path):
     db = database.connect(path)
+    try:
+        database.ensure_schema(db, 'courses-v1', _initialize)
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def _initialize(db):
     database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS courses (
             id TEXT PRIMARY KEY,
@@ -41,7 +50,6 @@ def connect(path):
         database.begin_write(db)
         if 'academic_locked' not in database.column_names(db, 'courses'):
             db.execute('ALTER TABLE courses ADD COLUMN academic_locked INTEGER NOT NULL DEFAULT 0')
-    return db
 
 
 def authorize(actor):

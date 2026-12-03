@@ -19,8 +19,17 @@ class GroupError(ValueError):
 
 def connect(path):
     db = courses.connect(path)
-    auth.initialize(db)
-    teacher_courses.initialize(db)
+    try:
+        auth.initialize(db)
+        teacher_courses.initialize(db)
+        database.ensure_schema(db, 'groups-v1', _initialize)
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def _initialize(db):
     database.schema_script(db, """
         CREATE TABLE IF NOT EXISTS groups (
             id TEXT PRIMARY KEY,
@@ -47,7 +56,6 @@ def connect(path):
             occurred_at TEXT NOT NULL
         );
     """)
-    return db
 
 
 def now():

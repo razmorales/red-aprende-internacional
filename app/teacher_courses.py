@@ -4,6 +4,10 @@ from datetime import datetime, timezone
 
 
 def initialize(db):
+    database.ensure_schema(db, 'teacher-courses-v1', _initialize)
+
+
+def _initialize(db):
     database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS teacher_courses (
             course_id TEXT NOT NULL REFERENCES courses(id),
@@ -31,7 +35,8 @@ def initialize(db):
         at = datetime.now(timezone.utc).isoformat()
         db.execute('''UPDATE teacher_courses SET
             enabled_at=COALESCE(enabled_at,changed_at,?),
-            changed_at=COALESCE(changed_at,enabled_at,?)''', (at, at))
+            changed_at=COALESCE(changed_at,enabled_at,?)
+            WHERE enabled_at IS NULL OR changed_at IS NULL''', (at, at))
 
 
 def set_enabled(db, course_id, teacher_id, enabled, actor_id='server-provisioning'):
