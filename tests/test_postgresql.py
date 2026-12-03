@@ -76,3 +76,29 @@ class PostgresTests(unittest.TestCase):
             token = auth.login(self.db, username, password)
             self.assertEqual(auth.resolve(self.db, token)['username'], username)
             auth.logout(self.db, token)
+
+    def test_migration_from_current_sqlite_preserves_ids_and_events(self):
+        from examples.migrate_sqlite_to_postgres import migrate
+        source = Path(self.tmp.name)/'source.sqlite3'
+        director = dict(id='director', role='international_director', active=True)
+        data = dict(name='Migración', description='Prueba', objectives='Conservar historial', attendance_min=80, grade_min=70)
+        factory = database._test_factory
+        try:
+            database._test_factory = None
+            with closing(academics.connect(source)) as old:
+                item = courses.create(old, director, data)
+                courses.publish(old, director, item['id'])
+        finally:
+            database._test_factory = factory
+        first = migrate(source, self.db)
+        self.assertEqual(first['courses'], 1)
+        self.assertEqual(first['course_events'], 2)
+        self.assertEqual(courses.load(self.db, item['id'])['status'], 'published')
+        before = snapshot(self.db)
+        self.assertEqual(migrate(source, self.db), first)
+        self.assertEqual(snapshot(self.db), before)
+        courses.create(self.db, director, dict(data, name='Después'))
+        self.assertEqual(self.db.execute('SELECT MAX(id) FROM course_events').fetchone()[0], 3)
+        with self.assertRaises(ValueError):
+            migrate(source, self.db)
+        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM courses').fetchone()[0], 2)
