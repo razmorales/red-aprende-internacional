@@ -1,4 +1,5 @@
 """Reservas e inscripciones. Identidad y reloj controlados por el servidor."""
+from app import database
 import json
 import sqlite3
 from time import monotonic, sleep
@@ -21,7 +22,7 @@ class FullGroup(EnrollmentError):
 
 def connect(path):
     db = groups.connect(path)
-    db.executescript("""
+    database.schema_script(db, """
         CREATE TABLE IF NOT EXISTS enrollments (
             id TEXT PRIMARY KEY,
             group_id TEXT NOT NULL REFERENCES groups(id),
@@ -161,6 +162,9 @@ def offer(db, actor, course_id, *, clock=None):
 
 
 def _begin_reservation(db):
+    if database.is_postgres(db):
+        database.begin_write(db)
+        return
     """Reintentos acotados solo al adquirir el bloqueo; no repetir escrituras."""
     start = monotonic()
     timeout = db.execute('PRAGMA busy_timeout').fetchone()[0]
@@ -170,7 +174,7 @@ def _begin_reservation(db):
             remaining = max(0, int((deadline - monotonic()) * 1000))
             db.execute(f'PRAGMA busy_timeout={min(20, remaining)}')
             try:
-                db.execute('BEGIN IMMEDIATE')
+                database.begin_write(db)
                 return
             except sqlite3.OperationalError as exc:
                 code = getattr(exc, 'sqlite_errorcode', 0) or 0
@@ -184,7 +188,7 @@ def _begin_reservation(db):
 
 
 def reserve(db, actor, group_id, *, clock=None):
-    """Comprobar y ocupar el cupo en una única transacción SQLite."""
+    """Comprobar y ocupar el cupo en una única transacción de escritura."""
     groups.identity(actor)
     if actor['role'] != 'student':
         raise PermissionError('Solo el estudiante solicita su inscripción.')
@@ -197,7 +201,7 @@ def reserve(db, actor, group_id, *, clock=None):
         moment = instant(clock)
         at = stamp(moment)
         group = groups.load(db, group_id)
-        academic_table = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='academic_groups'").fetchone()
+        academic_table = database.table_exists(db, 'academic_groups')
         if academic_table and db.execute('SELECT 1 FROM academic_groups WHERE group_id=? AND closed_at IS NOT NULL', (group_id,)).fetchone():
             raise EnrollmentError('El grupo tiene cierre académico.')
         if group['status'] != 'open' or group['price_minor'] is None:
@@ -251,7 +255,7 @@ def get(db, actor, enrollment_id, *, clock=None):
     """Consulta autorizada; refleja el vencimiento aun sin una tarea en segundo plano."""
     groups.identity(actor)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         item = _load(db, enrollment_id)
         group = groups.load(db, item['group_id'])
         if not _can_read(actor, item, group):
@@ -263,7 +267,7 @@ def get(db, actor, enrollment_id, *, clock=None):
 def cancel(db, actor, enrollment_id, *, clock=None):
     groups.identity(actor)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         item = _load(db, enrollment_id)
         group = groups.load(db, item['group_id'])
         if not _can_manage(actor, group):
@@ -285,7 +289,7 @@ def set_capacity(db, actor, group_id, capacity, *, clock=None):
     if type(capacity) is not int or capacity <= 0:
         raise EnrollmentError('La capacidad debe ser un entero positivo.')
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         before = groups.load(db, group_id)
         if not _can_manage(actor, before):
             raise PermissionError('Solo Administración de la sede modifica sus cupos.')

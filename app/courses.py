@@ -1,4 +1,5 @@
 """Cursos y publicación. Adaptador local de prueba; requiere identidad del servidor."""
+from app import database
 import argparse
 import json
 import sqlite3
@@ -13,10 +14,8 @@ class CourseError(ValueError):
 
 
 def connect(path):
-    db = sqlite3.connect(path, timeout=10)
-    db.row_factory = sqlite3.Row
-    db.execute('PRAGMA foreign_keys = ON')
-    db.executescript('''
+    db = database.connect(path)
+    database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS courses (
             id TEXT PRIMARY KEY,
             name TEXT NOT NULL,
@@ -38,10 +37,10 @@ def connect(path):
             occurred_at TEXT NOT NULL
         );
     ''')
-    columns = {row[1] for row in db.execute("PRAGMA table_info(courses)")}
-    if "academic_locked" not in columns:
-        db.execute("ALTER TABLE courses ADD COLUMN academic_locked INTEGER NOT NULL DEFAULT 0")
-        db.commit()
+    with db:
+        database.begin_write(db)
+        if 'academic_locked' not in database.column_names(db, 'courses'):
+            db.execute('ALTER TABLE courses ADD COLUMN academic_locked INTEGER NOT NULL DEFAULT 0')
     return db
 
 
@@ -110,7 +109,7 @@ def update(db, actor, course_id, payload):
     authorize(actor)
     data = validate(payload)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         before = load(db, course_id)
         changed_thresholds = any(
             Decimal(before[field]) != Decimal(data[field])
@@ -130,7 +129,7 @@ def update(db, actor, course_id, payload):
 def publish(db, actor, course_id):
     authorize(actor)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         before = load(db, course_id)
         if before['status'] == 'published':
             return before

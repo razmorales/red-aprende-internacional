@@ -1,4 +1,5 @@
 """Resultados del pago simulado; sin cobros ni devoluciones reales."""
+from app import database
 from app import enrollments as e
 from app import groups
 
@@ -11,7 +12,7 @@ def respond(db, actor, payment_id, outcome, *, clock=None):
     if outcome not in ('approved', 'rejected'):
         raise e.EnrollmentError('Resultado de pago inválido.')
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         row = db.execute('SELECT * FROM payment_attempts WHERE id=?',
                          (payment_id,)).fetchone()
         if row is None:

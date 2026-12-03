@@ -1,4 +1,5 @@
 """Aprovisionamiento local explícito. Ejecutar con python -m examples.setup_arteaga."""
+from app import database
 import argparse
 import getpass
 import sqlite3
@@ -44,8 +45,8 @@ def import_sessions(db, path):
         old.row_factory = sqlite3.Row
         records = [dict(r) for r in old.execute('SELECT * FROM sesiones')]
     with db:
-        db.execute('BEGIN IMMEDIATE')
-        db.execute('PRAGMA defer_foreign_keys=ON')
+        database.begin_write(db)
+        database.defer_foreign_keys(db)
         for row in records:
             if db.execute('SELECT 1 FROM groups WHERE id=?', (row['grupo_id'],)).fetchone() is None:
                 raise ValueError('La sesión corresponde a un grupo desconocido: '+row['grupo_id'])

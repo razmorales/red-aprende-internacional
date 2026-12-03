@@ -1,9 +1,10 @@
 """Registro compartido de habilitaciones por curso para grupos y directorio."""
+from app import database
 from datetime import datetime, timezone
 
 
 def initialize(db):
-    db.executescript('''
+    database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS teacher_courses (
             course_id TEXT NOT NULL REFERENCES courses(id),
             teacher_id TEXT NOT NULL REFERENCES users(id),
@@ -20,8 +21,8 @@ def initialize(db):
         );
     ''')
     with db:
-        db.execute('BEGIN IMMEDIATE')
-        columns = {r['name'] for r in db.execute('PRAGMA table_info(teacher_courses)')}
+        database.begin_write(db)
+        columns = database.column_names(db, 'teacher_courses')
         additions = {'enabled_at': 'TEXT', 'enabled': 'INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1))',
                      'changed_by': 'TEXT', 'changed_at': 'TEXT'}
         for name, definition in additions.items():
@@ -38,7 +39,7 @@ def set_enabled(db, course_id, teacher_id, enabled, actor_id='server-provisionin
     if type(enabled) is not bool:
         raise ValueError('Indica habilitar o deshabilitar.')
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         if db.execute('SELECT 1 FROM courses WHERE id=?', (course_id,)).fetchone() is None:
             raise ValueError('Curso inexistente.')
         teacher = db.execute('SELECT role,active FROM users WHERE id=?', (teacher_id,)).fetchone()

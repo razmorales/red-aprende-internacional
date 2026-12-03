@@ -1,4 +1,5 @@
 """Interfaz del piloto local con cuentas e identidades resueltas por el servidor."""
+from app import database
 from contextlib import closing
 from app import academics, teacher_courses
 from decimal import Decimal
@@ -8,7 +9,7 @@ import importlib
 import sqlite3
 import os
 
-DB = os.environ.get('RAI_DB_PATH', str(Path(__file__).resolve().parents[1] / 'rai_integracion_demo.sqlite3'))
+DB = database.configured_path(Path(__file__).resolve().parents[1] / 'rai_integracion_demo.sqlite3')
 ACTORES = {
     'Estudiante demo': {'id':'demo-student-ja','role':'student','active':True},
     'Dirección demo': {'id':'demo-director-ja','role':'international_director','active':True},
@@ -137,8 +138,10 @@ def mostrar_recorrido(pagina, actor=None):
             elif pagina in ('Académico','Constancias'):
                 from app.academic_ui import show
                 show(st, db, actor, pagina)
-    except (ValueError,PermissionError,sqlite3.Error) as exc:
+    except (ValueError, PermissionError) as exc:
         st.error(str(exc))
+    except database.DB_ERRORS:
+        st.error('No se pudo completar la operación de base de datos. Intenta nuevamente.')
 
 
 def mostrar_sesiones_vinculadas(st, m, db, actor):
