@@ -4,7 +4,7 @@
 Fecha de preparación: 02/12/2026.  
 Rama: `feature/despliegue-postgresql-fabian`.  
 Base: develop `e8c55656274a6506484bf4476dce95a42b549ce3`.  
-Estado: implementación propuesta; pendiente de ejecutar la regresión real y validar publicación. No se modifica main, develop, Figma, alcance ni SRS compartido. CP-007 sigue sujeto a seguimiento y aceptación explícita de Verónica.
+Estado: implementación verificada en laboratorio CI PostgreSQL 16.16; pendiente de ejecución en el equipo local y publicación en Neon/Community Cloud. No se modifica main, develop, Figma, alcance ni SRS compartido. CP-007 sigue sujeto a seguimiento y aceptación explícita de Verónica.
 
 ## 1. Objetivo y decisiones
 
@@ -79,7 +79,7 @@ Si se requiere conservar una copia SQLite actualizada, detener escrituras en el 
 python -m examples.migrate_sqlite_to_postgres --source /ruta/privada/copia.sqlite3 --confirm-demo-only
 ```
 
-El script abre la copia en solo lectura, verifica integridad y esquema, conserva IDs e historial, ordena las referencias de sesiones/constancias, copia todas las entidades de negocio en una transacción y ajusta identidades de eventos. Rechaza conflictos, filas adicionales y referencias inconsistentes; no sobrescribe ni borra filas. Repetición exacta no duplica. No copia tokens de login; iniciar sesión de nuevo. No ejecutar la semilla sobre una migración salvo revisión del equipo. Este procedimiento requiere prueba real antes de usarlo como migración de entrega.
+El script abre la copia en solo lectura, verifica integridad y esquema, conserva IDs e historial, ordena las referencias de sesiones/constancias, copia todas las entidades de negocio en una transacción y ajusta identidades de eventos. Rechaza conflictos, filas adicionales y referencias inconsistentes; no sobrescribe ni borra filas. Repetición exacta no duplica. No copia tokens de login; iniciar sesión de nuevo. No ejecutar la semilla sobre una migración salvo revisión del equipo. El procedimiento se verificó en CI con una copia SQLite sintética del esquema actual, incluida repetición sin duplicados, conservación de IDs y eventos, secuencia y rechazo de conflicto. No se ha migrado una base real del equipo.
 
 ### Respaldo y restauración PostgreSQL
 
@@ -92,7 +92,7 @@ pg_dump -h HOST -U USUARIO -d BASE -W -Fc --no-owner --no-privileges -f "$HOME/r
 pg_restore -h HOST -U USUARIO -d BASE_NUEVA -W --no-owner --no-privileges --exit-on-error --single-transaction "$HOME/rai-demo.dump"
 ```
 
-BASE_NUEVA debe existir y estar vacía, creada previamente desde la consola Neon o el servidor local. En servidor local sin TLS, usar configuración local apropiada; no desactivar TLS remoto. No usar --clean ni restaurar sobre una base activa. Validar conteos, login y recorrido en destino antes de cambiar secreto. Los respaldos contienen hashes de contraseñas, tokens y datos; tratarlos como confidenciales. Revocar tokens del destino antes de compartirlo. Pendiente ensayar respaldo/restauración con datos ficticios y guardar evidencia de conteos.
+BASE_NUEVA debe existir y estar vacía, creada previamente desde la consola Neon o el servidor local. En servidor local sin TLS, usar configuración local apropiada; no desactivar TLS remoto. No usar --clean ni restaurar sobre una base activa. Validar conteos, login y recorrido en destino antes de cambiar secreto. Los respaldos contienen hashes de contraseñas, tokens y datos; tratarlos como confidenciales. Revocar tokens del destino antes de compartirlo. Verificado con pg_dump/pg_restore en dos bases descartables del servicio CI: igualdad de registros de 18 tablas de negocio, constancia elegible y escritura posterior. No se ha ejecutado en Neon ni en la computadora del integrante.
 
 ## 4. Community Cloud y Neon (solo Free)
 
@@ -107,17 +107,17 @@ Limitaciones verificadas en documentación pública al 02/12/2026: Neon Free ofr
 
 | Entrada / caso | Esperado | Observado PostgreSQL | Evidencia prevista |
 |---|---|---|---|
-| T1: dos conexiones, un cupo; duplicado; reserva y pago en límite | Una reserva, sin sobrecupo; duplicado rechazado; pago exactamente al vencer no confirma | Pendiente | test_enrollments, test_payments, revision_veronica.json |
-| Estudiante inexistente/inactivo/perfil incorrecto; docente no habilitado | Rechazo sin reserva/pago/cupo/historial; sin grupo inválido | Pendiente | test_integridad_fabian, test_user_directory |
-| T2: sesiones, cancelación, reprogramación, fecha de sede y permisos ajenos | Mismo instante; enlace retirado; referencia original; rechazo de sede ajena | Pendiente | test_sesiones, test_academics, test_interfaces_integradas |
-| T3: asistencia, notas, cierre incompleto y corrección autorizada | Solo docente asignado; exclusión de canceladas; cierre bloqueado con registros faltantes; historial | Pendiente | test_academics, test_interfaces_integradas |
-| T4: cumple/no cumple, emisión concurrente, invalidación y descarga PDF | Folio único, rechazo correcto, sustitución vinculada, descarga autorizada | Pendiente | test_certificate_download, test_academics |
-| Fallo inducido de auditoría/pago/apertura | Rollback sin cambios parciales | Pendiente | test_academics, test_groups, test_payments, test_enrollments |
-| Bloqueo PG, timeout, reconexión, semilla y migración | Exclusión y rollback; persistencia; semilla repetible; identidad sin duplicados | Pendiente | test_postgresql |
-| 20 hilos, 5 rondas, 100 cursos, 300 grupos, 3,000 inscripciones, 100 muestras/operación | P95 <=1,000 ms por operación, integridad y cero sobrecupos | Pendiente | carga_1.json, carga_2.json |
+| T1: dos conexiones, un cupo; duplicado; reserva y pago en límite | Una reserva, sin sobrecupo; duplicado rechazado; pago exactamente al vencer no confirma | Aprobado en CI: concurrencia, límites, duplicidad, pagos y RV 8/8 | test_enrollments, test_payments, postgresql.txt |
+| Estudiante inexistente/inactivo/perfil incorrecto; docente no habilitado | Rechazo sin reserva/pago/cupo/historial; sin grupo inválido | Aprobado en CI: validaciones y rechazo sin mutaciones | test_integridad_fabian, test_user_directory |
+| T2: sesiones, cancelación, reprogramación, fecha de sede y permisos ajenos | Mismo instante; enlace retirado; referencia original; rechazo de sede ajena | Aprobado en CI: casos de sesiones y recorrido integrado AppTest | test_sesiones, test_academics, test_interfaces_integradas |
+| T3: asistencia, notas, cierre incompleto y corrección autorizada | Solo docente asignado; exclusión de canceladas; cierre bloqueado con registros faltantes; historial | Aprobado en CI: cierre, correcciones e historial | test_academics, test_interfaces_integradas |
+| T4: cumple/no cumple, emisión concurrente, invalidación y descarga PDF | Folio único, rechazo correcto, sustitución vinculada, descarga autorizada | Aprobado en CI: emisión concurrente, invalidación y descarga | test_certificate_download, test_academics |
+| Fallo inducido de auditoría/pago/apertura | Rollback sin cambios parciales | Aprobado en CI: fallos inducidos, rollback y registros conservados | test_academics, test_groups, test_payments, test_enrollments |
+| Bloqueo PG, timeout, reconexión, semilla y migración | Exclusión y rollback; persistencia; semilla repetible; identidad sin duplicados | Aprobado en CI: cinco controles propios de PostgreSQL | test_postgresql |
+| 20 hilos, 5 rondas, 100 cursos, 300 grupos, 3,000 inscripciones, 100 muestras/operación | P95 <=1,000 ms por operación, integridad y cero sobrecupos | Aprobado en CI: P95 reserva 87.253 y 89.027 ms; cero fallos/sobrecupos | postgresql.txt; JSON completos en artefacto de CI |
 | Reinicio de app publicada y T1-T4 en navegador | Registros persisten, cuentas y permisos correctos | Pendiente | postgresql_publicado/ |
 
-Los 143 casos aprobados del PR #6 son evidencia histórica SQLite, no resultados de PostgreSQL. La suite puede crecer o excluir controles propios de SQLite; registrar conteo real y motivos. La revisión de reglas RV no equivale a aceptación por la clienta ni cierre de CP-007.
+Los 143 casos aprobados del PR #6 son evidencia histórica SQLite, no resultados de PostgreSQL. El conteo real del segundo run CI se registra en la sección 6, separado de SQLite y de las verificaciones locales/publicadas. La revisión de reglas RV no equivale a aceptación por la clienta ni cierre de CP-007.
 
 ## 6. Problemas encontrados y tratamiento
 
@@ -125,12 +125,36 @@ Los 143 casos aprobados del PR #6 son evidencia histórica SQLite, no resultados
 
 Run 47014314897, commit 618c37d, PostgreSQL 16.16, runner Linux: SQLite ejecutó 148 casos, 143 aprobados y 5 omitidos por ser exclusivos de PostgreSQL (16.860 s). PostgreSQL ejecutó 144 casos, 143 aprobados y 1 error (41.677 s). La preparación de test_empty_old_table_does_not_grant_teacher_by_account_activity dejó abierta la transacción DDL de la tabla histórica antes de llamar a la migración. Se añade db.commit() al fixture, conservando las aserciones; se repetirá la suite completa. No se ejecutaron RV ni carga PG en ese run porque el guion detuvo la ejecución ante el error. Registro: https://github.com/razmorales/red-aprende-internacional/actions/runs/47014314897 .
 
+### Segunda ejecución real de CI (correctiva)
+
+Run 47014763909, commit f25ae1400f1256b1cb1f2250423118c570e64c89, PostgreSQL 16.16, Python 3.12.16, runner Linux. Estado concluido: success.
+
+- SQLite: 143 aprobadas de 148 casos descubiertos; 5 omitidos por requerir PostgreSQL, cero fallos (18.576 s).
+- PostgreSQL: 144/144 aprobadas, cero fallos, errores u omisiones (47.712 s). Se excluyeron las 4 pruebas del mecanismo busy_timeout propio de SQLite, y se añadieron 5 específicas PostgreSQL; los otros 139 casos se ejecutaron sobre PostgreSQL.
+- RV-01 a RV-08: 8/8 aprobados por separado, no se suman al conteo de suite.
+- E2E AppTest: mismo grupo, pagos de 350.00 MXN, estudiante A con 100 % y 70/100 obtiene constancia, B con 0 % y 70/100 es rechazado, A vuelve a entrar y descarga.
+
+| Indicador | Carga 1 CI | Carga 2 CI |
+|---|---:|---:|
+| P95 consulta (ms) | 7.559 | 7.138 |
+| P95 reserva (ms) | 87.253 | 89.027 |
+| Media reserva (ms) | 45.233 | 46.644 |
+| Máximo reserva (ms) | 96.730 | 100.730 |
+| Consultas y reservas exitosas | 200/200 | 200/200 |
+| Sobrecupos / inconsistencias | 0 / 0 | 0 / 0 |
+
+Mismas condiciones de carga (20 hilos, 5 rondas, 100 cursos, 300 grupos, 3,000 inscripciones iniciales, 100 muestras por operación). Meta local de 1,000 ms cumplida en ambas. No se compara como mejora causal con SQLite en otra máquina. El resultado no acredita latencia HTTP, Neon o navegador.
+
+Respaldo/restauración: pg_dump y pg_restore exitosos entre bases distintas del servicio CI; las 18 tablas de negocio coincidieron fila por fila (10 usuarios, 3 grupos, 1 inscripción/pago, 1 sesión, 1 constancia, historial conservado). Se verificó elegibilidad y escritura posterior con secuencia válida. No se versiona el volcado porque incluye hashes.
+
+Evidencias duraderas: docs/evidencias/postgresql_ci/2026-12-02/ (extractos auténticos de ambas ejecuciones, resumen JSON y verificación de restauración). Run y artefacto completo, con retención temporal: https://github.com/razmorales/red-aprende-internacional/actions/runs/47014763909 .
+
 ### Diferencias de motores
 
-SQLite usa BEGIN IMMEDIATE, PRAGMA, sqlite_master, rowid, autogeneración INTEGER PRIMARY KEY, función instr y triggers de RAISE(ABORT). Se sustituyeron por equivalentes explicados arriba y pruebas PG con PL/pgSQL. Se agregó bloqueo asesor de transacción para conservar los puntos de exclusión entre operaciones; los tiempos de espera deberán medirse. Se agregó esquema versionado para no repetir DDL cada rerun; el estado de prueba aún no confirma que el código funcione en PostgreSQL. Se preserva el mecanismo de reintentos SQLite exclusivamente en SQLite. Limitaciones restantes: escrituras serializadas por esquema, formatos textuales de fechas, migración condicionada a copia con esquema compatible, pruebas reales y autorización de despliegue.
+SQLite usa BEGIN IMMEDIATE, PRAGMA, sqlite_master, rowid, autogeneración INTEGER PRIMARY KEY, función instr y triggers de RAISE(ABORT). Se sustituyeron por equivalentes explicados arriba y pruebas PG con PL/pgSQL. Se agregó bloqueo asesor de transacción para conservar los puntos de exclusión entre operaciones; los tiempos de espera deberán medirse. Se agregó esquema versionado para no repetir DDL cada rerun; la segunda ejecución confirma el comportamiento cubierto en PostgreSQL 16.16 CI. Se preserva el mecanismo de reintentos SQLite exclusivamente en SQLite. Limitaciones restantes: escrituras serializadas por esquema, formatos textuales de fechas, migración condicionada a copia con esquema compatible, pruebas reales y autorización de despliegue.
 
 ## 7. Estado real y pendientes
 
-Código y configuración de ejemplo en rama independiente. No se han creado cuentas Neon ni Community Cloud, no existe enlace de aplicación publicado ni se activaron servicios pagos. En el entorno de preparación no se dispone de PostgreSQL/psycopg ni acceso de terminal a GitHub. Se utilizó GitHub Actions con servicio PostgreSQL 16 aislado en runner estándar del repositorio público, sin Neon ni credenciales reales. La primera ejecución y su corrección se registran en la sección 6; falta confirmar la repetición y ejecutar también en el equipo local.  los resultados locales, CI y publicados se mantienen separados. PR en borrador hasta completar pruebas y revisión. Pendientes: regresión SQLite, PostgreSQL local, migración y respaldo/restauración, publicación en cuenta gratuita, verificación de navegador y persistencia, revisión de Raziel y aceptación de Verónica.
+Código y configuración de ejemplo en rama independiente. No se han creado cuentas Neon ni Community Cloud, no existe enlace de aplicación publicado ni se activaron servicios pagos. En el entorno de preparación no se dispone de PostgreSQL/psycopg ni acceso de terminal a GitHub. Se utilizó GitHub Actions con servicio PostgreSQL 16 aislado en runner estándar del repositorio público, sin Neon ni credenciales reales. Las dos ejecuciones y la corrección se registran en la sección 6. La repetición concluyó correctamente; falta reproducir también en el equipo local.  los resultados locales, CI y publicados se mantienen separados. PR en borrador hasta completar pruebas y revisión. Pendientes: reproducción en la computadora del integrante, publicación en cuentas gratuitas, aprovisionamiento remoto, pruebas de navegador y persistencia en la aplicación publicada, revisión de Raziel y aceptación de Verónica. Regresión SQLite, PostgreSQL CI, migración sintética y respaldo/restauración CI ya verificados. No se ha verificado el plan remoto ni existe enlace publicado.
 
-Uso de IA: ChatGPT (OpenAI), apoyo en revisión del código de partida, diseño de adaptador, generación de cambios y pruebas, guías de instalación/migración/respaldo/despliegue y redacción del informe. No se atribuyen pruebas ejecutadas al integrante hasta obtener resultados reales. El equipo debe revisar código, ejecutar pruebas y validar evidencia.
+Uso de IA: ChatGPT (OpenAI), apoyo en revisión del código de partida, diseño de adaptador, generación de cambios y pruebas, guías de instalación/migración/respaldo/despliegue y redacción del informe. La evidencia CI se atribuye al runner de GitHub Actions iniciado mediante ChatGPT; no se atribuye como ejecución manual en la computadora del integrante. El equipo debe revisar código, ejecutar pruebas y validar evidencia.
