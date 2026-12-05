@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Diagnóstico y optimización de reserva · 29/11/2026
 
 Base develop: e2536051c5711cf3cbfce6a83dd0e1c3f167cad5. Responsable: Fabián. Apoyo de ChatGPT en diagnóstico y código. No se modifica el SRS compartido.

@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Integración de interfaces y sesiones de Gaytán
 
 28 de noviembre de 2026. Integración de feature/interfaces-gaytan (PR #2) sobre develop c49389c. Revisión e integración: Raziel Morales Pérez.

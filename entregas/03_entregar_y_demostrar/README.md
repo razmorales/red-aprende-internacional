@@ -12,6 +12,10 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 - [Verificación del despliegue](../../docs/evidencias/postgresql_publicado/README.md).
 - [Estado, aceptación y pendientes](../../docs/validacion/ESTADO_ACTUAL.md).
 
+## Demostración
+
+[Guion de las cuatro tareas, tiempos y evidencia necesaria](GUION_DEMOSTRACION.md). Es una guía de preparación; la presentación final y sus capturas todavía deben comprobarse.
+
 ## Orden del PDF final 502_B_3.pdf
 
 1. Portada: universidad, grupo, proyecto, equipo, líder y nombres completos de los cuatro integrantes.

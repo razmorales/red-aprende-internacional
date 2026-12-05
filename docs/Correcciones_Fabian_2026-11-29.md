@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Correcciones de integridad · Fabián · 29/11/2026
 
 Base: develop 5d8dd8f8d0994bcea13020b5df6560123e2931ee. RF-002, RF-003, DAT-007, CP-002, CP-003 y CP-007.

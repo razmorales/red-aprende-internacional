@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Integración de acceso y recorrido académico
 
 28 de noviembre de 2026. Base: develop 5372c81. Aportación de Arteaga: feature/luis-antonio-acceso-constancias, commit 80b77d5. Revisión e integración: Raziel Morales Pérez.

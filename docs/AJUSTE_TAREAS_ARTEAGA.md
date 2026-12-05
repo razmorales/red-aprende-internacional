@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Cuatro tareas seleccionadas para demostrar el avance
 
 Selección consolidada por el líder para esta entrega. Sustituye, para la demostración, la propuesta individual anterior que incluía publicación de cursos y apertura de grupos como T1. No elimina funciones del alcance aceptado.

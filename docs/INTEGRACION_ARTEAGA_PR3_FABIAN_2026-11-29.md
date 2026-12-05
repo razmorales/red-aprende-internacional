@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Integración de Arteaga con Gaytán y Fabián
 
 > Corte vigente: [integración del PR #6, 143 pruebas aprobadas](INTEGRACION_PR6_2026-11-29.md). El directorio, las habilitaciones por curso y la descarga PDF ya están conectados. Siguen por confirmar quién mantiene las habilitaciones, qué ocurre con los grupos existentes al revocar la habilitación de su docente y la revisión del diseño de constancia por Verónica.
