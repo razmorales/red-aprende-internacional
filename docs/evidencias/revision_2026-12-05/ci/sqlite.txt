@@ -1,0 +1,160 @@
+test_admin_other_site_cannot_modify_and_data_unchanged (test_academics.AcademicTests.test_admin_other_site_cannot_modify_and_data_unchanged) ... ok
+test_attendance_not_rounded_up (test_academics.AcademicTests.test_attendance_not_rounded_up) ... ok
+test_authorized_correction_invalidates_and_links_certificate (test_academics.AcademicTests.test_authorized_correction_invalidates_and_links_certificate) ... ok
+test_cancelled_not_absence_and_rescheduled_counted_once (test_academics.AcademicTests.test_cancelled_not_absence_and_rescheduled_counted_once) ... ok
+test_closed_group_blocks_session_and_new_enrollment (test_academics.AcademicTests.test_closed_group_blocks_session_and_new_enrollment) ... ok
+test_closure_identifies_pending_session (test_academics.AcademicTests.test_closure_identifies_pending_session) ... ok
+test_closure_identifies_student_and_exact_missing_records (test_academics.AcademicTests.test_closure_identifies_student_and_exact_missing_records) ... ok
+test_closure_requires_all_records_and_same_country (test_academics.AcademicTests.test_closure_requires_all_records_and_same_country) ... ok
+test_concurrent_emission_returns_one_certificate (test_academics.AcademicTests.test_concurrent_emission_returns_one_certificate) ... ok
+test_correction_below_minimum_prevents_reissue (test_academics.AcademicTests.test_correction_below_minimum_prevents_reissue) ... ok
+test_failed_audit_rolls_back_academic_change (test_academics.AcademicTests.test_failed_audit_rolls_back_academic_change) ... ok
+test_grade_below_threshold_rejected (test_academics.AcademicTests.test_grade_below_threshold_rejected) ... ok
+test_import_old_sessions_preserves_records_and_rejects_conflict (test_academics.AcademicTests.test_import_old_sessions_preserves_records_and_rejects_conflict) ... ok
+test_invalid_grade_does_not_modify (test_academics.AcademicTests.test_invalid_grade_does_not_modify) ... ok
+test_other_site_cannot_cancel_session (test_academics.AcademicTests.test_other_site_cannot_cancel_session) ... ok
+test_planned_sessions_block_closure (test_academics.AcademicTests.test_planned_sessions_block_closure) ... ok
+test_preclose_correction_requires_reason_and_has_history (test_academics.AcademicTests.test_preclose_correction_requires_reason_and_has_history) ... ok
+test_student_and_unassigned_teacher_cannot_record (test_academics.AcademicTests.test_student_and_unassigned_teacher_cannot_record) ... ok
+test_student_cannot_read_another_student (test_academics.AcademicTests.test_student_cannot_read_another_student) ... ok
+test_two_students_and_idempotent_certificate (test_academics.AcademicTests.test_two_students_and_idempotent_certificate) ... ok
+test_zero_held_blocks_certificate_even_with_high_grade (test_academics.AcademicTests.test_zero_held_blocks_certificate_even_with_high_grade) ... ok
+test_account_scope_validation (test_auth.AuthTests.test_account_scope_validation) ... ok
+test_deactivation_revokes_access_and_role_changes_are_loaded (test_auth.AuthTests.test_deactivation_revokes_access_and_role_changes_are_loaded) ... ok
+test_expired_token_rejected (test_auth.AuthTests.test_expired_token_rejected) ... ok
+test_logout_revokes_token (test_auth.AuthTests.test_logout_revokes_token) ... ok
+test_password_is_salted_and_session_resolves_server_identity (test_auth.AuthTests.test_password_is_salted_and_session_resolves_server_identity) ... ok
+test_wrong_password_unknown_and_inactive_user_rejected (test_auth.AuthTests.test_wrong_password_unknown_and_inactive_user_rejected) ... ok
+test_correction_below_minimum_blocks_issue_and_download (test_certificate_download.CertificateDownloadTests.test_correction_below_minimum_blocks_issue_and_download) ... ok
+test_deferred_download_rejects_invalidation_after_screen_prepared (test_certificate_download.CertificateDownloadTests.test_deferred_download_rejects_invalidation_after_screen_prepared) ... ok
+test_deferred_download_rejects_revoked_login (test_certificate_download.CertificateDownloadTests.test_deferred_download_rejects_revoked_login) ... ok
+test_invalidated_old_copy_cannot_be_downloaded_and_new_links_previous (test_certificate_download.CertificateDownloadTests.test_invalidated_old_copy_cannot_be_downloaded_and_new_links_previous) ... ok
+test_long_names_accents_and_markup_preserved (test_certificate_download.CertificateDownloadTests.test_long_names_accents_and_markup_preserved) ... ok
+test_other_student_other_site_and_inactive_actor_rejected (test_certificate_download.CertificateDownloadTests.test_other_student_other_site_and_inactive_actor_rejected) ... ok
+test_renderer_failure_does_not_create_or_replace_folio (test_certificate_download.CertificateDownloadTests.test_renderer_failure_does_not_create_or_replace_folio) ... ok
+test_revalidate_current_eligibility_even_with_existing_row (test_certificate_download.CertificateDownloadTests.test_revalidate_current_eligibility_even_with_existing_row) ... ok
+test_student_and_site_admin_download_existing_folio (test_certificate_download.CertificateDownloadTests.test_student_and_site_admin_download_existing_folio) ... ok
+test_create_persists_after_reopening (test_courses.CourseTests.test_create_persists_after_reopening) ... ok
+test_draft_update_records_before_and_after (test_courses.CourseTests.test_draft_update_records_before_and_after) ... ok
+test_enrollment_failure_rolls_back_criteria_lock (test_courses.CourseTests.test_enrollment_failure_rolls_back_criteria_lock) ... ok
+test_inactive_user_is_denied (test_courses.CourseTests.test_inactive_user_is_denied) ... ok
+test_invalid_values_do_not_write (test_courses.CourseTests.test_invalid_values_do_not_write) ... ok
+test_locked_update_rejected_without_mutation (test_courses.CourseTests.test_locked_update_rejected_without_mutation) ... ok
+test_publish_is_idempotent_and_visible (test_courses.CourseTests.test_publish_is_idempotent_and_visible) ... ok
+test_published_criteria_editable_before_enrollment (test_courses.CourseTests.test_published_criteria_editable_before_enrollment) ... ok
+test_unauthorized_create_does_not_write (test_courses.CourseTests.test_unauthorized_create_does_not_write) ... ok
+test_unknown_course_does_not_add_events (test_courses.CourseTests.test_unknown_course_does_not_add_events) ... ok
+test_director_enables_course_teacher_then_coordinator_reads_registry (test_directory_ui.DirectoryUITests.test_director_enables_course_teacher_then_coordinator_reads_registry) ... 2026-12-05 08:34:28.161 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_group_screen_uses_shared_registry_and_student_account_for_reservation (test_directory_ui.DirectoryUITests.test_group_screen_uses_shared_registry_and_student_account_for_reservation) ... 2026-12-05 08:34:29.917 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_atomic_rollback_on_payment_creation_failure (test_enrollments.EnrollmentTests.test_atomic_rollback_on_payment_creation_failure) ... ok
+test_capacity_cannot_drop_below_occupied (test_enrollments.EnrollmentTests.test_capacity_cannot_drop_below_occupied) ... ok
+test_concurrent_last_seat (test_enrollments.EnrollmentTests.test_concurrent_last_seat) ... ok
+test_duplicate_active_reservation_confirmed (test_enrollments.EnrollmentTests.test_duplicate_active_reservation_confirmed) ... ok
+test_expiration_at_boundary_and_reallocation (test_enrollments.EnrollmentTests.test_expiration_at_boundary_and_reallocation) ... ok
+test_full_group_alternatives_only_same_course (test_enrollments.EnrollmentTests.test_full_group_alternatives_only_same_course) ... ok
+test_reservation_and_payment_snapshot (test_enrollments.EnrollmentTests.test_reservation_and_payment_snapshot) ... ok
+test_scoped_read_and_cancel (test_enrollments.EnrollmentTests.test_scoped_read_and_cancel) ... ok
+test_course_site_and_currency_visible (test_group_catalog.CatalogTests.test_course_site_and_currency_visible) ... ok
+test_empty_filter_and_no_mutation (test_group_catalog.CatalogTests.test_empty_filter_and_no_mutation) ... ok
+test_read_only_and_updated_capacity (test_group_catalog.CatalogTests.test_read_only_and_updated_capacity) ... ok
+test_scoped_catalog (test_group_catalog.CatalogTests.test_scoped_catalog) ... ok
+test_draft_course_cannot_create_group (test_groups.GroupTests.test_draft_course_cannot_create_group) ... ok
+test_foreign_country_cannot_create (test_groups.GroupTests.test_foreign_country_cannot_create) ... ok
+test_invalid_site_and_disabled_teacher (test_groups.GroupTests.test_invalid_site_and_disabled_teacher) ... ok
+test_open_requires_price_and_locks_course (test_groups.GroupTests.test_open_requires_price_and_locks_course) ... ok
+test_open_rolls_back_on_audit_failure (test_groups.GroupTests.test_open_rolls_back_on_audit_failure) ... ok
+test_price_only_director_and_valid_amount (test_groups.GroupTests.test_price_only_director_and_valid_amount) ... ok
+test_scoped_visibility_and_foreign_open (test_groups.GroupTests.test_scoped_visibility_and_foreign_open) ... ok
+test_three_sites_currency_and_timezone (test_groups.GroupTests.test_three_sites_currency_and_timezone) ... ok
+test_invalidated (test_grupos_constancia_gaytan.CertificatePDFTests.test_invalidated) ... ok
+test_missing (test_grupos_constancia_gaytan.CertificatePDFTests.test_missing) ... ok
+test_pdf (test_grupos_constancia_gaytan.CertificatePDFTests.test_pdf) ... ok
+test_create_price_open (test_grupos_constancia_gaytan.GroupUITests.test_create_price_open) ... ok
+test_inactive_teacher (test_grupos_constancia_gaytan.GroupUITests.test_inactive_teacher) ... ok
+test_invalid_capacity (test_grupos_constancia_gaytan.GroupUITests.test_invalid_capacity) ... ok
+test_scope (test_grupos_constancia_gaytan.GroupUITests.test_scope) ... ok
+test_teacher_not_enabled (test_grupos_constancia_gaytan.GroupUITests.test_teacher_not_enabled) ... ok
+test_cambio_de_fecha (test_horarios.TestHorarios.test_cambio_de_fecha) ... ok
+test_hora_ambigua (test_horarios.TestHorarios.test_hora_ambigua) ... ok
+test_hora_inexistente (test_horarios.TestHorarios.test_hora_inexistente) ... ok
+test_horario_verano_espana (test_horarios.TestHorarios.test_horario_verano_espana) ... ok
+test_mexico_colombia (test_horarios.TestHorarios.test_mexico_colombia) ... ok
+test_mexico_espana (test_horarios.TestHorarios.test_mexico_espana) ... ok
+test_misma_zona (test_horarios.TestHorarios.test_misma_zona) ... ok
+test_mismo_instante (test_horarios.TestHorarios.test_mismo_instante) ... ok
+test_pais_destino_invalido (test_horarios.TestHorarios.test_pais_destino_invalido) ... ok
+test_pais_origen_invalido (test_horarios.TestHorarios.test_pais_origen_invalido) ... ok
+test_tres_paises (test_horarios.TestHorarios.test_tres_paises) ... ok
+test_callback_can_deny_but_not_override_database (test_integridad_fabian.IntegrityTests.test_callback_can_deny_but_not_override_database) ... ok
+test_enable_rejects_invalid_references (test_integridad_fabian.IntegrityTests.test_enable_rejects_invalid_references) ... ok
+test_enabled_teacher (test_integridad_fabian.IntegrityTests.test_enabled_teacher) ... ok
+test_existing_active_student (test_integridad_fabian.IntegrityTests.test_existing_active_student) ... ok
+test_inactive_student_despite_active_actor (test_integridad_fabian.IntegrityTests.test_inactive_student_despite_active_actor) ... ok
+test_inactive_teacher (test_integridad_fabian.IntegrityTests.test_inactive_teacher) ... ok
+test_list_only_enabled_active_teachers_for_course (test_integridad_fabian.IntegrityTests.test_list_only_enabled_active_teachers_for_course) ... ok
+test_non_teacher_account (test_integridad_fabian.IntegrityTests.test_non_teacher_account) ... ok
+test_nonstudent_account_despite_student_actor (test_integridad_fabian.IntegrityTests.test_nonstudent_account_despite_student_actor) ... ok
+test_teacher_enabled_only_for_another_course (test_integridad_fabian.IntegrityTests.test_teacher_enabled_only_for_another_course) ... ok
+test_unknown_student (test_integridad_fabian.IntegrityTests.test_unknown_student) ... ok
+test_unknown_teacher (test_integridad_fabian.IntegrityTests.test_unknown_teacher) ... ok
+test_academic_screens_emit_reject_and_correct_after_closure (test_interfaces_integradas.InterfacesIntegradasTests.test_academic_screens_emit_reject_and_correct_after_closure) ... 2026-12-05 08:34:32.455 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_inscripcion_pago_sesion_cancelacion_y_reprogramacion (test_interfaces_integradas.InterfacesIntegradasTests.test_inscripcion_pago_sesion_cancelacion_y_reprogramacion) ... 2026-12-05 08:34:34.237 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_mismo_estudiante_desde_inscripcion_hasta_constancia (test_interfaces_integradas.InterfacesIntegradasTests.test_mismo_estudiante_desde_inscripcion_hasta_constancia)
+Un único caso conserva el grupo y los estudiantes durante todo el recorrido. ... 2026-12-05 08:34:36.349 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_load_seed_accepts_shared_teacher_registry (test_load_fixture_integration.LoadFixtureIntegrationTests.test_load_seed_accepts_shared_teacher_registry) ... ok
+test_approval_confirms_same_seat (test_payments.PaymentTests.test_approval_confirms_same_seat) ... ok
+test_cancel_confirmed_preserves_original_payment (test_payments.PaymentTests.test_cancel_confirmed_preserves_original_payment) ... ok
+test_exact_boundary_confirmed (test_payments.PaymentTests.test_exact_boundary_confirmed) ... ok
+test_idempotent_response_and_conflicting_response (test_payments.PaymentTests.test_idempotent_response_and_conflicting_response) ... ok
+test_late_approval_after_reallocation (test_payments.PaymentTests.test_late_approval_after_reallocation) ... ok
+test_payment_and_confirmation_rollback_together (test_payments.PaymentTests.test_payment_and_confirmation_rollback_together) ... ok
+test_payment_one_microsecond_before_expiration (test_payments.PaymentTests.test_payment_one_microsecond_before_expiration) ... ok
+test_payment_snapshot_and_two_profiles (test_payments.PaymentTests.test_payment_snapshot_and_two_profiles) ... ok
+test_rejection_releases_seat_and_allows_new_attempt (test_payments.PaymentTests.test_rejection_releases_seat_and_allows_new_attempt) ... ok
+test_unauthorized_payment_access (test_payments.PaymentTests.test_unauthorized_payment_access) ... ok
+test_independent_connections_wait_for_write_lock (test_postgresql.PostgresTests.test_independent_connections_wait_for_write_lock) ... skipped 'Requiere laboratorio PostgreSQL'
+test_lock_timeout_rolls_back_and_connection_reusable (test_postgresql.PostgresTests.test_lock_timeout_rolls_back_and_connection_reusable) ... skipped 'Requiere laboratorio PostgreSQL'
+test_migration_from_current_sqlite_preserves_ids_and_events (test_postgresql.PostgresTests.test_migration_from_current_sqlite_preserves_ids_and_events) ... skipped 'Requiere laboratorio PostgreSQL'
+test_schema_version_and_reopen (test_postgresql.PostgresTests.test_schema_version_and_reopen) ... skipped 'Requiere laboratorio PostgreSQL'
+test_seed_idempotent_and_passwords_distinct (test_postgresql.PostgresTests.test_seed_idempotent_and_passwords_distinct) ... skipped 'Requiere laboratorio PostgreSQL'
+test_importe_original (test_recorrido.TestRecorrido.test_importe_original) ... ok
+test_propio_historial (test_recorrido.TestRecorrido.test_propio_historial) ... ok
+test_rechazo_otro_rol (test_recorrido.TestRecorrido.test_rechazo_otro_rol) ... ok
+test_solo_confirmadas (test_recorrido.TestRecorrido.test_solo_confirmadas) ... ok
+test_acquires_lock_and_restores_timeout (test_reservation_lock.ReservationLockTests.test_acquires_lock_and_restores_timeout) ... ok
+test_other_error_is_not_retried (test_reservation_lock.ReservationLockTests.test_other_error_is_not_retried) ... ok
+test_retries_busy_then_acquires_lock (test_reservation_lock.ReservationLockTests.test_retries_busy_then_acquires_lock) ... ok
+test_timeout_does_not_write_and_restores_timeout (test_reservation_lock.ReservationLockTests.test_timeout_does_not_write_and_restores_timeout) ... ok
+test_cancelacion_repetida (test_sesiones.TestSesiones.test_cancelacion_repetida) ... ok
+test_cancelar_sesion (test_sesiones.TestSesiones.test_cancelar_sesion) ... ok
+test_cancelar_sesion_inexistente (test_sesiones.TestSesiones.test_cancelar_sesion_inexistente) ... ok
+test_enlace_http_invalido (test_sesiones.TestSesiones.test_enlace_http_invalido) ... ok
+test_enlace_vacio (test_sesiones.TestSesiones.test_enlace_vacio) ... ok
+test_persistencia (test_sesiones.TestSesiones.test_persistencia) ... ok
+test_registrar_sesion (test_sesiones.TestSesiones.test_registrar_sesion) ... ok
+test_reprogramacion_duplicada (test_sesiones.TestSesiones.test_reprogramacion_duplicada) ... ok
+test_reprogramar_misma_fecha (test_sesiones.TestSesiones.test_reprogramar_misma_fecha) ... ok
+test_reprogramar_sesion (test_sesiones.TestSesiones.test_reprogramar_sesion) ... ok
+test_reprogramar_sin_cancelar (test_sesiones.TestSesiones.test_reprogramar_sin_cancelar) ... ok
+test_arteaga_revocation_survives_migration_and_reopening (test_teacher_registry_migration.TeacherRegistryMigrationTests.test_arteaga_revocation_survives_migration_and_reopening) ... ok
+test_empty_old_table_does_not_grant_teacher_by_account_activity (test_teacher_registry_migration.TeacherRegistryMigrationTests.test_empty_old_table_does_not_grant_teacher_by_account_activity) ... ok
+test_fabian_grant_preserves_date_and_becomes_revocable (test_teacher_registry_migration.TeacherRegistryMigrationTests.test_fabian_grant_preserves_date_and_becomes_revocable) ... ok
+test_active_teacher_is_not_enabled_implicitly (test_user_directory.UserDirectoryTests.test_active_teacher_is_not_enabled_implicitly) ... ok
+test_disabled_or_changed_role_cannot_pass_stored_grant (test_user_directory.UserDirectoryTests.test_disabled_or_changed_role_cannot_pass_stored_grant) ... ok
+test_grant_specific_course_revoke_and_audit (test_user_directory.UserDirectoryTests.test_grant_specific_course_revoke_and_audit) ... ok
+test_group_callback_rejects_active_without_grant_then_accepts_granted (test_user_directory.UserDirectoryTests.test_group_callback_rejects_active_without_grant_then_accepts_granted) ... ok
+test_only_existing_active_students_and_safe_fields (test_user_directory.UserDirectoryTests.test_only_existing_active_students_and_safe_fields) ... ok
+test_reject_invalid_grants_and_wrong_role (test_user_directory.UserDirectoryTests.test_reject_invalid_grants_and_wrong_role) ... ok
+test_schema_upgrade_preserves_earlier_rows_without_auto_grants (test_user_directory.UserDirectoryTests.test_schema_upgrade_preserves_earlier_rows_without_auto_grants) ... ok
+test_search_literal_and_reject_unauthorized_directory (test_user_directory.UserDirectoryTests.test_search_literal_and_reject_unauthorized_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 148 tests in 18.954s
+
+OK (skipped=5)
+E2E observado: mismo grupo; dos pagos aprobados de 350.00 MXN; estudiante A 100% y 70/100 con constancia; estudiante B 0% y 70/100 rechazado; A consulta y descarga su constancia al volver a entrar.

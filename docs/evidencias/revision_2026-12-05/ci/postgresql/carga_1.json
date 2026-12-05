@@ -1,0 +1,1665 @@
+{
+  "executed_at": "2026-12-05T08:35:24.159195+00:00",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "engine": "PostgreSQL",
+    "version": "16.16 (Debian 16.16-1.pgdg13+1)"
+  },
+  "setup": {
+    "initial": {
+      "courses": 100,
+      "groups": 300,
+      "enrollments": 3000,
+      "payment_attempts": 3000
+    },
+    "workers": 20,
+    "rounds": 5,
+    "samples_per_operation": 100,
+    "percentile_method": "Rango más próximo: ceil(0.95*n)",
+    "fixture": "Inserciones SQL sintéticas, fuera de la medición.",
+    "measurement": "Funciones Python/base de datos; conexiones abiertas antes de medir. Barrera por operación y ronda. Sin HTTP/UI."
+  },
+  "metrics": {
+    "course_query": {
+      "attempts": 100,
+      "successful": 100,
+      "failed": 0,
+      "p95_ms": 8.553,
+      "mean_ms": 5.414,
+      "max_ms": 8.884,
+      "target_ms": 1000,
+      "target_met_local": true,
+      "samples": [
+        {
+          "operation": "course_query",
+          "user": 0,
+          "round": 1,
+          "ms": 2.190291,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 0,
+          "round": 2,
+          "ms": 3.883994,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 0,
+          "round": 3,
+          "ms": 5.36214,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 0,
+          "round": 4,
+          "ms": 8.200304,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 0,
+          "round": 5,
+          "ms": 5.728489,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 1,
+          "round": 1,
+          "ms": 6.438232,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 1,
+          "round": 2,
+          "ms": 4.395471,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 1,
+          "round": 3,
+          "ms": 1.926159,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 1,
+          "round": 4,
+          "ms": 5.478549,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 1,
+          "round": 5,
+          "ms": 4.550967,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 2,
+          "round": 1,
+          "ms": 8.0804,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 2,
+          "round": 2,
+          "ms": 2.535114,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 2,
+          "round": 3,
+          "ms": 4.305035,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 2,
+          "round": 4,
+          "ms": 6.593875,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 2,
+          "round": 5,
+          "ms": 7.941275,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 3,
+          "round": 1,
+          "ms": 6.1663,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 3,
+          "round": 2,
+          "ms": 5.664074,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 3,
+          "round": 3,
+          "ms": 4.035992,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 3,
+          "round": 4,
+          "ms": 5.006642,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 3,
+          "round": 5,
+          "ms": 2.134274,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 4,
+          "round": 1,
+          "ms": 6.790495,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 4,
+          "round": 2,
+          "ms": 8.580493,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 4,
+          "round": 3,
+          "ms": 3.230218,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 4,
+          "round": 4,
+          "ms": 3.140166,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 4,
+          "round": 5,
+          "ms": 4.701085,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 5,
+          "round": 1,
+          "ms": 7.320628,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 5,
+          "round": 2,
+          "ms": 7.447701,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 5,
+          "round": 3,
+          "ms": 8.75019,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 5,
+          "round": 4,
+          "ms": 4.554147,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 5,
+          "round": 5,
+          "ms": 3.170507,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 6,
+          "round": 1,
+          "ms": 7.042842,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 6,
+          "round": 2,
+          "ms": 4.639964,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 6,
+          "round": 3,
+          "ms": 8.005295,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 6,
+          "round": 4,
+          "ms": 2.58264,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 6,
+          "round": 5,
+          "ms": 5.806737,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 7,
+          "round": 1,
+          "ms": 7.108687,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 7,
+          "round": 2,
+          "ms": 7.042914,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 7,
+          "round": 3,
+          "ms": 4.99852,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 7,
+          "round": 4,
+          "ms": 6.798092,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 7,
+          "round": 5,
+          "ms": 4.225144,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 8,
+          "round": 1,
+          "ms": 7.896571,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 8,
+          "round": 2,
+          "ms": 5.969111,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 8,
+          "round": 3,
+          "ms": 3.67237,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 8,
+          "round": 4,
+          "ms": 5.290148,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 8,
+          "round": 5,
+          "ms": 4.66335,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 9,
+          "round": 1,
+          "ms": 1.506882,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 9,
+          "round": 2,
+          "ms": 6.23597,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 9,
+          "round": 3,
+          "ms": 5.194932,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 9,
+          "round": 4,
+          "ms": 4.740647,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 9,
+          "round": 5,
+          "ms": 5.708521,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 10,
+          "round": 1,
+          "ms": 2.86385,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 10,
+          "round": 2,
+          "ms": 4.721635,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 10,
+          "round": 3,
+          "ms": 5.808978,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 10,
+          "round": 4,
+          "ms": 6.823616,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 10,
+          "round": 5,
+          "ms": 8.679451,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 11,
+          "round": 1,
+          "ms": 4.186618,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 11,
+          "round": 2,
+          "ms": 4.228754,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 11,
+          "round": 3,
+          "ms": 7.595537,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 11,
+          "round": 4,
+          "ms": 5.685465,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 11,
+          "round": 5,
+          "ms": 3.456651,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 12,
+          "round": 1,
+          "ms": 8.88432,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 12,
+          "round": 2,
+          "ms": 6.310618,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 12,
+          "round": 3,
+          "ms": 5.952395,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 12,
+          "round": 4,
+          "ms": 3.924145,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 12,
+          "round": 5,
+          "ms": 6.579406,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 13,
+          "round": 1,
+          "ms": 3.09218,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 13,
+          "round": 2,
+          "ms": 7.173231,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 13,
+          "round": 3,
+          "ms": 2.66384,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 13,
+          "round": 4,
+          "ms": 2.780475,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 13,
+          "round": 5,
+          "ms": 3.057418,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 14,
+          "round": 1,
+          "ms": 8.011668,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 14,
+          "round": 2,
+          "ms": 5.624959,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 14,
+          "round": 3,
+          "ms": 3.458254,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 14,
+          "round": 4,
+          "ms": 5.996133,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 14,
+          "round": 5,
+          "ms": 7.81919,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 15,
+          "round": 1,
+          "ms": 3.638009,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 15,
+          "round": 2,
+          "ms": 1.530144,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 15,
+          "round": 3,
+          "ms": 6.728701,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 15,
+          "round": 4,
+          "ms": 2.06805,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 15,
+          "round": 5,
+          "ms": 6.218706,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 16,
+          "round": 1,
+          "ms": 5.327673,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 16,
+          "round": 2,
+          "ms": 5.159143,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 16,
+          "round": 3,
+          "ms": 4.894661,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 16,
+          "round": 4,
+          "ms": 8.728983,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 16,
+          "round": 5,
+          "ms": 4.146487,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 17,
+          "round": 1,
+          "ms": 2.645035,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 17,
+          "round": 2,
+          "ms": 7.495391,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 17,
+          "round": 3,
+          "ms": 5.898465,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 17,
+          "round": 4,
+          "ms": 5.705112,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 17,
+          "round": 5,
+          "ms": 7.749328,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 18,
+          "round": 1,
+          "ms": 8.095482,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 18,
+          "round": 2,
+          "ms": 4.440271,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 18,
+          "round": 3,
+          "ms": 6.025583,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 18,
+          "round": 4,
+          "ms": 5.495455,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 18,
+          "round": 5,
+          "ms": 3.973717,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 19,
+          "round": 1,
+          "ms": 8.552636,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 19,
+          "round": 2,
+          "ms": 4.72093,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 19,
+          "round": 3,
+          "ms": 6.162184,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 19,
+          "round": 4,
+          "ms": 6.988643,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "course_query",
+          "user": 19,
+          "round": 5,
+          "ms": 6.233332,
+          "ok": true,
+          "error": null
+        }
+      ]
+    },
+    "enrollment_reservation": {
+      "attempts": 100,
+      "successful": 100,
+      "failed": 0,
+      "p95_ms": 134.235,
+      "mean_ms": 74.235,
+      "max_ms": 151.181,
+      "target_ms": 1000,
+      "target_met_local": true,
+      "samples": [
+        {
+          "operation": "enrollment_reservation",
+          "user": 0,
+          "round": 1,
+          "ms": 10.641733,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 0,
+          "round": 2,
+          "ms": 65.812185,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 0,
+          "round": 3,
+          "ms": 37.319052,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 0,
+          "round": 4,
+          "ms": 110.652716,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 0,
+          "round": 5,
+          "ms": 94.905542,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 1,
+          "round": 1,
+          "ms": 141.552887,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 1,
+          "round": 2,
+          "ms": 55.150308,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 1,
+          "round": 3,
+          "ms": 80.166154,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 1,
+          "round": 4,
+          "ms": 9.11641,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 1,
+          "round": 5,
+          "ms": 122.786376,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 2,
+          "round": 1,
+          "ms": 111.550157,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 2,
+          "round": 2,
+          "ms": 104.420253,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 2,
+          "round": 3,
+          "ms": 117.139383,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 2,
+          "round": 4,
+          "ms": 80.655984,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 2,
+          "round": 5,
+          "ms": 81.018555,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 3,
+          "round": 1,
+          "ms": 103.492237,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 3,
+          "round": 2,
+          "ms": 73.446611,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 3,
+          "round": 3,
+          "ms": 9.550492,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 3,
+          "round": 4,
+          "ms": 63.180575,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 3,
+          "round": 5,
+          "ms": 134.23496,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 4,
+          "round": 1,
+          "ms": 46.028601,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 4,
+          "round": 2,
+          "ms": 36.823836,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 4,
+          "round": 3,
+          "ms": 103.968887,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 4,
+          "round": 4,
+          "ms": 51.110756,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 4,
+          "round": 5,
+          "ms": 59.678194,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 5,
+          "round": 1,
+          "ms": 39.12217,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 5,
+          "round": 2,
+          "ms": 15.848936,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 5,
+          "round": 3,
+          "ms": 98.530359,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 5,
+          "round": 4,
+          "ms": 38.115551,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 5,
+          "round": 5,
+          "ms": 46.095108,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 6,
+          "round": 1,
+          "ms": 31.187232,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 6,
+          "round": 2,
+          "ms": 43.045644,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 6,
+          "round": 3,
+          "ms": 59.803893,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 6,
+          "round": 4,
+          "ms": 26.633302,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 6,
+          "round": 5,
+          "ms": 148.082896,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 7,
+          "round": 1,
+          "ms": 89.76905,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 7,
+          "round": 2,
+          "ms": 30.812285,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 7,
+          "round": 3,
+          "ms": 72.479543,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 7,
+          "round": 4,
+          "ms": 121.640298,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 7,
+          "round": 5,
+          "ms": 53.333949,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 8,
+          "round": 1,
+          "ms": 131.787662,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 8,
+          "round": 2,
+          "ms": 135.694626,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 8,
+          "round": 3,
+          "ms": 33.402958,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 8,
+          "round": 4,
+          "ms": 98.910648,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 8,
+          "round": 5,
+          "ms": 65.902508,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 9,
+          "round": 1,
+          "ms": 54.284269,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 9,
+          "round": 2,
+          "ms": 80.35513,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 9,
+          "round": 3,
+          "ms": 130.0116,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 9,
+          "round": 4,
+          "ms": 69.255745,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 9,
+          "round": 5,
+          "ms": 73.54187,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 10,
+          "round": 1,
+          "ms": 61.455069,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 10,
+          "round": 2,
+          "ms": 92.304916,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 10,
+          "round": 3,
+          "ms": 110.45832,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 10,
+          "round": 4,
+          "ms": 44.293814,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 10,
+          "round": 5,
+          "ms": 109.454517,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 11,
+          "round": 1,
+          "ms": 120.428019,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 11,
+          "round": 2,
+          "ms": 86.491557,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 11,
+          "round": 3,
+          "ms": 88.366881,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 11,
+          "round": 4,
+          "ms": 102.651832,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 11,
+          "round": 5,
+          "ms": 8.699998,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 12,
+          "round": 1,
+          "ms": 83.541011,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 12,
+          "round": 2,
+          "ms": 60.535095,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 12,
+          "round": 3,
+          "ms": 54.672429,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 12,
+          "round": 4,
+          "ms": 14.841002,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 12,
+          "round": 5,
+          "ms": 23.026228,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 13,
+          "round": 1,
+          "ms": 95.770065,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 13,
+          "round": 2,
+          "ms": 124.524445,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 13,
+          "round": 3,
+          "ms": 49.702734,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 13,
+          "round": 4,
+          "ms": 75.565774,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 13,
+          "round": 5,
+          "ms": 16.050606,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 14,
+          "round": 1,
+          "ms": 24.162575,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 14,
+          "round": 2,
+          "ms": 100.244245,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 14,
+          "round": 3,
+          "ms": 67.671061,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 14,
+          "round": 4,
+          "ms": 21.51681,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 14,
+          "round": 5,
+          "ms": 35.974101,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 15,
+          "round": 1,
+          "ms": 151.181012,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 15,
+          "round": 2,
+          "ms": 25.489514,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 15,
+          "round": 3,
+          "ms": 27.876522,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 15,
+          "round": 4,
+          "ms": 33.483412,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 15,
+          "round": 5,
+          "ms": 139.536628,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 16,
+          "round": 1,
+          "ms": 75.907189,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 16,
+          "round": 2,
+          "ms": 116.530645,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 16,
+          "round": 3,
+          "ms": 15.786544,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 16,
+          "round": 4,
+          "ms": 57.228651,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 16,
+          "round": 5,
+          "ms": 87.711954,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 17,
+          "round": 1,
+          "ms": 126.602284,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 17,
+          "round": 2,
+          "ms": 130.586893,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 17,
+          "round": 3,
+          "ms": 21.5783,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 17,
+          "round": 4,
+          "ms": 117.234539,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 17,
+          "round": 5,
+          "ms": 101.631213,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 18,
+          "round": 1,
+          "ms": 16.535016,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 18,
+          "round": 2,
+          "ms": 49.103036,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 18,
+          "round": 3,
+          "ms": 43.765599,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 18,
+          "round": 4,
+          "ms": 91.065953,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 18,
+          "round": 5,
+          "ms": 129.035824,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 19,
+          "round": 1,
+          "ms": 68.823723,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 19,
+          "round": 2,
+          "ms": 110.77479,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 19,
+          "round": 3,
+          "ms": 121.135401,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 19,
+          "round": 4,
+          "ms": 85.804001,
+          "ok": true,
+          "error": null
+        },
+        {
+          "operation": "enrollment_reservation",
+          "user": 19,
+          "round": 5,
+          "ms": 114.65511,
+          "ok": true,
+          "error": null
+        }
+      ]
+    }
+  },
+  "final": {
+    "courses": 100,
+    "groups": 300,
+    "enrollments": 3100,
+    "payment_attempts": 3100
+  },
+  "integrity": {
+    "overbooked_groups": 0,
+    "consistent": true
+  },
+  "limitations": [
+    "20 hilos locales, no sesiones web autenticadas.",
+    "La carga crece con las reservas exitosas.",
+    "Los usuarios de prueba son ficticios, aprovisionados antes de medir; la reserva valida existencia, rol y estado en la base de datos.",
+    "Cumplimiento local de la meta no equivale a aceptación de rendimiento extremo a extremo."
+  ]
+}

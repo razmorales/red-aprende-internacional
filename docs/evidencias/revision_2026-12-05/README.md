@@ -10,6 +10,8 @@ Resultado: 148 descubiertas; 143 aprobadas, cinco omitidas por requerir PostgreS
 
 Se comprobó la ejecución aprobada de la misma cabeza en [GitHub Actions, 47016951482](https://github.com/razmorales/red-aprende-internacional/actions/runs/47016951482): regresión SQLite, laboratorio PostgreSQL, carga y respaldo/restauración completados. El corte funcional anterior `f25ae14` dispone de [evidencia conservada](../postgresql_ci/2026-12-02/README.md). Entre ese corte y `0dc70e7` solo cambiaron documentación y evidencias, sin cambios funcionales.
 
+La sincronización documental se volvió a comprobar el 5 de diciembre en [Actions 47499739066](https://github.com/razmorales/red-aprende-internacional/actions/runs/47499739066): resultado aprobado y [artefactos conservados](ci/README.md).
+
 ## Navegador: piloto publicado
 
 Se inició sesión con la cuenta ficticia estudiante_a, se consultaron Inscripciones y Constancias y se cerró sesión. La interfaz mostró una inscripción confirmada existente y un intento aprobado por 350.00 COP. En Constancias, el grupo Piloto CO mostró asistencia no calculable (0 sesiones celebradas aplicables), calificación pendiente y grupo sin cierre: no ofreció una emisión elegible.
