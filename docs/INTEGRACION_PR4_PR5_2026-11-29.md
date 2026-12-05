@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Integración conjunta de los PR #3, #4 y #5
 
 Revisión del 29 de noviembre de 2026, coordinada por Raziel Morales Pérez.

@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Incremento de Gaytán — grupos y constancia PDF (29/11/2026)
 Base histórica del PR #3: develop 5d8dd8f. No se modifican las reglas de Fabián ni de Arteaga. Las instrucciones de ejecución que siguen describen aquel corte; para la versión integrada consultar el README y la documentación de integración.
 ## Ejecución

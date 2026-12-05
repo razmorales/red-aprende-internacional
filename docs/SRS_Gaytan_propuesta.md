@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Propuesta de actualización SRS — interfaces y horarios
 
 Complemento al SRS 1.1, no sustituye el documento aprobado. IDs CP-JA son propuestas, por cotejar con Fabián. Fuentes: acta 1.1, FUE-005 y FUE-007; prototipo v0.3; asignación 26/11/2026.

@@ -1,3 +1,5 @@
+> **Antecedente de trabajo.** Este documento conserva el corte y las observaciones de su autor. Para el estado vigente, las pruebas más recientes y los pendientes de la entrega final, consultar [Estado actual](validacion/ESTADO_ACTUAL.md). Los conteos de distintas versiones no se suman.
+
 # Revisión e integración del PR #6
 
 29 de noviembre de 2026. Revisión coordinada por Raziel Morales Pérez. Base integrada e253605; rama de Fabián revisada en 6d86122 (código de optimización acf9191).
