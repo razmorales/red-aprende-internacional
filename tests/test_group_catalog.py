@@ -1,3 +1,5 @@
+from app import database
+from test_db_support import snapshot
 import tempfile
 import unittest
 from pathlib import Path
@@ -62,7 +64,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_read_only_and_updated_capacity(self):
         enrollments.reserve(self.db, A, self.mx, clock=lambda: START)
-        before = list(self.db.iterdump())
+        before = snapshot(self.db)
         row = next(x for x in self.query() if x['id'] == self.mx)
         self.assertEqual(row['available'], 0)
         self.assertTrue(row['is_full'])
@@ -70,12 +72,12 @@ class CatalogTests(unittest.TestCase):
         later = START + timedelta(minutes=31)
         row = next(x for x in self.query(at=later) if x['id'] == self.mx)
         self.assertEqual(row['available'], 1)
-        self.assertEqual(before, list(self.db.iterdump()))
+        self.assertEqual(before, snapshot(self.db))
 
     def test_empty_filter_and_no_mutation(self):
-        before = list(self.db.iterdump())
+        before = snapshot(self.db)
         self.assertEqual(self.query(course_id='not-found'), [])
-        self.assertEqual(before, list(self.db.iterdump()))
+        self.assertEqual(before, snapshot(self.db))
 
 
 if __name__ == '__main__':

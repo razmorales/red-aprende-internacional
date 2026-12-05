@@ -2,6 +2,7 @@
 
 Recibe identidades resueltas por auth.resolve, igual que los módulos del piloto.
 """
+from app import database
 from app import groups, courses, teacher_courses
 
 
@@ -24,9 +25,10 @@ def list_active_students(db, actor, query='', limit=100):
     _staff(actor)
     if not isinstance(query, str) or type(limit) is not int or not 1 <= limit <= 100:
         raise ValueError('Consulta inválida; límite entre 1 y 100.')
-    return [dict(row) for row in db.execute('''
+    position = 'strpos' if database.is_postgres(db) else 'instr'
+    return [dict(row) for row in db.execute(f'''
         SELECT id,username,country FROM users WHERE active=1 AND role='student'
-        AND (instr(lower(username),lower(?))>0 OR id=?) ORDER BY username,id LIMIT ?
+        AND ({position}(lower(username),lower(?))>0 OR id=?) ORDER BY username,id LIMIT ?
     ''', (query.strip(), query.strip(), limit))]
 
 

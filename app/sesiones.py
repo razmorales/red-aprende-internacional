@@ -1,3 +1,4 @@
+from app import database
 
 import sqlite3
 from datetime import datetime, timezone
@@ -11,9 +12,7 @@ BASE_DATOS = str(Path(__file__).resolve().parents[1] / "sesiones_demo.sqlite3")
 
 
 def conectar():
-    conexion = sqlite3.connect(BASE_DATOS)
-    conexion.row_factory = sqlite3.Row
-    conexion.execute("PRAGMA foreign_keys = ON")
+    conexion = database.connect(BASE_DATOS)
     return conexion
 
 
@@ -140,13 +139,9 @@ def actualizar_estructura():
 
     try:
         with conexion:
-            conexion.execute("BEGIN IMMEDIATE")
+            database.begin_write(conexion)
 
-            columnas = conexion.execute(
-                "PRAGMA table_info(sesiones)"
-            ).fetchall()
-
-            nombres = [col["name"] for col in columnas]
+            nombres = database.column_names(conexion, "sesiones")
 
             if "sesion_original_id" not in nombres:
                 conexion.execute("""
@@ -178,10 +173,8 @@ def reprogramar_sesion(sesion_id, nueva_fecha, enlace):
     conexion = conectar()
 
     try:
-        conexion.execute("PRAGMA foreign_keys = ON")
-
         with conexion:
-            conexion.execute("BEGIN IMMEDIATE")
+            database.begin_write(conexion)
 
             original = conexion.execute("""
                 SELECT * FROM sesiones WHERE id = ?

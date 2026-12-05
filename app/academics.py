@@ -1,4 +1,5 @@
 """Reglas académicas transaccionales. actor debe proceder de auth.resolve."""
+from app import database
 import json
 from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
@@ -9,9 +10,18 @@ from app import auth, courses, enrollments, groups, user_directory
 
 def connect(path):
     db = enrollments.connect(path)
-    auth.initialize(db)
-    user_directory.initialize(db)
-    db.executescript('''
+    try:
+        auth.initialize(db)
+        user_directory.initialize(db)
+        database.ensure_schema(db, 'academics-v1', _initialize)
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def _initialize(db):
+    database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS sesiones (
             id TEXT PRIMARY KEY, grupo_id TEXT NOT NULL, nombre TEXT NOT NULL,
             sede TEXT NOT NULL, fecha_utc TEXT NOT NULL, enlace TEXT NOT NULL,
@@ -51,12 +61,12 @@ def connect(path):
             authorized_by TEXT, authorized_at TEXT, executed_by TEXT, executed_at TEXT
         );
     ''')
-    columns = {r['name'] for r in db.execute('PRAGMA table_info(sesiones)')}
-    if 'sesion_original_id' not in columns:
-        db.execute('ALTER TABLE sesiones ADD COLUMN sesion_original_id TEXT REFERENCES sesiones(id)')
-    db.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_sesion_original ON sesiones(sesion_original_id)')
-    db.commit()
-    return db
+    with db:
+        database.begin_write(db)
+        if 'sesion_original_id' not in database.column_names(db, 'sesiones'):
+            suffix = ' DEFERRABLE INITIALLY IMMEDIATE' if database.is_postgres(db) else ''
+            db.execute('ALTER TABLE sesiones ADD COLUMN sesion_original_id TEXT REFERENCES sesiones(id)' + suffix)
+        db.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_sesion_original ON sesiones(sesion_original_id)')
 
 
 def audit(db, actor, group_id, action, before=None, after=None, reason=None):
@@ -116,7 +126,7 @@ def required_sessions(db, group_id, student_id):
 def create_session(db, actor, group_id, name, local_datetime, link, original_id=None):
     from app.horarios import convertir_horario
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         group = groups.load(db, group_id)
         authorize(actor, group, 'sessions')
         ensure_open(db, group_id)
@@ -143,7 +153,7 @@ def set_session_state(db, actor, session_id, state):
     if state not in ('CELEBRADA', 'CANCELADA'):
         raise ValueError('Estado inválido.')
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         old = session(db, session_id)
         group = groups.load(db, old['grupo_id'])
         authorize(actor, group, 'sessions')
@@ -197,7 +207,7 @@ def write_value(db, group_id, student_id, field, value, session_id=None):
 def record(db, actor, group_id, student_id, field, value, session_id=None, reason=None):
     value = normalize(field, value)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         authorize(actor, groups.load(db, group_id), 'record')
         ensure_open(db, group_id)
         old = value_at(db, group_id, student_id, field, session_id)
@@ -245,7 +255,7 @@ def result(db, actor, group_id, student_id):
 
 def close_group(db, actor, group_id):
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         authorize(actor, groups.load(db, group_id), 'close')
         if closed(db, group_id):
             return
@@ -269,7 +279,7 @@ def close_group(db, actor, group_id):
 
 def issue(db, actor, group_id, student_id):
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         group = groups.load(db, group_id)
         authorize(actor, group, 'issue')
         row = result(db, actor, group_id, student_id)
@@ -277,7 +287,7 @@ def issue(db, actor, group_id, student_id):
             raise ValueError('; '.join(row['reasons']))
         if row['certificate']:
             return row['certificate']
-        previous = db.execute('SELECT id FROM certificates WHERE group_id=? AND student_id=? ORDER BY rowid DESC LIMIT 1', (group_id, student_id)).fetchone()
+        previous = db.execute('SELECT c.id FROM certificates c WHERE c.group_id=? AND c.student_id=? AND NOT EXISTS (SELECT 1 FROM certificates n WHERE n.previous_id=c.id) ORDER BY c.issued_at DESC,c.id DESC LIMIT 1', (group_id, student_id)).fetchone()
         user = db.execute('SELECT username FROM users WHERE id=?', (student_id,)).fetchone()
         course = courses.load(db, group['course_id'])
         identifier = str(uuid4())
@@ -291,7 +301,7 @@ def issue(db, actor, group_id, student_id):
 def request_correction(db, actor, group_id, student_id, field, value, reason, session_id=None):
     value = normalize(field, value)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         authorize(actor, groups.load(db, group_id), 'record')
         if not closed(db, group_id) or not reason.strip():
             raise ValueError('La solicitud requiere grupo cerrado y motivo.')
@@ -315,7 +325,7 @@ def correction(db, identifier):
 
 def authorize_correction(db, actor, identifier):
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         row = correction(db, identifier)
         authorize(actor, groups.load(db, row['group_id']), 'authorize')
         if actor['id'] == row['requested_by']:
@@ -328,7 +338,7 @@ def authorize_correction(db, actor, identifier):
 
 def apply_correction(db, actor, identifier):
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         row = correction(db, identifier)
         authorize(actor, groups.load(db, row['group_id']), 'record')
         if actor['id'] != row['requested_by'] or not row['authorized_by'] or row['authorized_by'] == actor['id']:
@@ -350,7 +360,7 @@ def download_certificate(db, actor, certificate_id):
     """Lee el registro vigente, valida acceso y genera PDF sin emitir otro folio."""
     from app.certificate_pdf import render_pdf
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         groups.identity(actor)
         row = db.execute('SELECT * FROM certificates WHERE id=?', (certificate_id,)).fetchone()
         if row is None:

@@ -1,3 +1,5 @@
+from app import database
+from test_db_support import fail_write
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -138,11 +140,9 @@ class PaymentTests(unittest.TestCase):
                          ['payment']['status'], 'pending')
 
     def test_payment_and_confirmation_rollback_together(self):
-        self.db.execute("""CREATE TRIGGER fail_confirmation BEFORE UPDATE ON enrollments
-                        WHEN NEW.status='confirmed'
-                        BEGIN SELECT RAISE(ABORT,'fallo'); END""")
+        fail_write(self.db, 'fail_confirmation', 'enrollments', 'UPDATE', "NEW.status='confirmed'")
         import sqlite3
-        with self.assertRaises(sqlite3.IntegrityError):
+        with self.assertRaises(database.INTEGRITY_ERRORS):
             self.respond()
         result = payments.consult(self.db, A, self.pid, clock=lambda: START)
         self.assertEqual(result['payment']['status'], 'pending')

@@ -1,4 +1,5 @@
 """Grupos del piloto. Recibe identidad validada por el servidor, no por la UI."""
+from app import database
 import json
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -18,9 +19,18 @@ class GroupError(ValueError):
 
 def connect(path):
     db = courses.connect(path)
-    auth.initialize(db)
-    teacher_courses.initialize(db)
-    db.executescript("""
+    try:
+        auth.initialize(db)
+        teacher_courses.initialize(db)
+        database.ensure_schema(db, 'groups-v1', _initialize)
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
+def _initialize(db):
+    database.schema_script(db, """
         CREATE TABLE IF NOT EXISTS groups (
             id TEXT PRIMARY KEY,
             course_id TEXT NOT NULL REFERENCES courses(id),
@@ -46,7 +56,6 @@ def connect(path):
             occurred_at TEXT NOT NULL
         );
     """)
-    return db
 
 
 def now():
@@ -99,7 +108,7 @@ def create(db, actor, course_id, name, country, site_id, teacher_id, capacity,
     _, zone, currency = SEDES[country]
     group_id = str(uuid4())
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         if courses.load(db, course_id)['status'] != 'published':
             raise GroupError('Se requiere un curso publicado.')
         if (not teacher_courses.is_enabled(db, course_id, teacher_id)
@@ -130,7 +139,7 @@ def set_price(db, actor, group_id, amount):
     except (InvalidOperation, ValueError, TypeError, OverflowError):
         raise GroupError('Importe ficticio inválido; máximo dos decimales.') from None
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         before = load(db, group_id)
         if before['status'] != 'draft':
             raise GroupError('El precio queda fijo desde la apertura.')
@@ -144,7 +153,7 @@ def set_price(db, actor, group_id, amount):
 def open_enrollment(db, actor, group_id):
     identity(actor)
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        database.begin_write(db)
         before = load(db, group_id)
         coordinator(actor, before['country'])
         if before['status'] == 'open':

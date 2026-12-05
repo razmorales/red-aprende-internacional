@@ -1,4 +1,6 @@
 """Regresión de RF-002, RF-003 y DAT-007: llamadas directas sin interfaz."""
+from app import database
+from test_db_support import snapshot
 import unittest
 from datetime import datetime, timezone
 from app import courses, enrollments, groups, teacher_courses
@@ -38,7 +40,7 @@ class IntegrityTests(unittest.TestCase):
         return dict(id=uid, role='student', active=True)
 
     def snapshot(self):
-        return (list(self.db.iterdump()), enrollments._occupied(
+        return (snapshot(self.db), enrollments._occupied(
             self.db, self.group['id'], enrollments.stamp(START)))
 
     def rejected_student(self, uid):

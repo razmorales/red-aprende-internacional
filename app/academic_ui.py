@@ -3,13 +3,19 @@ from contextlib import closing
 from functools import partial
 from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
-from app import academics as a, auth, groups
+from app import academics as a, auth, groups, database
 from app.horarios import ZONAS_HORARIAS
 
 
 def require_login(st):
     from app.recorrido import DB
-    with closing(a.connect(DB)) as db:
+    try:
+        connection = a.connect(DB)
+    except database.DB_ERRORS:
+        st.error('No se pudo conectar a la base de datos del piloto.')
+        st.stop()
+        return
+    with closing(connection) as db:
         token = st.session_state.get('login_token')
         if token:
             try:
@@ -32,7 +38,7 @@ def require_login(st):
                     st.rerun()
                 except PermissionError as exc:
                     st.error(str(exc))
-        st.caption('Usa una cuenta ficticia aprovisionada para el piloto local.')
+        st.caption('Usa una cuenta ficticia aprovisionada para el piloto.')
         st.stop()
 
 

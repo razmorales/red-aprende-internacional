@@ -1,4 +1,5 @@
 """Autenticación local del piloto. Las cuentas se aprovisionan desde la consola."""
+from app import database
 import hashlib
 import hmac
 import secrets
@@ -10,7 +11,11 @@ ITERATIONS = 600_000
 
 
 def initialize(db):
-    db.executescript('''
+    database.ensure_schema(db, 'auth-v1', _initialize)
+
+
+def _initialize(db):
+    database.schema_script(db, '''
         CREATE TABLE IF NOT EXISTS users (
             id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL,
             password_hash TEXT NOT NULL, salt TEXT NOT NULL,

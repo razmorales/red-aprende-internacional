@@ -2,6 +2,7 @@
 Ejecutar desde la raíz: python -m examples.demo_fabian --output evidencia_fabian.json
 No utiliza la base de datos real ni realiza cobros.
 """
+from app import database
 import argparse
 import json
 import platform
@@ -182,7 +183,7 @@ def run(path):
 
         report['production_metrics'] = dict(course_query=stats(query_times),
                                             enrollment_reservation=stats(reserve_times),
-                                            environment='SQLite local; una consulta y reserva por iteración, 20 iteraciones.',
+                                            environment=database.version_info(db)['engine']+'; una consulta y reserva por iteración, 20 iteraciones.',
                                             target='Pendiente de cotejar meta exacta del SRS.')
         report['defects'] = dict(scenario_failures=0, note='Sin fallos en estos escenarios; no sustituye el registro de defectos abiertos por gravedad.')
         return report

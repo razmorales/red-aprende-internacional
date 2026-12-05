@@ -2,6 +2,7 @@
 Datos sintéticos sembrados directamente, no operaciones de producción.
 Ejecutar: python -m examples.load_fabian --output evidencia_carga_fabian.json
 """
+from app import database
 import argparse
 import json
 import math
@@ -134,17 +135,17 @@ def run(path):
         consistent = consistent and final['payment_attempts'] == final['enrollments'] and overbooked == 0
         return dict(executed_at=datetime.now(timezone.utc).isoformat(),
                     environment=dict(platform=platform.platform(),python=platform.python_version(),
-                                     sqlite=db.execute('SELECT sqlite_version()').fetchone()[0]),
+                                     **database.version_info(db)),
                     setup=dict(initial=initial, workers=USERS, rounds=ROUNDS,
                                samples_per_operation=USERS*ROUNDS,
                                percentile_method='Rango más próximo: ceil(0.95*n)',
                                fixture='Inserciones SQL sintéticas, fuera de la medición.',
-                               measurement='Funciones Python/SQLite; conexiones abiertas antes de medir. Barrera por operación y ronda. Sin HTTP/UI.'),
+                               measurement='Funciones Python/base de datos; conexiones abiertas antes de medir. Barrera por operación y ronda. Sin HTTP/UI.'),
                     metrics=metrics, final=final,
                     integrity=dict(overbooked_groups=overbooked, consistent=consistent),
                     limitations=['20 hilos locales, no sesiones web autenticadas.',
                                  'La carga crece con las reservas exitosas.',
-                                 'Los usuarios de prueba son ficticios, aprovisionados antes de medir; la reserva valida existencia, rol y estado en SQLite.',
+                                 'Los usuarios de prueba son ficticios, aprovisionados antes de medir; la reserva valida existencia, rol y estado en la base de datos.',
                                  'Cumplimiento local de la meta no equivale a aceptación de rendimiento extremo a extremo.'])
     finally:
         db.close()

@@ -1,4 +1,5 @@
 """Evidencia de reserva y pagos para revisión escrita; solo bases temporales."""
+from app import database
 import argparse
 import json
 import platform
@@ -24,9 +25,8 @@ def run():
     report = {
         'executed_at_mexico': datetime.now(ZoneInfo('America/Mexico_City')).isoformat(),
         'code_commit': subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
-        'environment': {'python': platform.python_version(), 'sqlite': sqlite3.sqlite_version,
-                        'platform': platform.platform()},
-        'conditions': ['Bases SQLite temporales y datos ficticios.',
+        'environment': {'python': platform.python_version(), 'platform': platform.platform()},
+        'conditions': ['Bases de prueba aisladas y datos ficticios.',
                        'Reloj de servidor inyectado; no se esperaron treinta minutos reales.',
                        'Esta evidencia ejecuta reglas del dominio; no simula un despliegue web.',
                        'Cuentas sintéticas persistidas y habilitación docente por curso; login se verifica en la suite integrada.'],
@@ -34,6 +34,7 @@ def run():
     with tempfile.TemporaryDirectory() as tmp:
         db = enrollments.connect(Path(tmp)/'limites.sqlite3')
         try:
+            report['environment'].update(database.version_info(db))
             course = courses.create(db, DIRECTOR, dict(name='Curso de revisión escrita',
                 description='Datos ficticios', objectives='Verificar reserva y pago',
                 attendance_min=80, grade_min=70))
@@ -116,6 +117,8 @@ def main():
     for item in report['cases']:
         print(item['id'],item['result'],item['name'])
     print('Evidencia:',path)
+    if any(item['result'] != 'PASS' for item in report['cases']):
+        raise SystemExit(1)
 
 if __name__=='__main__':
     main()

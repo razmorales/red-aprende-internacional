@@ -1,3 +1,5 @@
+from app import database
+from test_db_support import fail_write
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -138,10 +140,9 @@ class EnrollmentTests(unittest.TestCase):
         self.assertEqual(groups.load(self.db, self.group['id'])['capacity'], 2)
 
     def test_atomic_rollback_on_payment_creation_failure(self):
-        self.db.execute("""CREATE TRIGGER fail_payment BEFORE INSERT ON payment_attempts
-                        BEGIN SELECT RAISE(ABORT,'fallo'); END""")
+        fail_write(self.db, 'fail_payment', 'payment_attempts', 'INSERT')
         import sqlite3
-        with self.assertRaises(sqlite3.IntegrityError):
+        with self.assertRaises(database.INTEGRITY_ERRORS):
             self.reserve()
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM enrollments').fetchone()[0], 0)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM enrollment_events').fetchone()[0], 0)

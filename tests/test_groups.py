@@ -1,3 +1,5 @@
+from app import database
+from test_db_support import fail_write
 import tempfile
 import unittest
 from pathlib import Path
@@ -84,10 +86,9 @@ class GroupTests(unittest.TestCase):
     def test_open_rolls_back_on_audit_failure(self):
         item = self.create()
         groups.set_price(self.db, DIRECTOR, item['id'], '100')
-        self.db.execute("""CREATE TRIGGER fail_open BEFORE INSERT ON group_events
-                        WHEN NEW.action='opened' BEGIN SELECT RAISE(ABORT,'fallo'); END""")
+        fail_write(self.db, 'fail_open', 'group_events', 'INSERT', "NEW.action='opened'")
         import sqlite3
-        with self.assertRaises(sqlite3.IntegrityError):
+        with self.assertRaises(database.INTEGRITY_ERRORS):
             groups.open_enrollment(self.db, COORD, item['id'])
         self.assertFalse(courses.load(self.db, self.course['id'])['academic_locked'])
         self.assertEqual(groups.load(self.db, item['id'])['status'], 'draft')
