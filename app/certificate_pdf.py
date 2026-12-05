@@ -1,5 +1,6 @@
 """Diseño de constancia propuesto. Solo representa registros ya emitidos."""
 from io import BytesIO
+from app.presentacion import course_name, group_name, account_name
 from pathlib import Path
 import reportlab
 from reportlab.pdfbase import pdfmetrics
@@ -42,7 +43,7 @@ def render_pdf(item):
     value_style = ParagraphStyle('CertificateValue', fontName='RAIRegular', fontSize=14, leading=18, textColor=navy)
     rows = []
     for label, value in zip(('PARTICIPANTE', 'CURSO', 'GRUPO', 'FECHA', 'FOLIO'),
-                            (item['student_name'], item['course_name'], item['group_name'], date, item['id'])):
+                            (account_name(item['student_name']), course_name(item['course_name']), group_name(item['group_name']), date, item['id'])):
         rows.append([Paragraph(label, label_style), Paragraph(escape(value), value_style)])
     fields = Table(rows, colWidths=(150, w-290))
     fields.setStyle(TableStyle([('VALIGN', (0,0), (-1,-1), 'TOP'),

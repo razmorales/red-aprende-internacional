@@ -6,6 +6,7 @@ import sqlite3
 from contextlib import closing
 from app import academics, auth, courses, groups, user_directory
 from app.recorrido import DB
+from app.presentacion import COURSE_NAME, LEGACY_COURSE
 
 ACCOUNTS = [
     ('direccion', 'demo-director-ja', 'international_director', None, None),
@@ -24,9 +25,9 @@ def seed(db, password):
         if db.execute('SELECT 1 FROM users WHERE username=?', (username,)).fetchone() is None:
             auth.create_user(db, username, password, role, country, site, user_id=identifier)
     director = {'id': 'demo-director-ja', 'role': 'international_director', 'active': True}
-    found = next((c for c in courses.list_courses(db, director) if c['name'] == 'RAI · Piloto Arteaga'), None)
+    found = next((c for c in courses.list_courses(db, director) if c['name'] in (COURSE_NAME, LEGACY_COURSE)), None)
     if found is None:
-        found = courses.create(db, director, dict(name='RAI · Piloto Arteaga', description='Datos ficticios del piloto', objectives='Demostrar el recorrido integrado', attendance_min=80, grade_min=70))
+        found = courses.create(db, director, dict(name=COURSE_NAME, description='Datos ficticios del piloto', objectives='Demostrar el recorrido integrado', attendance_min=80, grade_min=70))
         courses.publish(db, director, found['id'])
     if db.execute('SELECT 1 FROM teacher_courses WHERE course_id=? AND teacher_id=?', (found['id'], 'demo-teacher-ja')).fetchone() is None:
         user_directory.set_teacher_enabled(db, director, found['id'], 'demo-teacher-ja', True)

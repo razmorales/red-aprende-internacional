@@ -228,7 +228,9 @@ class InterfacesIntegradasTests(unittest.TestCase):
             login('estudiante_a')
             page('Constancias')
             self.assertEqual(len(at.get('download_button')),1)
-            self.assertEqual(next(x for x in at.selectbox if x.label == 'Estudiante').options, ['demo-student-ja'])
+            selector = next(x for x in at.selectbox if x.label == 'Estudiante')
+            self.assertEqual(selector.options, ['Estudiante A'])
+            self.assertEqual(selector.value, 'demo-student-ja')
             with academics.connect(recorrido.DB) as db:
                 state_a = academics.result(db, auth.resolve(db, at.session_state['login_token']), gid, 'demo-student-ja')
                 certificate = state_a['certificate']
