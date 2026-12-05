@@ -30,6 +30,8 @@ Las suites de distintos entornos no se suman. PostgreSQL omite las cuatro prueba
 
 Repetición independiente del 5 de diciembre en la cabeza del PR #9: [143 aprobadas y cinco omitidas específicas de PostgreSQL](../evidencias/revision_2026-12-05/README.md). La misma cabeza cuenta con [Actions aprobado](https://github.com/razmorales/red-aprende-internacional/actions/runs/47016951482).
 
+La sincronización posterior de documentación (`4aed01c`) también aprobó [Actions 47499739066](https://github.com/razmorales/red-aprende-internacional/actions/runs/47499739066). Se conservan [suite, escenarios, cargas y restauración](../evidencias/revision_2026-12-05/ci/README.md) para que no dependan de un artefacto temporal.
+
 ## Cinco métricas
 
 | Métrica | Evidencia y límite de interpretación |
