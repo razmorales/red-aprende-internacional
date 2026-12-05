@@ -12,3 +12,11 @@ El antiguo curso de demostración se muestra como «Programa de formación inter
 - Las reglas de inscripción, pago simulado, permisos, asistencia y aprobación no cambian.
 
 Las evidencias anteriores a este ajuste conservan los nombres visibles de su fecha de ejecución. El diseño de la constancia continúa sujeto a la aprobación de la clienta.
+
+## Integración y publicación
+
+El [PR #10](https://github.com/razmorales/red-aprende-internacional/pull/10) quedó integrado. La [revisión automática](https://github.com/razmorales/red-aprende-internacional/actions/runs/47525548431) aprobó 144 pruebas de PostgreSQL, las dos pruebas de carga y el respaldo y restauración en bases aisladas. Véase [el resumen](postgresql.json).
+
+Se inició sesión en la aplicación publicada y se comprobó el curso «Programa de formación internacional», el estado «Publicado» y el perfil «Estudiante». Al terminar se cerró la sesión. Las capturas de esta carpeta distinguen el acceso local de la comprobación pública del catálogo.
+
+`main` y `develop` contienen la mejora. Se sincronizó, sin forzar ni reescribir historial, `feature/despliegue-postgresql-fabian`, que sigue siendo la rama configurada en Streamlit. La dirección pública y los secretos de conexión no se modificaron.
