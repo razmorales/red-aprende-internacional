@@ -1,32 +1,38 @@
-# Índice de documentación
+# Documentación del proyecto
 
-- [Revisión escrita solicitada por Verónica: ocho casos y estado del recorrido](avance/Revision_escrita_Veronica_2026-11-29.pdf). Repetición del 29/11: ocho escenarios conformes y 96 pruebas de la suite aprobadas.
+## Consultar primero
 
-## Vigente para revisión
+- [Las tres entregas](../entregas/README.md).
+- [Estado actual, aceptación y pendientes](validacion/ESTADO_ACTUAL.md).
+- [Ejecución y roles](usuario/EJECUCION.md).
+- [SRS integrado de trabajo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
+- [PostgreSQL y despliegue](Implementacion_PostgreSQL_Despliegue_Fabian.md).
 
-- [PR #6: optimización de reserva comprobada](INTEGRACION_PR6_2026-11-29.md): corte actual de 143 pruebas; meta local cumplida en dos repeticiones.
+## Fuentes y recursos
 
-- [Integración de PR #3, #4 y #5](INTEGRACION_PR4_PR5_2026-11-29.md): antecedente de 139 pruebas y desviación de reserva posteriormente corregida por PR #6.
+| Área | Documentos |
+|---|---|
+| Alcance inicial | [Acta 1.1](alcance/Acta_de_alcance_v1.1.pdf) · [Fuente](alcance/Acta_de_alcance_v1.1.tex) |
+| Prototipo | [Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) · [Recursos](figma_gaytan/) · [Informe de cierre](Avance_Gaytan_2026-11-29.md) |
+| Pruebas y mediciones | [Evidencias](evidencias/) · [Cierre de noviembre](evidencias/cierre_2026-11-30/) · [Laboratorio PostgreSQL](evidencias/postgresql_ci/2026-12-02/README.md) |
+| Publicación | [Registro del despliegue](evidencias/postgresql_publicado/README.md) |
 
-- [Avance actual en PDF](avance/502_B_3_Avance.pdf), copia pública sin firma manuscrita. Consolida cuatro tareas y cinco fichas de calidad; aceptación de la clienta pendiente.
-- [SRS y documento colaborativo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
-- [Integración de los cuatro integrantes y resultados](Integracion_Arteaga_2026-11-28.md).
-- [96 pruebas](evidencias/pruebas_integracion_arteaga_2026-11-28.txt) y [capturas](evidencias/visual/).
-- [Preparación de cuentas y ejecución](LEEME_ARTEAGA.md).
-- [Cuatro tareas y guion de demostración](AJUSTE_TAREAS_ARTEAGA.md).
-- [Prototipo Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=2-332&starting-point-node-id=2%3A332).
+## Aportaciones e integración: antecedentes fechados
 
-## Alcance aceptado y entrega anterior
+Los siguientes documentos describen su propio corte; sus cifras y pendientes no sustituyen el estado actual.
 
-- [Acta 1.1](alcance/Acta_de_alcance_v1.1.pdf) y [fuente LaTeX](alcance/Acta_de_alcance_v1.1.tex).
-- [PDF del segundo parcial, 3 de noviembre](502_B_3.pdf). Antecedente, no el avance actual.
-- [Prototipo PDF v0.3](Prototipo_Red_Aprende_Internacional.pdf), 31 diapositivas; antecedente de diseño.
+- Raziel: [Avance](Avance_Raziel.md), [integración inicial](Integracion_2026-11-28.md).
+- Fabián: [Avance](Avance_Fabian.md), [correcciones](Correcciones_Fabian_2026-11-29.md), [optimización](Optimizacion_reserva_Fabian_2026-11-29.md), [PostgreSQL](Implementacion_PostgreSQL_Despliegue_Fabian.md).
+- Gaytán: [Avance](Avance_Gaytan.md), [integración](Integracion_Gaytan_2026-11-28.md), [cierre del prototipo](Avance_Gaytan_2026-11-29.md).
+- Arteaga: [Actividades](ACTIVIDADES_ARTEAGA.md), [ejecución](LEEME_ARTEAGA.md), [PDF y directorio](ARTEAGA_PDF_DIRECTORIO_2026-11-29.md).
+- Revisiones conjuntas: [PR #4/#5](INTEGRACION_PR4_PR5_2026-11-29.md) y [PR #6](INTEGRACION_PR6_2026-11-29.md).
 
-## Trazabilidad de integración
+## PDFs históricos
 
-- [Cursos, grupos, reservas y pagos](Integracion_2026-11-28.md): corte previo de 40 pruebas.
-- [Gaytán](Integracion_Gaytan_2026-11-28.md): corte previo de 67 pruebas.
-- [Arteaga](Integracion_Arteaga_2026-11-28.md): corte anterior de 96 pruebas y revisión visual parcial.
-- [Aclaraciones de Verónica incorporadas al SRS](Actualizacion_SRS_2026-11-28.md).
+- [Entrega de definición](502_B_3.pdf).
+- [Prototipo inicial de 31 páginas](Prototipo_Red_Aprende_Internacional.pdf).
+- [Avance de construcción enviado a revisión](avance/502_B_3_Avance.pdf).
+- [Revisión escrita del 29 de noviembre, corte de 96 pruebas](avance/Revision_escrita_Veronica_2026-11-29.pdf).
+- [Informes individuales de Arteaga](../output/pdf/).
 
-Las propuestas individuales, los informes PDF y los registros anteriores se conservan como antecedentes con su contexto; no sustituyen el corte vigente. Los conteos no se acumulan entre versiones. El informe de revisión para la clienta preparado antes de integrar Gaytán y Arteaga también es histórico.
+Se conservan los archivos en sus rutas originales para que sigan funcionando los enlaces compartidos. Las copias públicas omiten la firma manuscrita. El PDF definitivo de la tercera etapa se enlazará desde [Entregar y demostrar](../entregas/03_entregar_y_demostrar/README.md) cuando esté revisado.

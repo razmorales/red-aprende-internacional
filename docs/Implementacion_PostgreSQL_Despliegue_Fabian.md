@@ -1,3 +1,5 @@
+> **Nota de revisión · 5 de diciembre:** este informe conserva el registro de trabajo de Fabián. Las menciones a despliegue o ejecución pendientes corresponden al momento descrito. Consultar el [estado actual](validacion/ESTADO_ACTUAL.md) y el [registro publicado](evidencias/postgresql_publicado/README.md) para distinguir laboratorio, aplicación accesible y verificaciones finales aún pendientes.
+
 # Implementación PostgreSQL y despliegue · Fabián Santiago Jiménez
 
 **Equipo III · 502-B · Red Aprende Internacional**  
