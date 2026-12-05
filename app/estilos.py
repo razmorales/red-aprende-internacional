@@ -41,6 +41,11 @@ def aplicar_estilos():
     .encabezado { margin-bottom:1.5rem; }
     .tarjeta { background:white; padding:1.5rem; border-radius:18px; border:1px solid #DFE7EF; color:var(--rai-navy); box-shadow:0 6px 24px #102A4305; }
     .tarjeta p { color:var(--rai-muted); }
+    @media(max-width:900px) {
+      .st-key-rai_login [data-testid="stHorizontalBlock"] { flex-direction:column; gap:1.5rem; }
+      .st-key-rai_login [data-testid="stColumn"] { width:100%!important; flex:1 1 auto!important; min-width:0!important; }
+      .rai-login-hero h2 { font-size:clamp(1.7rem,6vw,2.6rem)!important; overflow-wrap:normal; word-break:normal; }
+    }
     @media(max-width:640px) {
       .block-container { padding:1.5rem 1rem 2rem; }
       h1 { font-size:2rem!important; }
