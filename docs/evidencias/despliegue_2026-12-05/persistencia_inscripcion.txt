@@ -1,0 +1,80 @@
+Browser tab: 1, Title: "Red Aprende Internacional · Streamlit", URL: "https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/".
+0 AXWebArea Red Aprende Internacional · Streamlit, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/
+	1 container
+		2 container streamlitApp
+			3 AXWebArea Red Aprende Internacional, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/
+				4 container
+					72 container
+						73 link Description: Skip to main content, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#stMain
+						74 container Description: Sidebar, ID: stSidebar
+							75 container
+								76 text estudiante_a · student
+								77 button Cerrar sesión
+									78 text Cerrar sesión
+								79 heading 🌐 RAI, Value: 1
+									80 text 🌐 RAI
+								81 text Red Aprende Internacional
+								82 Description: Menú de navegación, ID: react-aria9389541448-:ri:
+									83 container
+										84 radio button (settable, integer) Description: Inicio, Value: 0
+										85 text Inicio
+									86 container
+										87 radio button (settable, integer) Description: Cursos, Value: 0
+										88 text Cursos
+									89 container
+										90 radio button (settable, integer) Description: Grupos, Value: 0
+										91 text Grupos
+									92 container
+										93 radio button (settable, integer) Description: Inscripciones, Value: 1
+										94 text Inscripciones
+									95 container
+										96 radio button (settable, integer) Description: Sesiones, Value: 0
+										97 text Sesiones
+									98 container
+										99 radio button (settable, integer) Description: Sesiones vinculadas, Value: 0
+										100 text Sesiones vinculadas
+									101 container
+										102 radio button (settable, integer) Description: Académico, Value: 0
+										103 text Académico
+									104 container
+										105 radio button (settable, integer) Description: Constancias, Value: 0
+										106 text Constancias
+								107 text Equipo III | 502-B
+								108 text Ingeniería de Software
+						109 container
+							110 button (collapsed) Description: Expand sidebar, Secondary Actions: Expand
+							111 button Share
+							112 button favorite
+							113 button edit
+							114 button source
+							115 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
+						116 container stMain
+							117 heading Inscripciones, Value: 1, ID: inscripciones
+								118 text Inscripciones
+								119 link (opacity: 0) Description: Link to heading, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#inscripciones
+							120 text Piloto local con datos ficticios y acceso por cuenta.
+							189 heading Inscripción 65979223, Value: 3, ID: inscripcion-65979223
+								190 text Inscripción 65979223
+								191 link (opacity: 0) Description: Link to heading, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#inscripcion-65979223
+							192 text Grupo: af3f7044-ebb9-4e58-8000-de5c874729ae
+							193 text Confirmada
+							194 container
+								195 text Vence (UTC): 2026-12-05T09:13 :01 .387019+00 :00
+							196 text Pago simulado: 350.00 MXN
+							197 text Intento: 7ba90752-02e4-4649-adda-b7ddc2600a27
+							198 text Estado del pago: approved
+							199 heading Inscripción acd47989, Value: 3, ID: inscripcion-acd47989
+								200 text Inscripción acd47989
+								201 link (opacity: 0) Description: Link to heading, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#inscripcion-acd47989
+							202 text Grupo: ab460116-0345-4157-a368-89f6aa026f3b
+							203 text Confirmada
+							204 container
+								205 text Vence (UTC): 2026-12-05T08:59 :38 .318160+00 :00
+							206 text Pago simulado: 350.00 COP
+							207 text Intento: 60a15c53-0753-4b3c-a934-b8e686236105
+							208 text Estado del pago: approved
+		69 button Manage app
+			70 image
+			71 text Manage app
+
+The focused UI element is 3 AXWebArea Red Aprende Internacional, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/

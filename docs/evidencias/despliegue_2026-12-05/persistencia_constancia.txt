@@ -1,0 +1,126 @@
+Browser tab: 1, Title: "Red Aprende Internacional · Streamlit", URL: "https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/".
+0 AXWebArea Red Aprende Internacional · Streamlit, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/
+	1 container
+		2 container streamlitApp
+			3 AXWebArea Red Aprende Internacional, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/
+				4 container
+					72 container
+						73 link Description: Skip to main content, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#stMain
+						74 container Description: Sidebar, ID: stSidebar
+							75 container
+								76 text estudiante_a · student
+								77 button Cerrar sesión
+									78 text Cerrar sesión
+								79 heading 🌐 RAI, Value: 1
+									80 text 🌐 RAI
+								81 text Red Aprende Internacional
+								82 Description: Menú de navegación, ID: react-aria9389541448-:ri:
+									83 container
+										84 radio button (settable, integer) Description: Inicio, Value: 0
+										85 text Inicio
+									86 container
+										87 radio button (settable, integer) Description: Cursos, Value: 0
+										88 text Cursos
+									89 container
+										90 radio button (settable, integer) Description: Grupos, Value: 0
+										91 text Grupos
+									92 container
+										93 radio button (settable, integer) Description: Inscripciones, Value: 0
+										94 text Inscripciones
+									95 container
+										96 radio button (settable, integer) Description: Sesiones, Value: 0
+										97 text Sesiones
+									98 container
+										99 radio button (settable, integer) Description: Sesiones vinculadas, Value: 0
+										100 text Sesiones vinculadas
+									101 container
+										102 radio button (settable, integer) Description: Académico, Value: 0
+										103 text Académico
+									104 container
+										105 radio button (settable, integer) Description: Constancias, Value: 1
+										106 text Constancias
+								107 text Equipo III | 502-B
+								108 text Ingeniería de Software
+						109 container
+							110 button (collapsed) Description: Expand sidebar, Secondary Actions: Expand
+							111 button Share
+							112 button favorite
+							113 button edit
+							114 button source
+							115 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
+						116 container stMain
+							117 heading Constancias, Value: 1, ID: constancias
+								118 text Constancias
+								119 link (opacity: 0) Description: Link to heading, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#constancias
+							120 text Piloto local con datos ficticios y acceso por cuenta.
+							121 container
+								122 combo box (collapsed, settable) Description: Grupo, Value: Piloto MX, ID: react-aria9389541448-:r17:, Secondary Actions: Expand
+								123 pop up button (collapsed) Description: Open, ID: react-aria9389541448-:r13:, Secondary Actions: Expand
+							124 container
+								125 combo box (collapsed, settable) Description: Estudiante, Value: demo-student-ja, ID: react-aria9389541448-:r1m:, Secondary Actions: Expand
+								126 pop up button (collapsed) Description: Open, ID: react-aria9389541448-:r1i:, Secondary Actions: Expand
+							127 text Asistencia: 100
+							128 text Presentes: 1 / Celebradas aplicables: 1
+							129 text Calificación: 70.0
+							130 container
+								131 text {
+								132 container
+									133 text " id "
+								134 text :
+								135 container
+									136 text " 2103c5c7-e41b-498b-a7d7-d150bb78a6d7 "
+								137 container
+									138 text " group_id "
+								139 text :
+								140 container
+									141 text " af3f7044-ebb9-4e58-8000-de5c874729ae "
+								142 container
+									143 text " student_id "
+								144 text :
+								145 container
+									146 text " demo-student-ja "
+								147 container
+									148 text " student_name "
+								149 text :
+								150 container
+									151 text " estudiante_a "
+								152 container
+									153 text " course_name "
+								154 text :
+								155 container
+									156 text " RAI · Piloto Arteaga "
+								157 container
+									158 text " group_name "
+								159 text :
+								160 container
+									161 text " Piloto MX "
+								162 container
+									163 text " issued_at "
+								164 text :
+								165 container
+									166 text " 2026-12-05T08:58:29.462814+00:00 "
+								167 container
+									168 text " issued_by "
+								169 text :
+								170 container
+									171 text " demo-admin-ja "
+								172 container
+									173 text " invalidated_at "
+								174 text :
+								175 text NULL
+								176 container
+									177 text " reason "
+								178 text :
+								179 text NULL
+								180 container
+									181 text " previous_id "
+								182 text :
+								183 text NULL
+								184 text }
+							185 button Descargar constancia
+								186 text Descargar constancia
+		69 button Manage app
+			70 image
+			71 text Manage app
+
+The focused UI element is 122 combo box (collapsed, settable) Description: Grupo, Value: Piloto MX, ID: react-aria9389541448-:r17:, Secondary Actions: Expand

@@ -4,7 +4,7 @@
 
 Cuatro tareas: inscripción y pago simulado; sesiones; registro y cierre académico; constancias. Aplicación Python/Streamlit, PostgreSQL para publicación y SQLite como alternativa de desarrollo. El Figma se conserva sin cambios.
 
-La migración PostgreSQL se revisa en el [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9). Versión funcional de referencia: `f25ae1400f1256b1cb1f2250423118c570e64c89`; cabeza documental revisada: `0dc70e7c0976628d6d2a4f36f119f1f790095dbb`. Este archivo no afirma una fusión que aún no ha ocurrido.
+La migración PostgreSQL se integró mediante el [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9). Versión funcional de referencia: `f25ae1400f1256b1cb1f2250423118c570e64c89`; cabeza documental revisada: `0dc70e7c0976628d6d2a4f36f119f1f790095dbb`. El 5 de diciembre se fusionó en develop y se publicó en main como `90c71a5`, después del recorrido y de la comprobación de persistencia.
 
 ## Validación de la clienta
 
@@ -32,6 +32,10 @@ Repetición independiente del 5 de diciembre en la cabeza del PR #9: [143 aproba
 
 La sincronización posterior de documentación (`4aed01c`) también aprobó [Actions 47499739066](https://github.com/razmorales/red-aprende-internacional/actions/runs/47499739066). Se conservan [suite, escenarios, cargas y restauración](../evidencias/revision_2026-12-05/ci/README.md) para que no dependan de un artefacto temporal.
 
+## Comprobación del despliegue completada
+
+[Doce casos manuales](../evidencias/despliegue_2026-12-05/README.md) cubren las cuatro tareas con dos participantes del mismo grupo, descarga de una constancia y persistencia del mismo folio y pago tras reiniciar. La revisión inicial de consulta descrita arriba es un antecedente, ampliado por esta ejecución. No hay aceptación final ni medición de P95 HTTP.
+
 ## Cinco métricas
 
 | Métrica | Evidencia y límite de interpretación |
@@ -44,8 +48,8 @@ La sincronización posterior de documentación (`4aed01c`) también aprobó [Act
 
 ## Pendientes para la entrega final
 
-- Completar la revisión e integración de PostgreSQL sin alterar los datos del piloto.
-- Registrar T1–T4 en la aplicación publicada, descarga y persistencia tras reinicio; las pruebas aisladas no reemplazan esas comprobaciones.
+- Integración PostgreSQL completada. Se conservó el historial y se usaron exclusivamente datos ficticios.
+- T1–T4, descarga y persistencia tras reinicio completadas en el [recorrido publicado](../evidencias/despliegue_2026-12-05/README.md). Los casos aislados de concurrencia y permisos conservan su propio entorno.
 - Obtener la respuesta sobre autoridad de habilitación docente, efecto de revocación en grupos existentes, diseño de constancia y entrega del piloto gratuito. Las decisiones propuestas no se presentan como reglas aceptadas.
 - Preparar capturas reales, presentación sin internet, prueba de aceptación consolidada, manuales y PDF final con enlaces comprobados y firma privada.
 - Solicitar y anexar aceptación final de la clienta. La aceptación de noviembre corresponde al avance.

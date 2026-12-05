@@ -29,9 +29,9 @@ La publicación de cursos, la apertura de grupos y las cuentas ficticias son pre
 
 El acta 1.1 y el avance de construcción fueron aceptados por Verónica. Esa aceptación **no equivale a la aceptación final del producto**. La evidencia y las observaciones aún abiertas están en el [registro de validación](docs/validacion/ESTADO_ACTUAL.md).
 
-La adaptación a PostgreSQL está en el [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9). Su laboratorio de GitHub Actions aprobó **144 pruebas PostgreSQL**, ocho escenarios funcionales, dos cargas y una restauración de respaldo. La regresión SQLite del mismo laboratorio aprobó 143 pruebas; cinco específicas de PostgreSQL se omitieron al usar SQLite. Son ejecuciones distintas y **no se suman**. Los tiempos de laboratorio no representan la latencia del servicio público.
+La adaptación a PostgreSQL del [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9) quedó integrada en `develop` y `main` el 5 de diciembre, conservando los commits de Fabián. El laboratorio aprobó **144 pruebas PostgreSQL**, ocho escenarios, dos cargas y una restauración. La referencia SQLite aprobó 143 pruebas y omitió cinco exclusivas de PostgreSQL. Son ejecuciones distintas y **no se suman**.
 
-El 5 de diciembre se comprobaron el acceso del estudiante y la consulta de inscripción y constancias en la aplicación publicada. La verificación completa del despliegue, la persistencia tras reinicio y la aprobación final se registrarán con su propia evidencia; no se dan por concluidas con una pantalla de inicio.
+También se completaron [las cuatro tareas por interfaz en el piloto publicado](docs/evidencias/despliegue_2026-12-05/README.md): dos participantes, pagos ficticios, horarios, cancelación, registro y cierre, emisión y rechazo. Se descargó el PDF de la constancia y se comprobó que el folio, la inscripción, el importe y la moneda persisten después de reiniciar Streamlit. Se detallan las precondiciones, el alcance y los límites de esta comprobación; no se afirma aceptación final de la clienta.
 
 ## Estructura
 
@@ -52,7 +52,7 @@ Los documentos anteriores conservan su ruta para no romper enlaces enviados a la
 
 Usamos Python 3.12, Streamlit y PostgreSQL para el piloto publicado; SQLite queda disponible para desarrollo local. Sigue la [guía de ejecución](docs/usuario/EJECUCION.md). Para contribuir, revisa [CONTRIBUTING.md](CONTRIBUTING.md).
 
-`main` conserva el corte publicado del repositorio; `develop` integra el trabajo revisado. Las ramas personales y los PR permiten seguir las aportaciones. El despliegue actual utiliza la rama indicada en el PR #9, mientras se revisa su incorporación. No se reescribe el historial.
+`main` conserva el corte publicado del repositorio; `develop` integra el trabajo revisado. Las ramas personales y los PR permiten seguir las aportaciones. El despliegue conserva `feature/despliegue-postgresql-fabian`, cuya implementación ya está integrada; se mantiene esa rama para no interrumpir el piloto. No se reescribe el historial.
 
 ## Equipo
 

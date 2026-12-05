@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-12-05",
+  "entorno": "Streamlit Community Cloud con PostgreSQL Neon; datos ficticios",
+  "url": "https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/",
+  "version_desplegada": "d535095fa14d1501d94c03194c47ef0b1cbe886f",
+  "integracion": "90c71a57b58586a56a8e52e6850fa3dad68d4c30",
+  "curso": "RAI · Piloto Arteaga",
+  "grupo": {
+    "nombre": "Piloto MX",
+    "id": "af3f7044-ebb9-4e58-8000-de5c874729ae"
+  },
+  "estudiante_a": {
+    "usuario": "estudiante_a",
+    "id": "demo-student-ja",
+    "inscripcion": "65979223-eef4-47c6-8e9f-4f76655160b1",
+    "pago": "7ba90752-02e4-4649-adda-b7ddc2600a27",
+    "importe": "350.00",
+    "moneda": "MXN",
+    "estado": "confirmed",
+    "asistencia": 100,
+    "presentes": 1,
+    "sesiones_aplicables": 1,
+    "calificacion": 70,
+    "constancia": "2103c5c7-e41b-498b-a7d7-d150bb78a6d7",
+    "emitida_utc": "2026-12-05T08:58:29.462814+00:00"
+  },
+  "estudiante_b": {
+    "usuario": "estudiante_b",
+    "id": "demo-student-b",
+    "inscripcion": "0f1021d0-21c6-4260-a67b-0a42c70a6297",
+    "pago": "7d090c54-9325-431f-b651-1c98cba275b5",
+    "importe": "350.00",
+    "moneda": "MXN",
+    "asistencia": 0,
+    "presentes": 0,
+    "sesiones_aplicables": 1,
+    "calificacion": 70,
+    "rechazo": "Asistencia inferior al mínimo"
+  },
+  "sesiones": [
+    {
+      "nombre": "Demostración final · sesión celebrada",
+      "sede": "2026-12-05 02:50 CST",
+      "colombia": "2026-12-05 03:50 -05",
+      "espana": "2026-12-05 09:50 CET",
+      "estado": "CELEBRADA"
+    },
+    {
+      "nombre": "Demostración final · sesión cancelada",
+      "sede": "2026-12-05 02:55 CST",
+      "estado": "CANCELADA"
+    }
+  ],
+  "reinicio": {
+    "desconexion_utc": "2026-12-05 09:01:26",
+    "arranque_utc": "2026-12-05 09:01:44.436",
+    "mismo_folio_despues": true,
+    "misma_inscripcion_importe_moneda_intento": true
+  },
+  "alcance": "Cuatro tareas por interfaz; configuración de curso, grupo y cuentas preexistente. No se ejecutaron cargas en Neon ni correcciones SQL manuales. La prueba de último cupo y permisos cruzados corresponde al laboratorio automatizado, no a esta ejecución manual."
+}

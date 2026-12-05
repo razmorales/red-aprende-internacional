@@ -12,6 +12,8 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 - [Verificación del despliegue](../../docs/evidencias/postgresql_publicado/README.md).
 - [Estado, aceptación y pendientes](../../docs/validacion/ESTADO_ACTUAL.md).
 
+[Ejecución de las cuatro tareas y persistencia, con capturas](../../docs/evidencias/despliegue_2026-12-05/README.md).
+
 ## Demostración
 
 [Guion de las cuatro tareas, tiempos y evidencia necesaria](GUION_DEMOSTRACION.md). Es una guía de preparación; la presentación final y sus capturas todavía deben comprobarse.
@@ -24,4 +26,4 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 4. Enlace al repositorio.
 5. Documentación completa: SRS actualizado, instrucciones, prototipo, pruebas y métricas, cambios, uso de IA y pendientes honestos. Firma del líder en la entrega privada.
 
-**Pendientes de esta etapa:** revisión final de integración PostgreSQL, comprobaciones del despliegue, presentación exportada y ensayada, aceptación final de la clienta y PDF definitivo. No se reemplazan con la aceptación del avance anterior.
+**Pendientes de esta etapa:** presentación exportada y ensayada, aceptación final de la clienta y PDF definitivo. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.

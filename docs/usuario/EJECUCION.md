@@ -20,7 +20,7 @@ El aprovisionamiento solicita la contraseña de las cuentas ficticias. No usar c
 
 ## Piloto publicado con PostgreSQL
 
-La adaptación está en el [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9), rama `feature/despliegue-postgresql-fabian`. Usar esa rama para los comandos PostgreSQL mientras no esté fusionada; `main` conserva el corte SQLite anterior.
+La adaptación del [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9) ya está integrada. Los comandos PostgreSQL pueden ejecutarse desde `main` o `develop`. La aplicación publicada conserva la rama de despliegue como origen, sin cambiar su conexión privada.
 
 Entrada: `streamlit_app.py`, Python 3.12. Configurar en los secretos privados del servicio:
 

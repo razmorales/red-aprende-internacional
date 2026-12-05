@@ -2,7 +2,11 @@ name: PostgreSQL piloto (laboratorio aislado)
 on:
   push:
     branches:
-      - feature/despliegue-postgresql-fabian
+      - main
+  pull_request:
+    branches:
+      - develop
+      - main
   workflow_dispatch:
 permissions:
   contents: read
@@ -63,5 +67,5 @@ jobs:
         with:
           name: regresion-piloto
           path: ci-evidence/
-          retention-days: 1
+          retention-days: 14
           if-no-files-found: ignore
