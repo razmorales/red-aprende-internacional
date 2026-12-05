@@ -5,6 +5,8 @@ from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 from app import academics as a, auth, groups, database
 from app.horarios import ZONAS_HORARIAS
+from app.presentacion import ROLE_NAMES, account_name, course_name, group_name
+from html import escape
 
 
 def require_login(st):
@@ -20,7 +22,7 @@ def require_login(st):
         if token:
             try:
                 actor = auth.resolve(db, token)
-                st.sidebar.caption(actor['username'] + ' · ' + actor['role'])
+                st.sidebar.markdown('<div class="rai-account"><strong>' + escape(account_name(actor['username'])) + '</strong><small>' + escape(ROLE_NAMES.get(actor['role'], actor['role'])) + '</small></div>', unsafe_allow_html=True)
                 if st.sidebar.button('Cerrar sesión'):
                     auth.logout(db, token)
                     st.session_state.clear()
@@ -28,17 +30,31 @@ def require_login(st):
                 return actor
             except PermissionError:
                 st.session_state.pop('login_token', None)
-        st.title('Iniciar sesión')
-        with st.form('login'):
-            username = st.text_input('Usuario')
-            password = st.text_input('Contraseña', type='password')
-            if st.form_submit_button('Entrar'):
-                try:
-                    st.session_state['login_token'] = auth.login(db, username, password)
-                    st.rerun()
-                except PermissionError as exc:
-                    st.error(str(exc))
-        st.caption('Usa una cuenta ficticia aprovisionada para el piloto.')
+        with st.container(key='rai_login'):
+            brand, access = st.columns([1.08, 1], gap='large', vertical_alignment='center')
+            with brand:
+                st.markdown("""
+                <section class="rai-login-hero">
+                  <div class="rai-eyebrow">Aprender sin fronteras</div>
+                  <div class="rai-mark">RAI</div>
+                  <h2>Red Aprende<br>Internacional</h2>
+                  <p>Tu formación, tus sesiones y tus constancias.<br>Un espacio que conecta nuestras tres sedes.</p>
+                  <div class="rai-countries"><span>México</span><span>Colombia</span><span>España</span></div>
+                </section>
+                """, unsafe_allow_html=True)
+            with access:
+                st.title('Iniciar sesión')
+                st.write('Bienvenido. Accede con la cuenta que te fue asignada.')
+                with st.form('login'):
+                    username = st.text_input('Usuario', placeholder='Escribe tu usuario', autocomplete='username')
+                    password = st.text_input('Contraseña', type='password', placeholder='Escribe tu contraseña', autocomplete='current-password')
+                    if st.form_submit_button('Entrar', use_container_width=True):
+                        try:
+                            st.session_state['login_token'] = auth.login(db, username, password)
+                            st.rerun()
+                        except PermissionError as exc:
+                            st.error(str(exc))
+                st.markdown('<p class="rai-login-note">¿Necesitas acceso? Comunícate con la administración de tu sede.<br>Versión de demostración con datos ficticios y pagos simulados.</p>', unsafe_allow_html=True)
         st.stop()
 
 
@@ -56,7 +72,7 @@ def select_group(st, db, actor):
         st.info('No hay grupos disponibles para esta cuenta.')
         return None
     indexed = {item['id']: item for item in items}
-    key = st.selectbox('Grupo', list(indexed), format_func=lambda key: indexed[key]['name'])
+    key = st.selectbox('Grupo', list(indexed), format_func=lambda key: group_name(indexed[key]['name']))
     return indexed[key]
 
 
@@ -115,7 +131,8 @@ def show(st, db, actor, page):
     if not ids:
         st.info('No hay estudiantes con inscripción confirmada.')
         return
-    student = st.selectbox('Estudiante', ids)
+    names = {identifier: db.execute('SELECT username FROM users WHERE id=?', (identifier,)).fetchone() for identifier in ids}
+    student = st.selectbox('Estudiante', ids, format_func=lambda key: account_name(names[key][0]) if names[key] else key)
     state = a.result(db, actor, gid, student)
     st.write('Asistencia: ' + state['attendance'])
     st.caption(f"Presentes: {state['present']} / Celebradas aplicables: {state['total']}")
@@ -127,7 +144,14 @@ def show(st, db, actor, page):
             a.issue(db, actor, gid, student)
             st.rerun()
         if state['certificate']:
-            st.json(state['certificate'])
+            certificate = state['certificate']
+            with st.container(border=True):
+                st.subheader('Constancia vigente')
+                st.write(account_name(certificate['student_name']))
+                st.write(course_name(certificate['course_name']))
+                st.caption(group_name(certificate['group_name']))
+                st.caption('Emitida el ' + datetime.fromisoformat(certificate['issued_at']).strftime('%d/%m/%Y'))
+                st.caption('Folio: ' + certificate['id'])
             from app.recorrido import DB
             generate = partial(a.download_for_session, DB, st.session_state['login_token'], state['certificate']['id'])
             st.download_button('Descargar constancia', generate,

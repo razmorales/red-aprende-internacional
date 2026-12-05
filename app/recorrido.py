@@ -1,5 +1,6 @@
 """Interfaz del piloto local con cuentas e identidades resueltas por el servidor."""
 from app import database
+from app.presentacion import course_name, course_description, course_objectives, group_name, badge, PAGE_DESCRIPTIONS
 from contextlib import closing
 from app import academics, teacher_courses
 from decimal import Decimal
@@ -55,8 +56,8 @@ def preparar_demo(m, db):
 
 def mostrar_recorrido(pagina, actor=None):
     import streamlit as st
-    st.title(pagina)
-    st.caption('Piloto local con datos ficticios y acceso por cuenta.')
+    st.title('Sesiones' if pagina == 'Sesiones vinculadas' else pagina)
+    st.caption(PAGE_DESCRIPTIONS.get(pagina, 'Red Aprende Internacional'))
     try:
         m = cargar_modulos()
     except ImportError as exc:
@@ -73,9 +74,9 @@ def mostrar_recorrido(pagina, actor=None):
             elif pagina=='Cursos':
                 for c in m['courses'].list_courses(db,actor):
                     with st.container(border=True):
-                        st.subheader(c['name']); st.write(c['description']); st.caption(c['status'])
+                        st.subheader(course_name(c['name'])); st.markdown(badge({'published':'Publicado','draft':'Borrador'}.get(c['status'],c['status'])), unsafe_allow_html=True); st.write(course_description(c['description']))
                         st.write(f"Asistencia mínima: {c['attendance_min']} % · Nota mínima: {c['grade_min']}/100")
-                        st.write(c['objectives'])
+                        st.write(course_objectives(c['objectives']))
                 if actor['role']=='international_director':
                     with st.form('curso_demo'):
                         name=st.text_input('Nombre'); desc=st.text_area('Descripción'); obj=st.text_area('Objetivos')
@@ -99,10 +100,10 @@ def mostrar_recorrido(pagina, actor=None):
                             m['enrollments'].set_capacity(db, actor, target, int(capacity))
                             st.success('Cupo actualizado en la sede autorizada.')
                 items=m['group_catalog'].list_available(db,actor)
-                if not items: st.info('No hay grupos visibles. Consulta el aprovisionamiento local en las instrucciones del proyecto.')
+                if not items: st.info('No hay grupos disponibles para tu perfil. Consulta con la administración de tu sede.')
                 for g in items:
                     with st.container(border=True):
-                        st.subheader(g['name']); st.write(g['course_name']); st.caption(g['site_name']+' · '+g['timezone'])
+                        st.subheader(group_name(g['name'])); st.write(course_name(g['course_name'])); st.caption(g['site_name']+' · '+g['timezone'])
                         st.write(importe(g['price_minor'],g['currency']))
                         st.metric('Lugares disponibles',g['available'])
                         if g['available']<=0: st.warning('Grupo lleno. Consulta alternativas del mismo curso.')
@@ -121,11 +122,11 @@ def mostrar_recorrido(pagina, actor=None):
                 for eid in ids:
                     result=m['enrollments'].get(db,actor,eid); e=result['enrollment']; p=result['payment']
                     with st.container(border=True):
-                        st.subheader('Inscripción '+eid[:8]); st.caption('Grupo: '+e['group_id'])
+                        st.subheader('Inscripción '+eid[:8]); st.caption(group_name(m['groups'].load(db,e['group_id'])['name']))
                         estados={'reserved':'Reserva vigente','confirmed':'Confirmada','rejected':'Rechazada','expired':'Vencida','cancelled':'Cancelada'}
                         st.write(estados.get(e['status'],e['status'])); st.write('Vence (UTC): '+e['expires_at'])
                         st.write('Pago simulado: '+importe(p['amount_minor'],p['currency'])); st.caption('Intento: '+p['id'])
-                        st.write('Estado del pago: '+p['status'])
+                        st.write('Estado del pago: '+{'pending':'Pendiente','approved':'Aprobado','rejected':'Rechazado','expired':'Vencido','approved_late':'Aprobado fuera de plazo'}.get(p['status'],p['status']))
                         if p['status'] in ('pending','expired') and p['responded_at'] is None:
                             a,b=st.columns(2)
                             for col,out,label in ((a,'approved','Simular aprobación'),(b,'rejected','Simular rechazo')):

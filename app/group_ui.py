@@ -1,5 +1,6 @@
 """Pantalla de gestión de grupos; delega reglas al módulo de Fabián."""
 from app import groups, courses, teacher_courses
+from app.presentacion import course_name, group_name
 
 def habilitados(db, course_id):
     """Consulta persistente compartida con Fabián y Arteaga."""
@@ -29,7 +30,7 @@ def mostrar(st, db, actor):
             return
         site, zone, currency = groups.SEDES[country]
         st.caption(f"País: {country} | Sede: {site} | Zona: {zone} | Moneda: {currency}")
-        catalog = {c["id"]: c["name"] for c in courses.list_courses(db, actor)
+        catalog = {c["id"]: course_name(c["name"]) for c in courses.list_courses(db, actor)
                    if c["status"] == "published"}
         if catalog:
             cid = st.selectbox("Curso publicado", list(catalog),
@@ -55,7 +56,7 @@ def mostrar(st, db, actor):
         st.info("No hay grupos en borrador disponibles.")
     for g in items:
         with st.container(border=True):
-            st.write(g["name"] + " · Borrador")
+            st.write(group_name(g["name"]) + " · Borrador")
             st.caption(g["site_id"] + " · " + g["currency"])
             if role == "international_director":
                 with st.form("price_" + g["id"]):

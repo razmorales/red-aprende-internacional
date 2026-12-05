@@ -16,7 +16,7 @@ aplicar_estilos()
 actor = require_login(st)
 
 with st.sidebar:
-    st.title("🌐 RAI")
+    st.title("RAI")
     st.write("Red Aprende Internacional")
 
     st.divider()
@@ -28,18 +28,18 @@ with st.sidebar:
             "Cursos",
             "Grupos",
             "Inscripciones",
-            "Sesiones",
             "Sesiones vinculadas",
             "Académico",
             "Constancias",
             *(["Usuarios y habilitaciones"] if actor["role"] in
               ("international_director", "country_coordinator", "site_admin") else [])
-        ]
+        ],
+        format_func=lambda value: "Sesiones" if value == "Sesiones vinculadas" else value
     )
 
     st.divider()
-    st.caption("Equipo III | 502-B")
-    st.caption("Ingeniería de Software")
+    st.caption("México · Colombia · España")
+    st.caption("Demostración con pagos simulados")
 
 
 if pagina == "Inicio":
@@ -54,7 +54,7 @@ if pagina == "Inicio":
         </div>
     """, unsafe_allow_html=True)
 
-    st.info("Entorno de desarrollo. Datos demostrativos.")
+    st.caption("Versión de demostración · Datos ficticios · Pagos simulados")
 
     st.subheader("Sedes internacionales")
 
