@@ -16,7 +16,7 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 
 ## Demostración
 
-[Guion de las cuatro tareas, tiempos y evidencia necesaria](GUION_DEMOSTRACION.md). Es una guía de preparación; la presentación final y sus capturas todavía deben comprobarse.
+[Diez diapositivas, PDF sin conexión y guion de Raziel](presentacion/README.md). La vista previa se aprobó, el diseño quedó guardado en Canva y el PDF se exportó y comprobó el 5 de diciembre. El ensayo cronometrado sigue pendiente.
 
 ## Orden del PDF final 502_B_3.pdf
 
@@ -26,4 +26,4 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 4. Enlace al repositorio.
 5. Documentación completa: SRS actualizado, instrucciones, prototipo, pruebas y métricas, cambios, uso de IA y pendientes honestos. Firma del líder en la entrega privada.
 
-**Pendientes de esta etapa:** presentación exportada y ensayada, aceptación final de la clienta y PDF definitivo. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.
+**Pendientes de esta etapa:** ensayo cronometrado, aceptación final de la clienta y PDF definitivo que reúna toda la entrega. Las diapositivas ya están exportadas. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.

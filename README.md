@@ -12,6 +12,7 @@ Piloto web de gestión de capacitación para Ciudad de México, Bogotá y Madrid
 | SRS y documento compartido | [Documento de trabajo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit) |
 | Estado, evidencias y pendientes | [Corte del 5 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
 | Instalación y uso | [Guía de ejecución](docs/usuario/EJECUCION.md) |
+| Diapositivas sin internet y guion | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
 | Documentación e informes individuales | [Índice de documentación](docs/README.md) |
 
 ## Qué hace el piloto
