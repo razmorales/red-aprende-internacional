@@ -1,0 +1,23 @@
+# 03 · Entregar y demostrar
+
+Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, grupo 502-B. Este directorio no declara terminados los elementos pendientes.
+
+## Producto y respaldo
+
+- [Aplicación publicada](https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/).
+- [Código de publicación y revisión: PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9).
+- [Guía para ejecutar](../../docs/usuario/EJECUCION.md).
+- [Adaptación, migración y respaldo PostgreSQL](../../docs/Implementacion_PostgreSQL_Despliegue_Fabian.md).
+- [Evidencia de laboratorio PostgreSQL](../../docs/evidencias/postgresql_ci/2026-12-02/README.md).
+- [Verificación del despliegue](../../docs/evidencias/postgresql_publicado/README.md).
+- [Estado, aceptación y pendientes](../../docs/validacion/ESTADO_ACTUAL.md).
+
+## Orden del PDF final 502_B_3.pdf
+
+1. Portada: universidad, grupo, proyecto, equipo, líder y nombres completos de los cuatro integrantes.
+2. Presentación: objetivo y demostración de las cuatro tareas, con capturas reales para uso sin internet; máximo diez minutos.
+3. Pruebas de aceptación: requisitos, entradas, procedimiento, resultado esperado, observado y evidencia; respuesta de la clienta.
+4. Enlace al repositorio.
+5. Documentación completa: SRS actualizado, instrucciones, prototipo, pruebas y métricas, cambios, uso de IA y pendientes honestos. Firma del líder en la entrega privada.
+
+**Pendientes de esta etapa:** revisión final de integración PostgreSQL, comprobaciones del despliegue, presentación exportada y ensayada, aceptación final de la clienta y PDF definitivo. No se reemplazan con la aceptación del avance anterior.

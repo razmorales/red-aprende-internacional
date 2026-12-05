@@ -1,0 +1,451 @@
+{
+  "executed_at_mexico": "2026-12-02T20:04:27.432809-06:00",
+  "code_commit": "ee70d236c8987c6e9af8a5a0a4d8c7f91a0b084d",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "engine": "PostgreSQL",
+    "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+  },
+  "conditions": [
+    "Bases de prueba aisladas y datos ficticios.",
+    "Reloj de servidor inyectado; no se esperaron treinta minutos reales.",
+    "Esta evidencia ejecuta reglas del dominio; no simula un despliegue web.",
+    "Cuentas sintéticas persistidas y habilitación docente por curso; login se verifica en la suite integrada."
+  ],
+  "cases": [
+    {
+      "id": "RV-01",
+      "name": "Reserva con cupo",
+      "requirement": "RF-003/RF-004; acta 1.1; RN-028-03",
+      "expected": "Reserva por 30 minutos, pago pendiente y un solo lugar ocupado.",
+      "actual": {
+        "requested_at": "2026-11-29T16:00:00+00:00",
+        "operation": {
+          "enrollment": {
+            "id": "9408a176-513f-4786-896b-d164fa83379c",
+            "group_id": "b614be34-e94b-4a18-825d-cb6edb3f2019",
+            "student_id": "revision-estudiante-mx",
+            "status": "reserved",
+            "reserved_at": "2026-11-29T16:00:00.000000+00:00",
+            "expires_at": "2026-11-29T16:30:00.000000+00:00",
+            "updated_at": "2026-11-29T16:00:00.000000+00:00"
+          },
+          "payment": {
+            "id": "8e1b84c8-3db4-4a22-872d-26da1982bc17",
+            "enrollment_id": "9408a176-513f-4786-896b-d164fa83379c",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "pending",
+            "created_at": "2026-11-29T16:00:00.000000+00:00",
+            "updated_at": "2026-11-29T16:00:00.000000+00:00",
+            "responded_at": null,
+            "simulated": 1
+          }
+        },
+        "group": {
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "reserved": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-02",
+      "name": "Pago un microsegundo antes del límite",
+      "requirement": "RN-028-01; RF-003/RF-004",
+      "expected": "Confirma la reserva existente sin ocupar otro lugar.",
+      "actual": {
+        "response_at": "2026-11-29T16:29:59.999999+00:00",
+        "operation": {
+          "enrollment": {
+            "id": "9408a176-513f-4786-896b-d164fa83379c",
+            "group_id": "b614be34-e94b-4a18-825d-cb6edb3f2019",
+            "student_id": "revision-estudiante-mx",
+            "status": "confirmed",
+            "reserved_at": "2026-11-29T16:00:00.000000+00:00",
+            "expires_at": "2026-11-29T16:30:00.000000+00:00",
+            "updated_at": "2026-11-29T16:29:59.999999+00:00"
+          },
+          "payment": {
+            "id": "8e1b84c8-3db4-4a22-872d-26da1982bc17",
+            "enrollment_id": "9408a176-513f-4786-896b-d164fa83379c",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-11-29T16:00:00.000000+00:00",
+            "updated_at": "2026-11-29T16:29:59.999999+00:00",
+            "responded_at": "2026-11-29T16:29:59.999999+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "confirmed": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-03",
+      "name": "Pago rechazado",
+      "requirement": "RF-003/RF-004; RN-028-01; acta 1.1",
+      "expected": "Sin inscripción confirmada; cupo liberado; resultado e historial conservados.",
+      "actual": {
+        "requested_at": "2026-11-29T16:00:00+00:00",
+        "expires_at": "2026-11-29T16:30:00.000000+00:00",
+        "response_at": "2026-11-29T16:01:00+00:00",
+        "operation": {
+          "enrollment": {
+            "id": "5689bf0a-c031-44cc-8619-73fee521a63d",
+            "group_id": "cc2cce8b-444d-45d6-bde3-622fbb7deed6",
+            "student_id": "revision-estudiante-mx",
+            "status": "rejected",
+            "reserved_at": "2026-11-29T16:00:00.000000+00:00",
+            "expires_at": "2026-11-29T16:30:00.000000+00:00",
+            "updated_at": "2026-11-29T16:01:00.000000+00:00"
+          },
+          "payment": {
+            "id": "7ed00b67-339a-4d24-9cb5-d148ff3ad2cc",
+            "enrollment_id": "5689bf0a-c031-44cc-8619-73fee521a63d",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "rejected",
+            "created_at": "2026-11-29T16:00:00.000000+00:00",
+            "updated_at": "2026-11-29T16:01:00.000000+00:00",
+            "responded_at": "2026-11-29T16:01:00.000000+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "capacity": 1,
+          "occupied": 0,
+          "available": 1,
+          "statuses": {
+            "rejected": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-04",
+      "name": "Reserva vencida sin respuesta",
+      "requirement": "RF-003/RF-004; RN-028-01; acta 1.1",
+      "expected": "Sin inscripción confirmada; cupo liberado; resultado e historial conservados.",
+      "actual": {
+        "requested_at": "2026-11-29T16:00:00+00:00",
+        "expires_at": "2026-11-29T16:30:00.000000+00:00",
+        "response_at": "2026-11-29T16:30:00+00:00",
+        "operation": {
+          "enrollment": {
+            "id": "d169073d-8ac0-4d04-a71f-1813970c2f67",
+            "group_id": "3a64f06f-d382-4ff8-96da-03ec912e0ae8",
+            "student_id": "revision-estudiante-mx",
+            "status": "expired",
+            "reserved_at": "2026-11-29T16:00:00.000000+00:00",
+            "expires_at": "2026-11-29T16:30:00.000000+00:00",
+            "updated_at": "2026-11-29T16:30:00.000000+00:00"
+          },
+          "payment": {
+            "id": "9f49bfa8-64d4-4c2c-a402-7ecdb3b25830",
+            "enrollment_id": "d169073d-8ac0-4d04-a71f-1813970c2f67",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "expired",
+            "created_at": "2026-11-29T16:00:00.000000+00:00",
+            "updated_at": "2026-11-29T16:30:00.000000+00:00",
+            "responded_at": null,
+            "simulated": 1
+          }
+        },
+        "group": {
+          "capacity": 1,
+          "occupied": 0,
+          "available": 1,
+          "statuses": {
+            "expired": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-05",
+      "name": "Pago aprobado en el límite exacto",
+      "requirement": "RF-003/RF-004; RN-028-01; acta 1.1",
+      "expected": "Sin inscripción confirmada; cupo liberado; resultado e historial conservados.",
+      "actual": {
+        "requested_at": "2026-11-29T16:00:00+00:00",
+        "expires_at": "2026-11-29T16:30:00.000000+00:00",
+        "response_at": "2026-11-29T16:30:00+00:00",
+        "operation": {
+          "enrollment": {
+            "id": "5e553c0c-b9d4-4103-9a8f-bd149e714085",
+            "group_id": "cca039fd-cd9f-4369-b170-dedf6cdce4e0",
+            "student_id": "revision-estudiante-mx",
+            "status": "expired",
+            "reserved_at": "2026-11-29T16:00:00.000000+00:00",
+            "expires_at": "2026-11-29T16:30:00.000000+00:00",
+            "updated_at": "2026-11-29T16:30:00.000000+00:00"
+          },
+          "payment": {
+            "id": "69b9ad35-ebd6-4eda-a42b-57a7818f6b19",
+            "enrollment_id": "5e553c0c-b9d4-4103-9a8f-bd149e714085",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved_late",
+            "created_at": "2026-11-29T16:00:00.000000+00:00",
+            "updated_at": "2026-11-29T16:30:00.000000+00:00",
+            "responded_at": "2026-11-29T16:30:00.000000+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "capacity": 1,
+          "occupied": 0,
+          "available": 1,
+          "statuses": {
+            "expired": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-06",
+      "name": "Ultimo cupo concurrente",
+      "requirement": "RF-004 / CP-004",
+      "expected": "Una reserva y un rechazo; tras pagar, una confirmada y cero disponibles.",
+      "actual": {
+        "requests": [
+          {
+            "student": "estudiante-mx-demo",
+            "response": "full",
+            "message": "No hay cupo disponible en este grupo.",
+            "alternatives": [
+              {
+                "id": "230f1fc9-392d-4d59-a344-44277973aa12",
+                "course_id": "49d9dfc3-0fb6-4903-bdfe-b9ca6da8ef1d",
+                "name": "Madrid - alternativo",
+                "country": "ES",
+                "site_id": "MAD",
+                "timezone": "Europe/Madrid",
+                "capacity": 3,
+                "price_minor": 4550,
+                "currency": "EUR",
+                "available": 3
+              }
+            ]
+          },
+          {
+            "student": "estudiante-co-demo",
+            "response": "reserved",
+            "enrollment": {
+              "id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+              "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+              "student_id": "estudiante-co-demo",
+              "status": "reserved",
+              "reserved_at": "2026-12-03T02:04:27.718569+00:00",
+              "expires_at": "2026-12-03T02:34:27.718569+00:00",
+              "updated_at": "2026-12-03T02:04:27.718569+00:00"
+            },
+            "payment": {
+              "id": "05ddf72a-3cc0-43fd-915b-c73c15b58b65",
+              "enrollment_id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+              "amount_minor": 4550,
+              "currency": "EUR",
+              "status": "pending",
+              "created_at": "2026-12-03T02:04:27.718569+00:00",
+              "updated_at": "2026-12-03T02:04:27.718569+00:00",
+              "responded_at": null,
+              "simulated": 1
+            }
+          }
+        ],
+        "after_reservation": {
+          "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "reserved": 1
+          }
+        },
+        "payment_result": {
+          "enrollment": {
+            "id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+            "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+            "student_id": "estudiante-co-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-12-03T02:04:27.718569+00:00",
+            "expires_at": "2026-12-03T02:34:27.718569+00:00",
+            "updated_at": "2026-12-03T02:05:27.718569+00:00"
+          },
+          "payment": {
+            "id": "05ddf72a-3cc0-43fd-915b-c73c15b58b65",
+            "enrollment_id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-12-03T02:04:27.718569+00:00",
+            "updated_at": "2026-12-03T02:05:27.718569+00:00",
+            "responded_at": "2026-12-03T02:05:27.718569+00:00",
+            "simulated": 1
+          }
+        },
+        "after_payment": {
+          "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "confirmed": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-07",
+      "name": "Pago aprobado despues del vencimiento",
+      "requirement": "RF-003 / RF-004 / CP-003",
+      "expected": "Se registra sin confirmar; el nuevo estudiante mantiene su lugar.",
+      "actual": {
+        "late_payment": {
+          "enrollment": {
+            "id": "e9aadaec-0dba-4f20-96d5-38d209e678f5",
+            "group_id": "732110ff-0a9f-447c-beda-64fae208b3d4",
+            "student_id": "estudiante-mx-demo",
+            "status": "expired",
+            "reserved_at": "2026-12-03T02:04:27.718569+00:00",
+            "expires_at": "2026-12-03T02:34:27.718569+00:00",
+            "updated_at": "2026-12-03T02:34:27.718569+00:00"
+          },
+          "payment": {
+            "id": "d90df6d6-122d-45a0-ab25-99f0c34d0c3b",
+            "enrollment_id": "e9aadaec-0dba-4f20-96d5-38d209e678f5",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved_late",
+            "created_at": "2026-12-03T02:04:27.718569+00:00",
+            "updated_at": "2026-12-03T02:35:27.718569+00:00",
+            "responded_at": "2026-12-03T02:35:27.718569+00:00",
+            "simulated": 1
+          }
+        },
+        "second_payment": {
+          "enrollment": {
+            "id": "c9fdb284-a6f9-47a1-9813-f16d3684c8f0",
+            "group_id": "732110ff-0a9f-447c-beda-64fae208b3d4",
+            "student_id": "estudiante-co-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-12-03T02:35:27.718569+00:00",
+            "expires_at": "2026-12-03T03:05:27.718569+00:00",
+            "updated_at": "2026-12-03T02:35:27.718569+00:00"
+          },
+          "payment": {
+            "id": "1abf12c9-2e38-482f-b6b4-e2560533e72d",
+            "enrollment_id": "c9fdb284-a6f9-47a1-9813-f16d3684c8f0",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-12-03T02:35:27.718569+00:00",
+            "updated_at": "2026-12-03T02:35:27.718569+00:00",
+            "responded_at": "2026-12-03T02:35:27.718569+00:00",
+            "simulated": 1
+          }
+        },
+        "group": {
+          "group_id": "732110ff-0a9f-447c-beda-64fae208b3d4",
+          "capacity": 1,
+          "occupied": 1,
+          "available": 0,
+          "statuses": {
+            "confirmed": 1,
+            "expired": 1
+          }
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "RV-08",
+      "name": "Moneda e importe en dos perfiles",
+      "requirement": "RF-003 / DAT-006 / CP-006",
+      "expected": "Estudiante extranjero paga 45.50 EUR ficticios y Administración consulta la misma operación.",
+      "actual": {
+        "offer": {
+          "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+          "amount_minor": 4550,
+          "currency": "EUR"
+        },
+        "initial_payment": {
+          "id": "05ddf72a-3cc0-43fd-915b-c73c15b58b65",
+          "enrollment_id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+          "amount_minor": 4550,
+          "currency": "EUR",
+          "status": "pending",
+          "created_at": "2026-12-03T02:04:27.718569+00:00",
+          "updated_at": "2026-12-03T02:04:27.718569+00:00",
+          "responded_at": null,
+          "simulated": 1
+        },
+        "student": {
+          "enrollment": {
+            "id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+            "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+            "student_id": "estudiante-co-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-12-03T02:04:27.718569+00:00",
+            "expires_at": "2026-12-03T02:34:27.718569+00:00",
+            "updated_at": "2026-12-03T02:05:27.718569+00:00"
+          },
+          "payment": {
+            "id": "05ddf72a-3cc0-43fd-915b-c73c15b58b65",
+            "enrollment_id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-12-03T02:04:27.718569+00:00",
+            "updated_at": "2026-12-03T02:05:27.718569+00:00",
+            "responded_at": "2026-12-03T02:05:27.718569+00:00",
+            "simulated": 1
+          }
+        },
+        "site_admin": {
+          "enrollment": {
+            "id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+            "group_id": "4c2e2f24-a798-4bd3-805b-c3ce10833413",
+            "student_id": "estudiante-co-demo",
+            "status": "confirmed",
+            "reserved_at": "2026-12-03T02:04:27.718569+00:00",
+            "expires_at": "2026-12-03T02:34:27.718569+00:00",
+            "updated_at": "2026-12-03T02:05:27.718569+00:00"
+          },
+          "payment": {
+            "id": "05ddf72a-3cc0-43fd-915b-c73c15b58b65",
+            "enrollment_id": "0e344558-a401-4a74-a94b-3d1f5e1de09e",
+            "amount_minor": 4550,
+            "currency": "EUR",
+            "status": "approved",
+            "created_at": "2026-12-03T02:04:27.718569+00:00",
+            "updated_at": "2026-12-03T02:05:27.718569+00:00",
+            "responded_at": "2026-12-03T02:05:27.718569+00:00",
+            "simulated": 1
+          }
+        },
+        "student_country": "CO"
+      },
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "engine": {
+    "engine": "PostgreSQL",
+    "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+  },
+  "executed": 144,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "passed": 144,
+  "excluded_sqlite_specific": [
+    "test_reservation_lock.ReservationLockTests.test_acquires_lock_and_restores_timeout",
+    "test_reservation_lock.ReservationLockTests.test_other_error_is_not_retried",
+    "test_reservation_lock.ReservationLockTests.test_retries_busy_then_acquires_lock",
+    "test_reservation_lock.ReservationLockTests.test_timeout_does_not_write_and_restores_timeout"
+  ]
+}
