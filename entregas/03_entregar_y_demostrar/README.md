@@ -16,7 +16,7 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 
 ## Demostración
 
-[Diez diapositivas, PDF sin conexión y guion de Raziel](presentacion/README.md). La versión base se aprobó y guardó en Canva el 5 de diciembre. El PDF se actualizó el 9 de diciembre con el diseño de constancia aceptado y las 148 pruebas PostgreSQL; el Canva conserva el corte de diseño del día 5. El ensayo cronometrado sigue pendiente.
+[Diez diapositivas, PDF sin conexión y guion de Raziel](presentacion/README.md). El PDF del 9 de diciembre identifica el corte d36d62d, las 148 pruebas PostgreSQL y el piloto aceptado con CP-007 cerrado. Los mismos ajustes están preparados en Canva, pendientes de guardar tras aprobar su vista previa. El ensayo cronometrado sigue pendiente.
 
 ## Orden del PDF final 502_B_3.pdf
 
@@ -26,10 +26,10 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 4. Enlace al repositorio.
 5. Documentación completa: SRS actualizado, instrucciones, prototipo, pruebas y métricas, cambios, uso de IA y pendientes honestos. Firma del líder en la entrega privada.
 
-**Expediente integrado:** el PDF completo y las diapositivas están exportados y revisados. **Pendientes de esta etapa:** ensayo cronometrado, envío manual de evidencia y cuentas privadas, y conformidad final de la clienta. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.
+**Expediente integrado y piloto aceptado:** Raziel envió las evidencias el 9/12 y Verónica aceptó la versión d36d62d y cerró CP-007 a las 13:03:52. **Acciones por confirmar:** recepción privada de cuentas, ensayo cronometrado y entrega académica. Se conservan las fechas y entornos de las pruebas; la aceptación no se deduce de la suite.
 
 La [cobertura final](../../docs/validacion/Cobertura_aceptacion_final.md) distingue criterios cumplidos, fallidos y sin probar; el [registro de pendientes](../../docs/validacion/Pendientes_e_impacto_final.md) explica requisito o proceso afectado e impacto para la clienta. El recorrido público completo y el reinicio se ejecutaron el 5/12; el 9/12 se comprobaron versión, consultas y descarga. La repetición manual integral del corte nuevo no se presenta como realizada.
 
 ## Expediente final
 
-[PDF completo de la entrega, copia pública sin firma](502_B_3.pdf). [SRS 1.4](../../docs/validacion/SRS_1_4_Cierre.md), [minuta del 8/12](../../docs/validacion/Minuta_2026-12-08.md) y [evidencias del corte](../../docs/evidencias/cierre_2026-12-09/README.md). La respuesta acepta el diseño y alojamiento, pero mantiene pendiente la aceptación final del piloto y CP-007.
+[PDF completo de la entrega, copia pública sin firma](502_B_3.pdf). [SRS 1.4](../../docs/validacion/SRS_1_4_Cierre.md), [minuta de aceptación del 9/12](../../docs/validacion/Minuta_2026-12-09.md), [antecedente del 8/12](../../docs/validacion/Minuta_2026-12-08.md) y [evidencias del corte](../../docs/evidencias/cierre_2026-12-09/README.md). La aceptación cubre el piloto etiquetado, los pagos simulados y las limitaciones de alojamiento acordadas.

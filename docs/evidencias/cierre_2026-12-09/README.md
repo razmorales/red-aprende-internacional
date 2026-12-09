@@ -1,6 +1,6 @@
 # Evidencias de cierre · 9 de diciembre de 2026
 
-Decisiones de origen: [FUE-011, Verónica el 8 de diciembre](../../validacion/Minuta_2026-12-08.md). La aceptación final del piloto y el cierre de CP-007 siguen pendientes de revisión expresa de la clienta.
+Decisiones de origen: [FUE-011, Verónica el 8 de diciembre](../../validacion/Minuta_2026-12-08.md). **Piloto aceptado y CP-007 cerrado en FUE-012, 9/12 a las 13:03:52.** La clienta aceptó también la evidencia aislada de revocación y relevo. [Minuta de aceptación](../../validacion/Minuta_2026-12-09.md) · [Respuesta íntegra](../../validacion/Respuesta_Veronica_2026-12-09.txt).
 
 ## Código y correspondencia
 

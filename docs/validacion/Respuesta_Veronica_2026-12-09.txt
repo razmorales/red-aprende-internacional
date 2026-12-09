@@ -1,0 +1,19 @@
+FUE-012 · Aceptación final del piloto y cierre de CP-007
+Autora en el escenario: Verónica Castillo, Dirección de Red Aprende Internacional.
+Cuenta de Slack: Mario A Moreno Rocha. Canal: general; hilo iniciado por Raziel el 29/11.
+Fecha y hora del mensaje: 9 de diciembre de 2026, 13:03:52, hora de Ciudad de México.
+Permalink: https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796843032090519
+Versión aceptada: entrega-final-2026-12-09 · d36d62dd1da736784e5101549563a8baaaf1729c
+
+Hola, equipo.
+
+Revisé el expediente y comprobé en GitHub que la etiqueta `entrega-final-2026-12-09` apunta al commit `d36d62d`, el mismo que identifica el informe. *Acepto esa versión de Red Aprende Internacional para el piloto y doy por cerrado CP-007.*
+
+*CP-007.* Las tres pruebas de laboratorio documentan que el sistema rechaza la solicitud cuando el estudiante es inexistente, está inactivo o tiene un perfil incorrecto. En los tres casos, los recuentos antes y después confirman que no se creó ninguna reserva, intento de pago ni evento de inscripción. Esa evidencia es suficiente para cerrar el caso.
+
+*Piloto.* El expediente permite seguir al mismo participante desde la reserva y el pago simulado hasta la descarga de su constancia. También documenta el rechazo por asistencia insuficiente de un segundo participante y comprueba que, tras reiniciar la aplicación publicada, se conserva el folio original y el PDF sigue disponible. Para la revocación y el relevo docente, acepto la evidencia de las pruebas en un entorno aislado, tal como la identificaron en el informe.
+
+Registren en la minuta y el SRS el cierre de CP-007 y la aceptación de la versión etiquetada. La aceptación cubre el piloto con pagos simulados y las limitaciones de alojamiento ya acordadas, incluida la posible suspensión por inactividad.
+
+Saludos,
+Verónica Castillo

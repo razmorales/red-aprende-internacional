@@ -103,7 +103,7 @@ La captura izquierda muestra otro resultado real: la constancia rechazada para B
 
 Entregamos el recorrido de las cuatro tareas, la aplicación web del piloto y el repositorio con el código, los documentos y las pruebas organizados por etapas. Se mantienen los pagos simulados y los datos ficticios del alcance.
 
-La versión de código es d36d62d y está fijada con una etiqueta en GitHub. El diseño y alojamiento están aceptados; siguen pendientes la aceptación final y el cierre de CP-007 por Verónica. El servicio gratuito puede suspenderse y no medimos un compromiso de respuesta HTTP. Estas limitaciones y su impacto se explican en el documento.
+La versión de código es d36d62d y está fijada con una etiqueta en GitHub. Verónica aceptó este piloto el 9 de diciembre y cerró CP-007. También aceptó la evidencia aislada del relevo docente. Se mantienen los pagos simulados y las limitaciones del alojamiento: puede suspenderse y no ofrecemos un compromiso de respuesta HTTP. Estas condiciones y su impacto están explicados en el documento.
 
 Con esto termina la demostración. Quedo atento a sus preguntas.
 
@@ -121,3 +121,5 @@ Ensayar al menos una vez con cronómetro. Si se acerca el minuto nueve, cerrar l
 | 2, si supera 9:30 | Pendiente, solo si se necesita | Recortar repeticiones; conservar inicio, regla y resultado de T1–T4. |
 
 En el ensayo comprobar: abrir el PDF sin internet; cambiar páginas con el teclado; leer importes y motivos desde la distancia prevista; llegar al cierre antes de 9:30; disponer de una segunda copia local o USB. El enlace externo a GitHub requiere conexión, pero el contenido de la demostración no.
+
+El texto hablado tiene aproximadamente 1100 palabras. A 140 palabras por minuto serían unos ocho minutos de voz, antes de las pausas y cambios de diapositiva. Es una estimación para preparar el ensayo, no un tiempo medido. Usar el cronómetro para confirmar el margen real.

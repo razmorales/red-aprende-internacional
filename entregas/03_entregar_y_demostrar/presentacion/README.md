@@ -1,6 +1,6 @@
 # Presentación de Red Aprende Internacional
 
-Versión de diseño preparada y aprobada por Raziel el **5 de diciembre de 2026**. El PDF se actualizó el 9 de diciembre con el diseño aceptado por Verónica y 148 pruebas PostgreSQL. El enlace de Canva conserva el corte de diseño del día 5; para exponer el cierre, usar el PDF actualizado. Son diez diapositivas para demostrar las cuatro tareas del piloto. La aprobación interna del diseño no equivale a la aceptación final de la clienta.
+Diseño base aprobado por Raziel el **5 de diciembre de 2026**. PDF actualizado el **9 de diciembre** con 148 pruebas PostgreSQL, evidencia fechada, el diseño de constancia aceptado y la **aceptación del piloto d36d62d y CP-007 cerrado**. Los mismos ajustes están preparados en Canva, pendientes de guardar tras la aprobación de su vista previa. Son diez diapositivas para demostrar las cuatro tareas; la aprobación interna del diseño se distingue de la aceptación de negocio de Verónica.
 
 ## Archivos
 
@@ -9,7 +9,7 @@ Versión de diseño preparada y aprobada por Raziel el **5 de diciembre de 2026*
 - [Vista previa de las diez páginas](Vista_previa.png).
 - [Diseño editable en Canva](https://www.canva.com/design/DAHc2Qslu6M/58NYRsCLxj4GJxx8gAgDqQ/edit) — requiere acceso a la cuenta titular.
 
-El PDF contiene diez marcadores, navegación entre páginas y el enlace al repositorio en el cierre. Los enlaces externos necesitan conexión; las capturas permanecen visibles sin internet. El archivo es la presentación que se integrará al documento final, no sustituye por sí solo las pruebas de aceptación ni los demás anexos de la entrega.
+El PDF contiene diez marcadores, navegación entre páginas y enlaces a la versión aceptada y la respuesta de Verónica en el cierre. Los enlaces externos necesitan conexión; las capturas permanecen visibles sin internet. La presentación está integrada en el documento final; no sustituye por sí sola las pruebas ni los demás anexos.
 
 ## Recorrido
 
@@ -31,6 +31,8 @@ Duración prevista: 9:30, pendiente de ensayo cronometrado. Las cuatro tareas se
 - Capturas propias de la aplicación y PDF descargado: [recorrido y persistencia del 5 de diciembre](../../../docs/evidencias/despliegue_2026-12-05/README.md).
 - El ajuste visual y sus pruebas están en [la revisión de interfaz](../../../docs/evidencias/interfaz_cliente_2026-12-05/README.md). Las capturas anteriores al ajuste conservan las etiquetas de su fecha; se mantuvieron los identificadores y las reglas del mismo recorrido.
 - [Pruebas PostgreSQL y escenarios](../../../docs/evidencias/revision_2026-12-05/ci/README.md).
+- [Evidencia vigente del 9 de diciembre](../../../docs/evidencias/cierre_2026-12-09/README.md): 148 pruebas PostgreSQL, ocho escenarios RV y siete comprobaciones de cierre; no se suman como una sola suite.
+- [Aceptación del piloto y cierre de CP-007](../../../docs/validacion/Minuta_2026-12-09.md), FUE-012, 9/12 a las 13:03:52. La aceptación mantiene los pagos simulados y los límites de alojamiento.
 - Escudo institucional proporcionado por el equipo en la portada de referencia. El resto de las imágenes muestra la aplicación o elementos gráficos de la plantilla; no se atribuyen fotografías de terceros al equipo.
 
-Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel revisó y aprobó la vista previa. La aceptación final del producto sigue pendiente; el diseño de constancia fue aceptado expresamente el 8 de diciembre.
+Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel aprobó el diseño base; la nueva vista previa de Canva está pendiente de guardar. Verónica aceptó el piloto el 9 de diciembre; el diseño de constancia había sido aceptado el día 8.

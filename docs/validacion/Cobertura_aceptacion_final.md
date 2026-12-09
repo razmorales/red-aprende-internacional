@@ -1,6 +1,6 @@
 # Cobertura y estado de aceptación
 
-Corte documental del 9 de diciembre de 2026. Código presentado: `d36d62dd1da736784e5101549563a8baaaf1729c`, etiqueta `entrega-final-2026-12-09`. Esta tabla resume los criterios del alcance; las fichas de pruebas conservan entradas, procedimiento, esperado y obtenido. No convierte resultados de laboratorio en pruebas manuales de la página pública.
+Corte documental del 9 de diciembre de 2026. Código presentado: `d36d62dd1da736784e5101549563a8baaaf1729c`, etiqueta `entrega-final-2026-12-09`. **Versión aceptada y CP-007 cerrado por FUE-012 a las 13:03:52.** Esta tabla resume los criterios del alcance; las fichas conservan entradas, procedimiento, esperado y obtenido. La aceptación de la evidencia aislada no la convierte en ejecución manual de la página pública.
 
 ## Criterios comprobados
 
@@ -14,7 +14,7 @@ Corte documental del 9 de diciembre de 2026. Código presentado: `d36d62dd1da736
 | T2; RN-028-04 | Horarios por zona; sesión futura no se celebra; cancelada no produce ausencia ni denominador. | Cumplido en suite y recorrido WEB del 5/12, conservado como antecedente. La evidencia nueva de dominio corresponde al código del corte. |
 | T3; RN-028-04 | Cierre autorizado con sesiones resueltas y registros completos; inscripción tardía y cero sesiones aplicables. | Cumplido en suite académica y de sesiones: cierre incompleto rechazado; sesión cancelada excluida. |
 | RN-028-05 | Corrección con autorización independiente e historial; invalidación y referencia de constancia anterior. | Cumplido en suite académica: corrección autorizada, rechazo por debajo del umbral y descarga vigente. No se alteró el grupo público cerrado para demostrarlo. |
-| DAT-007; CP-007 | Estudiante inexistente, inactivo o de otro perfil: cero nuevas reservas, pagos y eventos. | Cumplido técnicamente: CP-007, CP-007-I y CP-007-P en comprobacion.json. Seguimiento de la clienta ABIERTO. |
+| DAT-007; CP-007 | Estudiante inexistente, inactivo o de otro perfil: cero nuevas reservas, pagos y eventos. | Cumplido: CP-007, CP-007-I y CP-007-P en comprobacion.json. CERRADO por Verónica en FUE-012. |
 | RN-DIC-01; CA-DIC-01 | Dirección mantiene habilitaciones por curso; Coordinación consulta; se valida al confirmar. | Cumplido: suite de directorio y grupos; AppTest autenticado. |
 | RN-DIC-02; CA-DIC-02 | Revocación bloquea nuevas capturas sin borrar registros anteriores. | Cumplido: DOC-01 y `test_revocation_blocks_captures_and_preserves_records`. |
 | RN-DIC-03; CA-DIC-03 y CA-DIC-04 | Sustituto habilitado con motivo; país propio y grupo abierto; conserva autoría y continúa. | Cumplido: DOC-02, suite académica y AppTest del formulario de relevo; ámbito ajeno y grupo cerrado rechazados. |
@@ -24,7 +24,7 @@ Corte documental del 9 de diciembre de 2026. Código presentado: `d36d62dd1da736
 
 Evidencia del corte: [resumen de CI](../evidencias/cierre_2026-12-09/ci/summary.json), [suite](../evidencias/cierre_2026-12-09/ci/suite.txt), [ocho escenarios RV](../evidencias/cierre_2026-12-09/ci/revision_veronica.json), [siete comprobaciones de cierre](../evidencias/cierre_2026-12-09/ci/cierre_final/comprobacion.json) y [consultas públicas](../evidencias/cierre_2026-12-09/README.md). El detalle histórico WEB está fechado y no se presenta como una repetición completa sobre el corte nuevo.
 
-## Fallidos, no probados y pendientes de conformidad
+## Fallidos, no probados y conformidad
 
 | Estado | Qué significa en esta entrega | Consecuencia |
 |---|---|---|
@@ -32,6 +32,6 @@ Evidencia del corte: [resumen de CI](../evidencias/cierre_2026-12-09/ci/summary.
 | Sin probar manualmente en la web del corte | Repetición integral T1–T4 con nuevas operaciones; concurrencia al último lugar; revocación y relevo; correcciones e invalidación; recuperación tras nueva suspensión. | Existen pruebas aisladas y antecedentes fechados, pero falta esa comprobación manual completa en el alojamiento final. Las diapositivas identifican las capturas anteriores como tales. |
 | Sin medición válida | P95 HTTP y disponibilidad continua del alojamiento gratuito; satisfacción numérica de la clienta. | No se promete respuesta web de 1000 ms, disponibilidad continua ni una calificación de satisfacción inventada. |
 | Figma: cobertura manual limitada | Informe de Gaytán: cuatro recorridos y acceso anónimo revisados; 102 conexiones examinadas estructuralmente. | No equivale a haber pulsado individualmente las 102 conexiones ni a una comprobación independiente del profesor. |
-| Pendiente externo | Aceptación final del piloto y cierre de CP-007 por Verónica. | El diseño y alojamiento sí están aceptados; el producto final todavía no tiene conformidad expresa. |
+| Conformidad obtenida | Verónica aceptó la versión etiquetada y cerró CP-007; aceptó también la evidencia aislada de revocación y relevo. | No queda pendiente otra confirmación sobre este piloto; se mantienen pagos simulados y límites de alojamiento. Fuente: FUE-012 y minuta del 9/12. |
 
-El estado técnico conforme se refiere al entorno y evidencia citados. La aceptación de negocio la confirma Verónica; el equipo no la sustituye con un resultado automatizado.
+El estado técnico conforme se refiere al entorno y evidencia citados. La aceptación de negocio quedó confirmada por Verónica, no deducida de un resultado automatizado. [Aceptación original](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796843032090519).

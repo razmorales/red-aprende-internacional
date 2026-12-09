@@ -10,7 +10,7 @@ Se mantienen cuatro tareas: inscripción y pago simulado; sesiones y horarios; r
 
 La respuesta del [8 de diciembre, 22:12:57](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796789577796819) aceptó el diseño de constancia y el alojamiento gratuito y confirmó la autoridad, revocación y relevo docente. Se incorporó en [la minuta](Minuta_2026-12-08.md) y el [SRS 1.4](SRS_1_4_Cierre.md).
 
-**La aceptación final del piloto permanece pendiente de revisar la evidencia de esta versión. CP-007 continúa abierto por indicación expresa de Verónica.** La corrección técnica y sus pruebas no permiten al equipo cerrar su seguimiento ni aceptar el producto en nombre de la clienta. El acta 1.1 y el avance de noviembre sí están aceptados.
+**PILOTO ACEPTADO · CP-007 CERRADO.** Verónica confirmó ambos puntos el [9 de diciembre a las 13:03:52](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796843032090519), tras revisar el expediente y la correspondencia entre etiqueta e informe. Aceptó expresamente la evidencia aislada de revocación y relevo, los pagos simulados y los límites de alojamiento. [Minuta de aceptación](Minuta_2026-12-09.md) · [Respuesta íntegra, FUE-012](Respuesta_Veronica_2026-12-09.txt). La aceptación procede de la clienta, no de una aprobación interna del equipo.
 
 ## Resultado comprobado
 
@@ -32,9 +32,9 @@ No se suman suites de distintos motores. El laboratorio de cierre usa otro grupo
 
 - Q1: P95 de consulta 8.757 / 8.195 ms y reserva 96.534 / 96.391 ms en las dos cargas PostgreSQL aisladas; meta de laboratorio 1000 ms. No es P95 HTTP ni garantía del servicio gratuito.
 - Q2: ejercicio controlado de restauración de validación, 0.020467 s, documentado el 30/11. No es duración de desarrollo ni respuesta a un incidente real. La comprobación actual de CP-007 rechaza las tres identidades inválidas sin efectos.
-- Q3: se corrigió la brecha de nuevas capturas después de revocar y se verificó el relevo con historial. CP-007 sigue abierto de seguimiento; no se declara cero pendientes globales.
+- Q3: se corrigió la brecha de nuevas capturas después de revocar y se verificó el relevo con historial. CP-007 quedó cerrado por la clienta en FUE-012; se conservan los límites y acciones de entrega, sin declarar cero pendientes globales.
 - Q4: 148/148 en PostgreSQL y 147/147 ejecutadas en SQLite, con sus cinco omisiones explícitas.
-- Q5: aceptación cualitativa del avance, diseño y alojamiento con observaciones. No existe una valoración numérica ni aceptación final que se pueda deducir de ella.
+- Q5: aceptación final cualitativa y expresa del piloto d36d62d, además del avance, diseño y alojamiento. No existe una valoración numérica de satisfacción; no se inventa un porcentaje o puntuación.
 
 ## Entrega y acciones pendientes
 
@@ -42,7 +42,7 @@ El expediente final incluye las diapositivas, la respuesta íntegra, pruebas vin
 
 La [tabla de cobertura y estado](Cobertura_aceptacion_final.md) distingue criterios comprobados, fallidos y sin probar, con entorno y evidencia. El [registro de pendientes e impacto](Pendientes_e_impacto_final.md) identifica proceso afectado, consecuencia para la clienta y acción. Ambos están integrados en el PDF final; no ocultan las verificaciones manuales que faltan sobre la versión publicada.
 
-Pendientes externos o de entrega: enviar manualmente por Slack la comprobación específica y el recorrido, entregar cuentas por canal privado, realizar el ensayo cronometrado y obtener la aceptación final y el cierre de CP-007 por Verónica. No se han enviado mensajes automáticamente ni se han entregado credenciales mediante documentos públicos.
+Raziel envió el expediente por Slack el 9/12 a las 12:51:33; Verónica lo aceptó a las 13:03:52. No se necesita otra confirmación sobre esta versión. Acciones de entrega aún por confirmar: recepción privada de cuentas, ensayo cronometrado y entrega académica. No se han enviado mensajes automáticamente ni se han publicado credenciales.
 
 ## Antecedentes
 

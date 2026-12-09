@@ -30,11 +30,11 @@ La publicación de cursos, la apertura de grupos y las cuentas ficticias son pre
 
 ## Estado comprobado
 
-El acta 1.1 y el avance de construcción fueron aceptados por Verónica. El 8 de diciembre también confirmó el diseño de constancia, el alojamiento y las decisiones de docentes. El corte de cierre aprobó 148 pruebas PostgreSQL y 147 ejecutadas en SQLite; la versión publicada quedó fijada como `entrega-final-2026-12-09`. Esa aceptación **no equivale a la aceptación final del producto**. La evidencia y las observaciones aún abiertas están en el [registro de validación](docs/validacion/ESTADO_ACTUAL.md).
+**Verónica aceptó el piloto y cerró CP-007 el 9 de diciembre de 2026 a las 13:03:52.** La conformidad corresponde a `entrega-final-2026-12-09`, commit `d36d62d`, con pagos simulados y límites de alojamiento acordados. [Aceptación y minuta](docs/validacion/Minuta_2026-12-09.md). El corte aprobó 148 pruebas PostgreSQL y 147 ejecutadas en SQLite. La [validación vigente](docs/validacion/ESTADO_ACTUAL.md) conserva los entornos, las limitaciones y las acciones de entrega.
 
 La adaptación a PostgreSQL del [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9) quedó integrada en `develop` y `main` el 5 de diciembre, conservando los commits de Fabián. El laboratorio aprobó **144 pruebas PostgreSQL**, ocho escenarios, dos cargas y una restauración. La referencia SQLite aprobó 143 pruebas y omitió cinco exclusivas de PostgreSQL. Son ejecuciones distintas y **no se suman**.
 
-También se completaron [las cuatro tareas por interfaz en el piloto publicado](docs/evidencias/despliegue_2026-12-05/README.md): dos participantes, pagos ficticios, horarios, cancelación, registro y cierre, emisión y rechazo. Se descargó el PDF de la constancia y se comprobó que el folio, la inscripción, el importe y la moneda persisten después de reiniciar Streamlit. Se detallan las precondiciones, el alcance y los límites de esta comprobación; no se afirma aceptación final de la clienta.
+También se completaron [las cuatro tareas por interfaz en el piloto publicado](docs/evidencias/despliegue_2026-12-05/README.md): dos participantes, pagos ficticios, horarios, cancelación, registro y cierre, emisión y rechazo. Se descargó el PDF de la constancia y se comprobó que el folio, la inscripción, el importe y la moneda persisten después de reiniciar Streamlit. La evidencia conserva sus fechas y entornos; Verónica aceptó el expediente y las pruebas aisladas de revocación y relevo en FUE-012.
 
 ## Estructura
 

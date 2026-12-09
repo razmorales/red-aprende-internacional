@@ -1,6 +1,10 @@
 # SRS 1.4 · Actualización de cierre
 
-Red Aprende Internacional · 9 de diciembre de 2026. Complemento del SRS 1.3 de construcción, conservado íntegro en el anexo documental. Esta actualización incorpora la respuesta FUE-011 y prevalece sobre las propuestas pendientes de ese corte. Mantiene los identificadores anteriores; RN-DIC-01 a RN-DIC-06 son ampliaciones, no una renumeración.
+Red Aprende Internacional · 9 de diciembre de 2026. Complemento del SRS 1.3 de construcción, conservado íntegro en el anexo documental. Esta actualización incorpora las decisiones FUE-011 y la aceptación FUE-012 y prevalece sobre las propuestas pendientes de ese corte. Mantiene los identificadores anteriores; RN-DIC-01 a RN-DIC-06 son ampliaciones, no una renumeración.
+
+## Estado de aceptación
+
+**Piloto aceptado y CP-007 cerrado por Verónica el 9/12/2026 a las 13:03:52, hora de Ciudad de México.** La conformidad corresponde a la etiqueta `entrega-final-2026-12-09`, commit `d36d62dd1da736784e5101549563a8baaaf1729c`. Incluye pagos simulados, límites del alojamiento gratuito y evidencia aislada de revocación y relevo. [Mensaje original · FUE-012](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796843032090519) y [minuta de cierre](Minuta_2026-12-09.md). Es una actualización documental del estado, sin cambio del código aceptado ni del alcance.
 
 ## Problema, objetivo y producto
 
@@ -69,7 +73,7 @@ RN-DIC-06: el informe identifica la versión exacta publicada y vincula entradas
 
 Se mantienen identificadores para curso, grupo, cuenta, inscripción, intento de pago, sesión, corrección y constancia. Importes en unidades menores y moneda original; instantes de sesión almacenados en UTC y presentados con zona. Las transacciones conservan consistencia ante solicitudes concurrentes.
 
-DAT-007 / CP-007: una llamada directa con estudiante inexistente, inactivo o con otro perfil se rechaza sin crear reserva, pago ni eventos de inscripción. La comprobación técnica es conforme; CP-007 sigue abierto en el seguimiento de la clienta hasta que revise la evidencia y lo confirme.
+DAT-007 / CP-007: una llamada directa con estudiante inexistente, inactivo o con otro perfil se rechaza sin crear reserva, pago ni eventos de inscripción. La comprobación técnica es conforme; **CP-007 quedó cerrado expresamente por la clienta en FUE-012**, al considerar suficientes los tres casos y sus recuentos antes y después.
 
 Errores y límites conocidos: la interfaz del alojamiento gratuito puede tardar o desconectarse; no se midió un P95 HTTP válido. Las pruebas de carga se realizan en bases aisladas. Los datos del piloto no constituyen registros reales de certificación educativa. No hay promesa contractual de disponibilidad continua.
 

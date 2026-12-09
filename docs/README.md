@@ -4,6 +4,7 @@
 
 - [Las tres entregas](../entregas/README.md).
 - [Estado actual, aceptación y pendientes](validacion/ESTADO_ACTUAL.md).
+- [Aceptación final del piloto y cierre de CP-007](validacion/Minuta_2026-12-09.md).
 - [Ejecución y roles](usuario/EJECUCION.md).
 - [SRS integrado de trabajo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit).
 - [PostgreSQL y despliegue](Implementacion_PostgreSQL_Despliegue_Fabian.md).
@@ -35,4 +36,4 @@ Los siguientes documentos describen su propio corte; sus cifras y pendientes no 
 - [Revisión escrita del 29 de noviembre, corte de 96 pruebas](avance/Revision_escrita_Veronica_2026-11-29.pdf).
 - [Informes individuales de Arteaga](../output/pdf/).
 
-Se conservan los archivos en sus rutas originales para que sigan funcionando los enlaces compartidos. Las copias públicas omiten la firma manuscrita. El [PDF completo de la tercera etapa](../entregas/03_entregar_y_demostrar/502_B_3.pdf) ya está integrado y revisado; la conformidad final de la clienta sigue pendiente.
+Se conservan los archivos en sus rutas originales para que sigan funcionando los enlaces compartidos. Las copias públicas omiten la firma manuscrita. El [PDF completo de la tercera etapa](../entregas/03_entregar_y_demostrar/502_B_3.pdf) integra la aceptación final de la versión d36d62d y el cierre de CP-007 confirmados en FUE-012.
