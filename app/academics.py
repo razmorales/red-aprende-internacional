@@ -5,7 +5,7 @@ from decimal import Decimal, InvalidOperation
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 from uuid import uuid4
-from app import auth, courses, enrollments, groups, user_directory
+from app import auth, courses, enrollments, groups, user_directory, teacher_courses
 
 
 def connect(path):
@@ -96,6 +96,34 @@ def closed(db, group_id):
 def ensure_open(db, group_id):
     if closed(db, group_id):
         raise ValueError('El grupo está cerrado. Se requiere una corrección autorizada.')
+
+
+def authorize_record(db, actor, group_id):
+    group = groups.load(db, group_id)
+    authorize(actor, group, 'record')
+    if not teacher_courses.is_enabled(db, group['course_id'], actor['id']):
+        raise PermissionError('La habilitación docente fue revocada o no está vigente para este curso.')
+
+
+def replace_teacher(db, actor, group_id, teacher_id, reason):
+    """Relevo autorizado; conserva datos y autores anteriores. Decisión del 8/12."""
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('Indica el motivo del relevo.')
+    with db:
+        database.begin_write(db)
+        before = groups.load(db, group_id)
+        groups.coordinator(actor, before['country'])
+        ensure_open(db, group_id)
+        if not teacher_courses.is_enabled(db, before['course_id'], teacher_id):
+            raise ValueError('El sustituto requiere habilitación vigente para el curso.')
+        if before['teacher_id'] == teacher_id:
+            raise ValueError('Selecciona un docente distinto del actual.')
+        db.execute('UPDATE groups SET teacher_id=?,updated_at=? WHERE id=?',
+                   (teacher_id, groups.now(), group_id))
+        after = groups.load(db, group_id)
+        groups.record(db, actor, 'teacher_replaced', before, after)
+        audit(db, actor, group_id, 'teacher_replaced', before['teacher_id'], teacher_id, reason.strip())
+    return after
 
 
 def students(db, group_id):
@@ -208,7 +236,7 @@ def record(db, actor, group_id, student_id, field, value, session_id=None, reaso
     value = normalize(field, value)
     with db:
         database.begin_write(db)
-        authorize(actor, groups.load(db, group_id), 'record')
+        authorize_record(db, actor, group_id)
         ensure_open(db, group_id)
         old = value_at(db, group_id, student_id, field, session_id)
         if old is not None and old != value and not (reason and reason.strip()):
@@ -302,7 +330,7 @@ def request_correction(db, actor, group_id, student_id, field, value, reason, se
     value = normalize(field, value)
     with db:
         database.begin_write(db)
-        authorize(actor, groups.load(db, group_id), 'record')
+        authorize_record(db, actor, group_id)
         if not closed(db, group_id) or not reason.strip():
             raise ValueError('La solicitud requiere grupo cerrado y motivo.')
         old = value_at(db, group_id, student_id, field, session_id)
@@ -340,7 +368,7 @@ def apply_correction(db, actor, identifier):
     with db:
         database.begin_write(db)
         row = correction(db, identifier)
-        authorize(actor, groups.load(db, row['group_id']), 'record')
+        authorize_record(db, actor, row['group_id'])
         if actor['id'] != row['requested_by'] or not row['authorized_by'] or row['authorized_by'] == actor['id']:
             raise PermissionError('Solo el docente solicitante aplica el cambio autorizado por otra persona.')
         if row['executed_at']:

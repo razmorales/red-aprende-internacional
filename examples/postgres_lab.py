@@ -98,6 +98,10 @@ def main():
             print(case['id'], case['result'])
         if len(rv['cases']) != 8 or any(c['result'] != 'PASS' for c in rv['cases']):
             raise SystemExit(1)
+        from examples.comprobacion_cierre import run as final_review
+        final_report = final_review(out/'cierre_final')
+        if len(final_report['cases']) != 7 or any(c['result'] != 'PASS' for c in final_report['cases']):
+            raise SystemExit(1)
         if not args.skip_load:
             for index in (1, 2):
                 with tempfile.TemporaryDirectory() as tmp:

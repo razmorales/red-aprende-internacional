@@ -8,6 +8,30 @@ from examples.setup_arteaga import seed
 
 
 class DirectoryUITests(unittest.TestCase):
+    def test_coordinator_replaces_revoked_teacher_from_group_screen(self):
+        from streamlit.testing.v1 import AppTest
+        from app import auth, groups, teacher_courses
+        with tempfile.TemporaryDirectory() as tmp, patch.object(recorrido, 'DB', str(Path(tmp)/'replacement.sqlite3')):
+            with academics.connect(recorrido.DB) as db:
+                seed(db, 'Prueba-local-2026')
+                group = db.execute("SELECT * FROM groups WHERE country='MX'").fetchone()
+                gid, cid = group['id'], group['course_id']
+                auth.create_user(db, 'docente_sustituto', 'Prueba-local-2026', 'teacher', user_id='ui-substitute')
+                teacher_courses.set_enabled(db, cid, 'ui-substitute', True, 'demo-director-ja')
+                teacher_courses.set_enabled(db, cid, group['teacher_id'], False, 'demo-director-ja')
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/'interfaz.py'), default_timeout=20).run()
+            next(x for x in app.text_input if x.label=='Usuario').set_value('coordinacion_mx')
+            next(x for x in app.text_input if x.label=='Contraseña').set_value('Prueba-local-2026')
+            next(x for x in app.button if x.label=='Entrar').click().run()
+            app.sidebar.radio[0].set_value('Grupos').run()
+            next(x for x in app.selectbox if x.label=='Docente sustituto habilitado').set_value('ui-substitute')
+            next(x for x in app.text_input if x.label=='Motivo del relevo').set_value('Revocación por Dirección')
+            next(x for x in app.button if x.label=='Asignar sustituto').click().run()
+            self.assertEqual(list(app.exception), [])
+            with academics.connect(recorrido.DB) as db:
+                self.assertEqual(groups.load(db, gid)['teacher_id'], 'ui-substitute')
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM academic_events WHERE group_id=? AND action='teacher_replaced'", (gid,)).fetchone()[0], 1)
+
     def test_director_enables_course_teacher_then_coordinator_reads_registry(self):
         from streamlit.testing.v1 import AppTest
         with tempfile.TemporaryDirectory() as tmp, patch.object(recorrido,'DB',str(Path(tmp)/'ui.sqlite3')):

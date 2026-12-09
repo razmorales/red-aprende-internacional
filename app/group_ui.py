@@ -1,5 +1,5 @@
 """Pantalla de gestión de grupos; delega reglas al módulo de Fabián."""
-from app import groups, courses, teacher_courses
+from app import groups, courses, teacher_courses, academics
 from app.presentacion import course_name, group_name
 
 def habilitados(db, course_id):
@@ -51,7 +51,27 @@ def mostrar(st, db, actor):
                         st.error(str(exc))
         else:
             st.info("No hay cursos publicados.")
-    items = [g for g in groups.list_groups(db, actor) if g["status"] == "draft"]
+    all_groups = groups.list_groups(db, actor)
+    if role == "country_coordinator":
+        for group in all_groups:
+            if academics.closed(db, group['id']) or teacher_courses.is_enabled(db, group['course_id'], group['teacher_id']):
+                continue
+            st.warning('Docente sin habilitación vigente: ' + group_name(group['name']))
+            replacements = {t['id']: t['username'] for t in habilitados(db, group['course_id'])}
+            if not replacements:
+                st.info('Dirección debe habilitar a un sustituto para este curso.')
+                continue
+            with st.form('replace_teacher_' + group['id']):
+                tid = st.selectbox('Docente sustituto habilitado', list(replacements), format_func=replacements.get)
+                reason = st.text_input('Motivo del relevo')
+                if st.form_submit_button('Asignar sustituto'):
+                    try:
+                        academics.replace_teacher(db, actor, group['id'], tid, reason)
+                        st.success('Sustituto asignado. Se conservan los registros y su autoría.')
+                        st.rerun()
+                    except (ValueError, PermissionError) as exc:
+                        st.error(str(exc))
+    items = [g for g in all_groups if g["status"] == "draft"]
     if not items:
         st.info("No hay grupos en borrador disponibles.")
     for g in items:

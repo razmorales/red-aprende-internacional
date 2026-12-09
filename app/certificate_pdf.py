@@ -1,4 +1,4 @@
-"""Diseño de constancia propuesto. Solo representa registros ya emitidos."""
+"""Diseño de constancia aceptado el 8/12/2026. Representa registros emitidos."""
 from io import BytesIO
 from app.presentacion import course_name, group_name, account_name
 from pathlib import Path
@@ -28,7 +28,7 @@ def render_pdf(item):
     out = BytesIO()
     w, h = landscape(A4)
     c = canvas.Canvas(out, pagesize=(w,h))
-    c.setTitle("Red Aprende Internacional - Constancia propuesta")
+    c.setTitle("Red Aprende Internacional - Constancia")
     navy, teal, grey = map(HexColor, ("#102A43", "#167D8D", "#526579"))
     c.setFillColor(navy); c.rect(0,h-110,w,110,fill=1,stroke=0)
     c.setFillColor(HexColor("#FFFFFF")); c.setFont("RAIBold",25)
@@ -38,7 +38,7 @@ def render_pdf(item):
     c.setFillColor(navy); c.setFont("RAIBold",30)
     c.drawCentredString(w/2,h-176,"CONSTANCIA")
     c.setFillColor(grey); c.setFont("RAIRegular",12)
-    c.drawCentredString(w/2,h-202,"Diseño propuesto · Pendiente de revisión de Verónica")
+    c.drawCentredString(w/2,h-202,"Formación internacional")
     label_style = ParagraphStyle('CertificateLabel', fontName='RAIBold', fontSize=10, leading=14, textColor=teal)
     value_style = ParagraphStyle('CertificateValue', fontName='RAIRegular', fontSize=14, leading=18, textColor=navy)
     rows = []
@@ -54,6 +54,6 @@ def render_pdf(item):
     content.drawOn(c, 70, h-230-height)
     c.setStrokeColor(teal); c.line(70,85,w-70,85)
     c.setFillColor(grey); c.setFont("RAIRegular",10)
-    c.drawString(70,65,"Propuesta visual; no modifica los criterios académicos ni acredita aprobación del diseño.")
+    c.drawString(70,65,"Documento del piloto · Consulta su vigencia mediante el folio en Red Aprende Internacional.")
     c.showPage(); c.save()
     return out.getvalue()

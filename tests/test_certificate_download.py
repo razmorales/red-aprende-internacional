@@ -78,7 +78,8 @@ class CertificateDownloadTests(unittest.TestCase):
         extracted = self.text(render_pdf(item))
         self.assertIn(item['student_name'], extracted)
         self.assertIn('Programación avanzada', extracted)
-        self.assertIn('Diseño propuesto', extracted)
+        self.assertIn('Formación internacional', extracted)
+        self.assertNotIn('Pendiente de revisión', extracted)
         with self.assertRaises(ValueError):
             render_pdf(dict(item, invalidated_at='2026-11-29'))
         with self.assertRaises(ValueError):

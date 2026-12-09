@@ -24,7 +24,7 @@ def show(st, db, actor):
             if not teachers:
                 st.info('No hay cuentas docentes activas.')
                 return
-            st.caption('Permiso propuesto para el piloto: Dirección mantiene las habilitaciones. Requiere revisión del equipo.')
+            st.caption('Dirección mantiene las habilitaciones por curso. Una revocación bloquea nuevas asignaciones y capturas del docente.')
             teacher_id = st.selectbox('Cuenta docente activa', list(teachers), format_func=teachers.get)
             with st.form('teacher_course_authorization'):
                 enabled = st.checkbox('Habilitado para impartir el curso',
