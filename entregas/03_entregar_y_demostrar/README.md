@@ -28,6 +28,8 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 
 **Expediente integrado:** el PDF completo y las diapositivas están exportados y revisados. **Pendientes de esta etapa:** ensayo cronometrado, envío manual de evidencia y cuentas privadas, y conformidad final de la clienta. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.
 
+La [cobertura final](../../docs/validacion/Cobertura_aceptacion_final.md) distingue criterios cumplidos, fallidos y sin probar; el [registro de pendientes](../../docs/validacion/Pendientes_e_impacto_final.md) explica requisito o proceso afectado e impacto para la clienta. El recorrido público completo y el reinicio se ejecutaron el 5/12; el 9/12 se comprobaron versión, consultas y descarga. La repetición manual integral del corte nuevo no se presenta como realizada.
+
 ## Expediente final
 
 [PDF completo de la entrega, copia pública sin firma](502_B_3.pdf). [SRS 1.4](../../docs/validacion/SRS_1_4_Cierre.md), [minuta del 8/12](../../docs/validacion/Minuta_2026-12-08.md) y [evidencias del corte](../../docs/evidencias/cierre_2026-12-09/README.md). La respuesta acepta el diseño y alojamiento, pero mantiene pendiente la aceptación final del piloto y CP-007.

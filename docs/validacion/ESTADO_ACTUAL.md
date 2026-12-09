@@ -40,6 +40,8 @@ No se suman suites de distintos motores. El laboratorio de cierre usa otro grupo
 
 El expediente final incluye las diapositivas, la respuesta íntegra, pruebas vinculadas, versión, SRS actualizado, manuales, cambios y antecedentes fechados. La copia privada lleva firma del líder; la copia pública la omite.
 
+La [tabla de cobertura y estado](Cobertura_aceptacion_final.md) distingue criterios comprobados, fallidos y sin probar, con entorno y evidencia. El [registro de pendientes e impacto](Pendientes_e_impacto_final.md) identifica proceso afectado, consecuencia para la clienta y acción. Ambos están integrados en el PDF final; no ocultan las verificaciones manuales que faltan sobre la versión publicada.
+
 Pendientes externos o de entrega: enviar manualmente por Slack la comprobación específica y el recorrido, entregar cuentas por canal privado, realizar el ensayo cronometrado y obtener la aceptación final y el cierre de CP-007 por Verónica. No se han enviado mensajes automáticamente ni se han entregado credenciales mediante documentos públicos.
 
 ## Antecedentes
