@@ -102,3 +102,8 @@ elif pagina == "Sesiones":
 
 else:
     mostrar_recorrido(pagina, actor)
+
+with st.expander('Información del piloto'):
+    from app.version import current_commit
+    st.caption('Versión ejecutada: ' + current_commit())
+    st.caption('Alojamiento gratuito · Datos ficticios · Pagos simulados')
