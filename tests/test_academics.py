@@ -145,6 +145,54 @@ class AcademicTests(unittest.TestCase):
                 a.record(self.db, unauthorized, self.gid, 'student', 'attendance', True, sid)
         self.assertEqual(self.db.execute('SELECT COUNT(*) FROM attendance').fetchone()[0], 0)
 
+    def test_revocation_blocks_captures_and_preserves_records(self):
+        from test_db_support import snapshot
+        sid = self.sessions(1)[0]
+        a.record(self.db, self.teacher, self.gid, 'student', 'attendance', True, sid)
+        a.record(self.db, self.teacher, self.gid, 'student', 'grade', 70)
+        teacher_courses.set_enabled(self.db, self.group['course_id'], 'teacher', False, 'director')
+        before = snapshot(self.db)
+        for field, value, session_id in [('grade', 80, None), ('attendance', False, sid)]:
+            with self.assertRaisesRegex(PermissionError, 'habilitación'):
+                a.record(self.db, self.teacher, self.gid, 'student', field, value, session_id, 'Cambio')
+        self.assertEqual(snapshot(self.db), before)
+
+    def test_replacement_continues_with_existing_records_and_authorship(self):
+        sid = self.sessions(1)[0]
+        a.record(self.db, self.teacher, self.gid, 'student', 'attendance', True, sid)
+        a.record(self.db, self.teacher, self.gid, 'student', 'grade', 70)
+        old_events = [dict(r) for r in self.db.execute('SELECT * FROM academic_events ORDER BY id')]
+        cid = self.group['course_id']
+        teacher_courses.set_enabled(self.db, cid, 'teacher', False, 'director')
+        auth.create_user(self.db, 'sustituto', 'Prueba-local-2026', 'teacher', user_id='replacement')
+        teacher_courses.set_enabled(self.db, cid, 'replacement', True, 'director')
+        after = a.replace_teacher(self.db, self.coord, self.gid, 'replacement', 'Revocación y relevo')
+        self.assertEqual(after['teacher_id'], 'replacement')
+        self.assertEqual(a.value_at(self.db, self.gid, 'student', 'attendance', sid), '1')
+        self.assertEqual(a.value_at(self.db, self.gid, 'student', 'grade'), '70')
+        self.assertEqual([dict(r) for r in self.db.execute('SELECT * FROM academic_events ORDER BY id')][:len(old_events)], old_events)
+        substitute = actor('replacement', 'teacher')
+        a.record(self.db, substitute, self.gid, 'student', 'grade', 80, reason='Revisión de evaluación')
+        self.assertEqual(a.value_at(self.db, self.gid, 'student', 'grade'), '80')
+        self.assertEqual(self.db.execute("SELECT actor_id FROM academic_events WHERE action='grade' ORDER BY id DESC LIMIT 1").fetchone()[0], 'replacement')
+        with self.assertRaises(PermissionError):
+            a.record(self.db, self.teacher, self.gid, 'student', 'grade', 90, reason='Intento del revocado')
+
+    def test_replacement_requires_scope_current_authorization_and_open_group(self):
+        from test_db_support import snapshot
+        auth.create_user(self.db, 'sustituto', 'Prueba-local-2026', 'teacher', user_id='replacement')
+        before = snapshot(self.db)
+        with self.assertRaises(ValueError):
+            a.replace_teacher(self.db, self.coord, self.gid, 'replacement', 'Sin habilitación')
+        with self.assertRaises(PermissionError):
+            a.replace_teacher(self.db, actor('co', 'country_coordinator', country='CO'), self.gid, 'teacher', 'Otro país')
+        self.assertEqual(snapshot(self.db), before)
+        teacher_courses.set_enabled(self.db, self.group['course_id'], 'replacement', True, 'director')
+        self.complete(self.sessions(1))
+        a.close_group(self.db, self.coord, self.gid)
+        with self.assertRaisesRegex(ValueError, 'cerrado'):
+            a.replace_teacher(self.db, self.coord, self.gid, 'replacement', 'Grupo concluido')
+
     def test_student_cannot_read_another_student(self):
         with self.assertRaises(PermissionError):
             a.result(self.db, self.student, self.gid, 'student-b')

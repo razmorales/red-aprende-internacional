@@ -56,7 +56,7 @@ def list_enabled_teachers(db, actor, course_id):
 
 
 def set_teacher_enabled(db, actor, course_id, teacher_id, enabled):
-    """Propuesta de permiso del piloto: Dirección mantiene el registro por curso."""
+    """Dirección mantiene el registro por curso; decisión aceptada el 8/12/2026."""
     groups.identity(actor)
     if actor['role'] != 'international_director':
         raise PermissionError('Dirección Internacional registra las habilitaciones del piloto.')
