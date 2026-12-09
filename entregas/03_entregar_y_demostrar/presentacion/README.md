@@ -1,6 +1,6 @@
 # Presentación de Red Aprende Internacional
 
-Diseño base aprobado por Raziel el **5 de diciembre de 2026**. PDF actualizado el **9 de diciembre** con 148 pruebas PostgreSQL, evidencia fechada, el diseño de constancia aceptado y la **aceptación del piloto d36d62d y CP-007 cerrado**. Los mismos ajustes están preparados en Canva, pendientes de guardar tras la aprobación de su vista previa. Son diez diapositivas para demostrar las cuatro tareas; la aprobación interna del diseño se distingue de la aceptación de negocio de Verónica.
+Diseño base aprobado por Raziel el **5 de diciembre de 2026**. PDF actualizado el **9 de diciembre** con 148 pruebas PostgreSQL, evidencia fechada, el diseño de constancia aceptado y la **aceptación del piloto d36d62d y CP-007 cerrado**. Los mismos ajustes quedaron guardados y verificados en Canva tras la aprobación explícita de Raziel. Son diez diapositivas para demostrar las cuatro tareas; la aprobación interna del diseño se distingue de la aceptación de negocio de Verónica.
 
 ## Archivos
 
@@ -35,4 +35,4 @@ Duración prevista: 9:30, pendiente de ensayo cronometrado. Las cuatro tareas se
 - [Aceptación del piloto y cierre de CP-007](../../../docs/validacion/Minuta_2026-12-09.md), FUE-012, 9/12 a las 13:03:52. La aceptación mantiene los pagos simulados y los límites de alojamiento.
 - Escudo institucional proporcionado por el equipo en la portada de referencia. El resto de las imágenes muestra la aplicación o elementos gráficos de la plantilla; no se atribuyen fotografías de terceros al equipo.
 
-Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel aprobó el diseño base; la nueva vista previa de Canva está pendiente de guardar. Verónica aceptó el piloto el 9 de diciembre; el diseño de constancia había sido aceptado el día 8.
+Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel aprobó también la vista previa actualizada; los cambios quedaron guardados en Canva. Verónica aceptó el piloto el 9 de diciembre; el diseño de constancia había sido aceptado el día 8.
