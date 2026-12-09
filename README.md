@@ -10,7 +10,7 @@ Piloto web de gestión de capacitación para Ciudad de México, Bogotá y Madrid
 | Aplicación publicada para el piloto | [Abrir Red Aprende Internacional](https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/) |
 | Prototipo: cuatro recorridos | [Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) |
 | SRS y documento compartido | [Documento de trabajo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit) |
-| Estado, evidencias y pendientes | [Corte del 5 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
+| Estado, evidencias y pendientes | [Corte del 9 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
 | Instalación y uso | [Guía de ejecución](docs/usuario/EJECUCION.md) |
 | Diapositivas sin internet y guion | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
 | Documentación e informes individuales | [Índice de documentación](docs/README.md) |
@@ -26,9 +26,11 @@ Piloto web de gestión de capacitación para Ciudad de México, Bogotá y Madrid
 
 La publicación de cursos, la apertura de grupos y las cuentas ficticias son precondiciones de estos cuatro recorridos. Los pagos son **simulados**: no se realizan cobros, devoluciones ni conversiones de moneda.
 
+[PDF completo de la entrega final, copia pública sin firma](entregas/03_entregar_y_demostrar/502_B_3.pdf).
+
 ## Estado comprobado
 
-El acta 1.1 y el avance de construcción fueron aceptados por Verónica. Esa aceptación **no equivale a la aceptación final del producto**. La evidencia y las observaciones aún abiertas están en el [registro de validación](docs/validacion/ESTADO_ACTUAL.md).
+El acta 1.1 y el avance de construcción fueron aceptados por Verónica. El 8 de diciembre también confirmó el diseño de constancia, el alojamiento y las decisiones de docentes. El corte de cierre aprobó 148 pruebas PostgreSQL y 147 ejecutadas en SQLite; la versión publicada quedó fijada como `entrega-final-2026-12-09`. Esa aceptación **no equivale a la aceptación final del producto**. La evidencia y las observaciones aún abiertas están en el [registro de validación](docs/validacion/ESTADO_ACTUAL.md).
 
 La adaptación a PostgreSQL del [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9) quedó integrada en `develop` y `main` el 5 de diciembre, conservando los commits de Fabián. El laboratorio aprobó **144 pruebas PostgreSQL**, ocho escenarios, dos cargas y una restauración. La referencia SQLite aprobó 143 pruebas y omitió cinco exclusivas de PostgreSQL. Son ejecuciones distintas y **no se suman**.
 

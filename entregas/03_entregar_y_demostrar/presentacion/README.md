@@ -1,6 +1,6 @@
 # Presentación de Red Aprende Internacional
 
-Versión preparada y aprobada por Raziel el **5 de diciembre de 2026**. Son diez diapositivas para demostrar las cuatro tareas del piloto. La aprobación interna del diseño no equivale a la aceptación final de la clienta.
+Versión de diseño preparada y aprobada por Raziel el **5 de diciembre de 2026**. El PDF se actualizó el 9 de diciembre con el diseño aceptado por Verónica y 148 pruebas PostgreSQL. El enlace de Canva conserva el corte de diseño del día 5; para exponer el cierre, usar el PDF actualizado. Son diez diapositivas para demostrar las cuatro tareas del piloto. La aprobación interna del diseño no equivale a la aceptación final de la clienta.
 
 ## Archivos
 
@@ -33,4 +33,4 @@ Duración prevista: 9:30, pendiente de ensayo cronometrado. Las cuatro tareas se
 - [Pruebas PostgreSQL y escenarios](../../../docs/evidencias/revision_2026-12-05/ci/README.md).
 - Escudo institucional proporcionado por el equipo en la portada de referencia. El resto de las imágenes muestra la aplicación o elementos gráficos de la plantilla; no se atribuyen fotografías de terceros al equipo.
 
-Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel revisó y aprobó la vista previa. La aceptación final del producto y del diseño de constancia se mantiene pendiente de respuesta expresa de Verónica.
+Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel revisó y aprobó la vista previa. La aceptación final del producto sigue pendiente; el diseño de constancia fue aceptado expresamente el 8 de diciembre.

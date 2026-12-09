@@ -1,0 +1,30 @@
+{
+  "engine": {
+    "engine": "PostgreSQL",
+    "version": "16.16 (Debian 16.16-1.pgdg13+1)"
+  },
+  "table_counts": {
+    "users": 10,
+    "courses": 1,
+    "course_events": 3,
+    "teacher_courses": 1,
+    "teacher_course_events": 1,
+    "groups": 3,
+    "group_events": 9,
+    "enrollments": 1,
+    "payment_attempts": 1,
+    "enrollment_events": 2,
+    "payment_events": 2,
+    "sesiones": 1,
+    "academic_groups": 1,
+    "attendance": 1,
+    "grades": 1,
+    "certificates": 1,
+    "academic_events": 6,
+    "academic_corrections": 0
+  },
+  "all_business_rows_equal": true,
+  "eligible_certificate": true,
+  "subsequent_write": true,
+  "limitation": "Bases descartables del servicio CI; no Neon ni navegador."
+}

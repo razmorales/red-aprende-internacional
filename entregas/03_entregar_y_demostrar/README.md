@@ -16,7 +16,7 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 
 ## Demostración
 
-[Diez diapositivas, PDF sin conexión y guion de Raziel](presentacion/README.md). La vista previa se aprobó, el diseño quedó guardado en Canva y el PDF se exportó y comprobó el 5 de diciembre. El ensayo cronometrado sigue pendiente.
+[Diez diapositivas, PDF sin conexión y guion de Raziel](presentacion/README.md). La versión base se aprobó y guardó en Canva el 5 de diciembre. El PDF se actualizó el 9 de diciembre con el diseño de constancia aceptado y las 148 pruebas PostgreSQL; el Canva conserva el corte de diseño del día 5. El ensayo cronometrado sigue pendiente.
 
 ## Orden del PDF final 502_B_3.pdf
 
@@ -26,4 +26,8 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 4. Enlace al repositorio.
 5. Documentación completa: SRS actualizado, instrucciones, prototipo, pruebas y métricas, cambios, uso de IA y pendientes honestos. Firma del líder en la entrega privada.
 
-**Pendientes de esta etapa:** ensayo cronometrado, aceptación final de la clienta y PDF definitivo que reúna toda la entrega. Las diapositivas ya están exportadas. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.
+**Expediente integrado:** el PDF completo y las diapositivas están exportados y revisados. **Pendientes de esta etapa:** ensayo cronometrado, envío manual de evidencia y cuentas privadas, y conformidad final de la clienta. La integración PostgreSQL, el recorrido publicado, la descarga y la persistencia tras reinicio ya se comprobaron. No se reemplazan con la aceptación del avance anterior.
+
+## Expediente final
+
+[PDF completo de la entrega, copia pública sin firma](502_B_3.pdf). [SRS 1.4](../../docs/validacion/SRS_1_4_Cierre.md), [minuta del 8/12](../../docs/validacion/Minuta_2026-12-08.md) y [evidencias del corte](../../docs/evidencias/cierre_2026-12-09/README.md). La respuesta acepta el diseño y alojamiento, pero mantiene pendiente la aceptación final del piloto y CP-007.

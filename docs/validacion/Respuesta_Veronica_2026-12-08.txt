@@ -1,0 +1,17 @@
+From: Mario A Moreno Rocha <mmoreno@gs.utm.mx> (U0C1RSQ0V2A)
+Time: 2026-12-08 22:12:57 CST
+Message TS: 1796789577.796819
+> Hola, equipo.
+>
+> Confirmo las siguientes decisiones para la entrega de *Red Aprende Internacional*. La aceptación del avance ya quedó registrada. La aceptación final del piloto queda pendiente de revisar la evidencia de la versión entregada.
+> 1. *Habilitación de docentes.* De acuerdo. Dirección Internacional registra y revoca las habilitaciones por curso. Coordinación de País consulta su vigencia antes de asignar a un docente. La habilitación debe estar vigente al confirmar la asignación.
+> 2. *Revocación con grupos abiertos.* Desde que se registra la revocación, se bloquean las nuevas asignaciones y las nuevas capturas del docente en los grupos abiertos de ese curso. Se conservan sus registros y su autoría. Coordinación de País asigna a un sustituto con habilitación vigente para que continúe el trabajo. Comprueben que el sustituto puede continuar desde los registros existentes y que el docente revocado ya no puede modificarlos.
+> 3. *Acceso al piloto.* Acepto el alojamiento gratuito, con cuentas por perfil y pagos simulados. En el manual indiquen qué ocurre si el servicio se suspende por inactividad, cómo se vuelve a acceder y si los datos se conservan al reiniciar el servicio.
+> 4. *Constancia.* Acepto el diseño presentado con folio, participante, curso, grupo y fecha. En la entrega incluyan un PDF generado por la aplicación para el estudiante del recorrido y el resultado del caso en que se rechaza la emisión.
+> 5. *Entrega.* Incluyan lo que proponen y el identificador exacto de la versión publicada. El informe de pruebas debe permitir relacionar cada escenario con su resultado esperado, el observado y la evidencia correspondiente. Entreguen las cuentas por un canal privado.
+> *CP-007 sigue abierto.* Envíen por este hilo su comprobación específica y la evidencia del recorrido del mismo estudiante, desde la reserva hasta la resolución de su constancia. Asienten estas decisiones en la minuta y vincúlenlas con las reglas y pruebas del SRS. Si algún caso sigue pendiente, indiquen cuál y qué falta comprobar.
+>
+> Saludos,
+> Verónica Castillo
+
+Permalink: https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796789577796819

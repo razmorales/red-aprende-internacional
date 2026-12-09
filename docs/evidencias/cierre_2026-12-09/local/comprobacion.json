@@ -1,0 +1,177 @@
+{
+  "executed_at": "2026-12-09T15:46:44.923005+00:00",
+  "code_commit": "04be4580b59879db04df169eb49146faf9c0d79c",
+  "environment": "Laboratorio aislado, datos ficticios",
+  "cases": [
+    {
+      "id": "CP-007",
+      "requirement": "RF-003 / DAT-007",
+      "inputs": {
+        "student_id": "inexistente",
+        "before": {
+          "enrollments": 0,
+          "payment_attempts": 0,
+          "enrollment_events": 0
+        }
+      },
+      "expected": "Rechazar sin reserva, pago ni eventos nuevos",
+      "observed": {
+        "error": "Se requiere un estudiante existente y activo.",
+        "after": {
+          "enrollments": 0,
+          "payment_attempts": 0,
+          "enrollment_events": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "CP-007-I",
+      "requirement": "RF-003 / DAT-007",
+      "inputs": {
+        "student_id": "inactive",
+        "before": {
+          "enrollments": 0,
+          "payment_attempts": 0,
+          "enrollment_events": 0
+        }
+      },
+      "expected": "Rechazar sin reserva, pago ni eventos nuevos",
+      "observed": {
+        "error": "Se requiere un estudiante existente y activo.",
+        "after": {
+          "enrollments": 0,
+          "payment_attempts": 0,
+          "enrollment_events": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "CP-007-P",
+      "requirement": "RF-003 / DAT-007",
+      "inputs": {
+        "student_id": "wrong-profile",
+        "before": {
+          "enrollments": 0,
+          "payment_attempts": 0,
+          "enrollment_events": 0
+        }
+      },
+      "expected": "Rechazar sin reserva, pago ni eventos nuevos",
+      "observed": {
+        "error": "Se requiere un estudiante existente y activo.",
+        "after": {
+          "enrollments": 0,
+          "payment_attempts": 0,
+          "enrollment_events": 0
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "DOC-01",
+      "requirement": "RN-DIC-02",
+      "inputs": {
+        "teacher": "old-teacher",
+        "enabled": false,
+        "attempted_grade": 90
+      },
+      "expected": "Bloquear la captura y conservar 70",
+      "observed": {
+        "error": "La habilitación docente fue revocada o no está vigente para este curso.",
+        "grade": "70"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "DOC-02",
+      "requirement": "RN-DIC-03",
+      "inputs": {
+        "replacement": "new-teacher",
+        "enabled": true,
+        "old_grade": 70
+      },
+      "expected": "Conservar registros y autoría; permitir continuar al sustituto",
+      "observed": {
+        "new_grade": 80,
+        "previous_events_preserved": true,
+        "teacher_id": "new-teacher"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REC-A",
+      "requirement": "T1–T4 / RF-LA-003",
+      "inputs": {
+        "student": "A",
+        "group_id": "2a8e671c-758f-4c6b-82ef-185ea015a676",
+        "enrollment": {
+          "enrollment": {
+            "id": "97088787-4ead-4d75-9f9c-b15fa99ce160",
+            "group_id": "2a8e671c-758f-4c6b-82ef-185ea015a676",
+            "student_id": "A",
+            "status": "confirmed",
+            "reserved_at": "2026-12-01T00:00:00.000000+00:00",
+            "expires_at": "2026-12-01T00:30:00.000000+00:00",
+            "updated_at": "2026-12-01T00:00:00.000000+00:00"
+          },
+          "payment": {
+            "id": "ce5fe4af-b414-4e35-8193-a9f5ad94c5cf",
+            "enrollment_id": "97088787-4ead-4d75-9f9c-b15fa99ce160",
+            "amount_minor": 35000,
+            "currency": "MXN",
+            "status": "approved",
+            "created_at": "2026-12-01T00:00:00.000000+00:00",
+            "updated_at": "2026-12-01T00:00:00.000000+00:00",
+            "responded_at": "2026-12-01T00:00:00.000000+00:00",
+            "simulated": 1
+          }
+        }
+      },
+      "expected": "Mismo estudiante: reserva, pago, asistencia, cierre y constancia",
+      "observed": {
+        "present": 1,
+        "total": 1,
+        "grade": 80,
+        "certificate": {
+          "id": "aba09e90-e717-461c-9898-619d0bb76a4f",
+          "group_id": "2a8e671c-758f-4c6b-82ef-185ea015a676",
+          "student_id": "A",
+          "student_name": "A",
+          "course_name": "Programa de formación internacional",
+          "group_name": "Grupo de comprobación final",
+          "issued_at": "2026-12-09T15:46:45.157529+00:00",
+          "issued_by": "admin",
+          "invalidated_at": null,
+          "reason": null,
+          "previous_id": null
+        },
+        "pdf": "Constancia_A.pdf"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "REC-B",
+      "requirement": "RF-LA-003",
+      "inputs": {
+        "student": "B",
+        "same_group_id": "2a8e671c-758f-4c6b-82ef-185ea015a676",
+        "present": 0,
+        "total": 1,
+        "grade": 70
+      },
+      "expected": "Rechazar por asistencia inferior al 80 %",
+      "observed": {
+        "error": "Asistencia inferior al mínimo",
+        "certificate": null
+      },
+      "result": "PASS"
+    }
+  ],
+  "engine": {
+    "engine": "SQLite",
+    "version": "3.45.1",
+    "sqlite": "3.45.1"
+  }
+}

@@ -46,4 +46,16 @@ La suite normal usa bases temporales. Las comprobaciones PostgreSQL requieren `R
 
 ## Roles durante el recorrido
 
-Estudiante: inscripción y consulta propia. Administración de Sede: operación de su sede y emisión de constancias. Docente: registros de sus grupos asignados. Coordinación de País: apertura y cierre en su país, y autorización de correcciones. Dirección: alcance global. La autoridad definitiva de mantenimiento de habilitaciones sigue consultada a la clienta.
+Estudiante: inscripción y consulta propia. Administración de Sede: operación de su sede y emisión de constancias. Docente: registros de sus grupos asignados con habilitación vigente. Coordinación de País: apertura, relevo docente y cierre en su país, y autorización de correcciones. Dirección Internacional registra y revoca las habilitaciones por curso, conforme a la decisión confirmada el 8 de diciembre. La revocación bloquea nuevas capturas; se conservan los registros y su autoría. En Grupos, Coordinación puede asignar un sustituto habilitado para continuar.
+
+## Si la página está suspendida
+
+Abrir de nuevo [la dirección del piloto](https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/). Si aparece el aviso de inactividad, pulsar «Yes, get this app back up!» y esperar el arranque; después iniciar sesión. Si el arranque tarda, evitar reenviar inscripciones o pagos y consultar primero el estado de la operación. Las credenciales se entregan por un canal privado, nunca dentro de este manual público.
+
+Streamlit puede suspender aplicaciones gratuitas sin tráfico durante doce horas. El arranque puede tardar y no se promete disponibilidad continua. Si hay un error persistente, el responsable revisa Manage app y los registros del servicio; no se debe crear otra base ni cambiar las credenciales para intentar recuperar una sesión. [Documentación del servicio](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app).
+
+Reiniciar Streamlit borra su memoria de trabajo; puede ser necesario volver a iniciar sesión. Los registros confirmados se almacenan en PostgreSQL en Neon, no en el disco temporal de Streamlit. La suspensión del cómputo de Neon no es una eliminación de su almacenamiento. Esto no sustituye los respaldos ni cubre una eliminación de la base o el agotamiento de cuotas. [Separación de cómputo y almacenamiento](https://neon.com/storage). La persistencia del mismo folio, inscripción, pago y moneda se comprobó tras un reinicio en el recorrido del 5 de diciembre.
+
+## Consultar la versión y el estado de una constancia
+
+Después de entrar, abrir «Información del piloto» al pie de la página. El identificador de cuarenta caracteres corresponde a la copia ejecutada. Contrastar ese valor con la versión registrada en el informe. En Constancias, elegir el grupo y consultar el folio vigente; descargar vuelve a validar identidad, vigencia y criterios académicos. El diseño fue aceptado por Verónica el 8 de diciembre; eso no equivale a aceptación final del piloto.

@@ -35,4 +35,4 @@ Los siguientes documentos describen su propio corte; sus cifras y pendientes no 
 - [Revisión escrita del 29 de noviembre, corte de 96 pruebas](avance/Revision_escrita_Veronica_2026-11-29.pdf).
 - [Informes individuales de Arteaga](../output/pdf/).
 
-Se conservan los archivos en sus rutas originales para que sigan funcionando los enlaces compartidos. Las copias públicas omiten la firma manuscrita. El PDF definitivo de la tercera etapa se enlazará desde [Entregar y demostrar](../entregas/03_entregar_y_demostrar/README.md) cuando esté revisado.
+Se conservan los archivos en sus rutas originales para que sigan funcionando los enlaces compartidos. Las copias públicas omiten la firma manuscrita. El [PDF completo de la tercera etapa](../entregas/03_entregar_y_demostrar/502_B_3.pdf) ya está integrado y revisado; la conformidad final de la clienta sigue pendiente.

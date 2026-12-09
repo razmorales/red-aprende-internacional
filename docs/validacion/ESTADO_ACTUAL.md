@@ -1,59 +1,47 @@
-# Estado actual · 5 de diciembre de 2026
+# Estado actual · 9 de diciembre de 2026
 
-## Alcance de este corte
+## Versión y alcance
 
-Cuatro tareas: inscripción y pago simulado; sesiones; registro y cierre académico; constancias. Aplicación Python/Streamlit, PostgreSQL para publicación y SQLite como alternativa de desarrollo. El Figma se conserva sin cambios.
+Código publicado: `d36d62dd1da736784e5101549563a8baaaf1729c`, etiqueta `entrega-final-2026-12-09`. El identificador se observó en Información del piloto el 9 de diciembre. [Código fijado](https://github.com/razmorales/red-aprende-internacional/tree/entrega-final-2026-12-09) · [Evidencia del cierre](../evidencias/cierre_2026-12-09/README.md).
 
-La migración PostgreSQL se integró mediante el [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9). Versión funcional de referencia: `f25ae1400f1256b1cb1f2250423118c570e64c89`; cabeza documental revisada: `0dc70e7c0976628d6d2a4f36f119f1f790095dbb`. El 5 de diciembre se fusionó en develop y se publicó en main como `90c71a5`, después del recorrido y de la comprobación de persistencia.
+Se mantienen cuatro tareas: inscripción y pago simulado; sesiones y horarios; registro y cierre académico; emisión, rechazo y consulta de constancias. Python/Streamlit y PostgreSQL para publicación; SQLite para desarrollo. El prototipo de Figma se conserva como referencia de los cuatro recorridos, sin alterar el alcance.
 
-## Validación de la clienta
+## Respuesta y aceptación de la clienta
 
-| Evidencia | Qué confirma | Qué no confirma |
-|---|---|---|
-| Acta 1.1 aceptada | Alcance acordado y reglas del piloto. | Aceptación final de la implementación. |
-| [Verónica, 29 de noviembre: aceptación del avance](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796012961131849) | Avance integrado aceptado para esa entrega; Administración de Sede marca las sesiones celebradas; sesiones aplicables desde la confirmación de la inscripción. | Diseño final de la constancia y producto completo. |
-| [Aclaración posterior](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796013225828689) | CP-007 debe continuar abierto en el seguimiento solicitado por la clienta. | No autoriza cerrarlo por decisión del equipo. |
-| Consulta del 3 de diciembre | Preguntas enviadas sobre habilitaciones, revocación, alojamiento, constancia y entrega. | Al revisar ese hilo el 5 de diciembre no había respuesta nueva. |
+La respuesta del [8 de diciembre, 22:12:57](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796789577796819) aceptó el diseño de constancia y el alojamiento gratuito y confirmó la autoridad, revocación y relevo docente. Se incorporó en [la minuta](Minuta_2026-12-08.md) y el [SRS 1.4](SRS_1_4_Cierre.md).
 
-Los enlaces de Slack requieren pertenecer al espacio. La evidencia copiada en el PDF académico permite su revisión sin depender del acceso al enlace. CP-007 cuenta con validaciones automatizadas de estudiantes inexistentes, inactivos y perfiles incorrectos; falta presentar el cierre a la clienta y obtener su conformidad. Se distingue la corrección técnica de su cierre de seguimiento.
+**La aceptación final del piloto permanece pendiente de revisar la evidencia de esta versión. CP-007 continúa abierto por indicación expresa de Verónica.** La corrección técnica y sus pruebas no permiten al equipo cerrar su seguimiento ni aceptar el producto en nombre de la clienta. El acta 1.1 y el avance de noviembre sí están aceptados.
 
-## Pruebas comprobadas
+## Resultado comprobado
 
-| Entorno y corte | Resultado | Evidencia |
-|---|---|---|
-| SQLite, cierre de noviembre | 143 aprobadas, cero fallidas; corte anterior a la migración. | [Salida](../evidencias/cierre_2026-11-30/pruebas_f004115.txt) |
-| GitHub Actions, PostgreSQL 16 | 144 aprobadas; ocho escenarios conformes; dos cargas de 200 operaciones; respaldo/restauración de 18 tablas. | [Ejecución 47014763909](https://github.com/razmorales/red-aprende-internacional/actions/runs/47014763909) · [Informe y resultados](../evidencias/postgresql_ci/2026-12-02/README.md) |
-| SQLite en ese laboratorio | 143 aprobadas y cinco omitidas por ser exclusivas de PostgreSQL. | Misma ejecución de Actions. |
-| Aplicación pública, 5 de diciembre | Acceso de estudiante, consulta de inscripción confirmada y bloqueo de constancia no elegible; cierre de sesión. | [Registro del despliegue](../evidencias/postgresql_publicado/README.md) |
+| Evidencia | Resultado y límite |
+|---|---|
+| SQLite | 147/147 ejecutadas conformes; cinco específicas de PostgreSQL omitidas. |
+| PostgreSQL 16.16 | 148/148, sin fallos, errores u omisiones. |
+| Escenarios | Ocho de reserva/pago y siete específicos de CP-007, revocación, relevo y recorrido final conformes. |
+| Carga | Dos ejecuciones de doscientas operaciones; sin errores ni sobrecupos. |
+| Respaldo | Dieciocho tablas con filas iguales después de restaurar; elegibilidad y escritura posterior verificadas en bases aisladas. |
+| Interfaz del relevo | AppTest autenticado: Coordinación asigna al sustituto; el backend conserva registros e historial. |
+| Página pública | Versión exacta observada; A mantiene 100 %, 70/100 y el folio del 5/12; B mantiene 0 %, 70/100 y el motivo de no emisión. Descarga actual del PDF aceptado. |
 
-Las suites de distintos entornos no se suman. PostgreSQL omite las cuatro pruebas específicas del bloqueo de SQLite y agrega cinco propias. Las dos cargas suman 400 operaciones en ese laboratorio; no representan tráfico real del servicio público ni una garantía de disponibilidad.
+[Actions 48340639859](https://github.com/razmorales/red-aprende-internacional/actions/runs/48340639859) probó el merge temporal `29108ebb3b5b46e6081a69fb842e4401cd405c60`. Su árbol `1c62e05bd0ccd70979fc3b09ffd11a6d9940e7ce` es idéntico al del commit publicado; se comprobaron ambos objetos. Los resultados completos se conservan en el repositorio para no depender del artefacto temporal.
 
-Repetición independiente del 5 de diciembre en la cabeza del PR #9: [143 aprobadas y cinco omitidas específicas de PostgreSQL](../evidencias/revision_2026-12-05/README.md). La misma cabeza cuenta con [Actions aprobado](https://github.com/razmorales/red-aprende-internacional/actions/runs/47016951482).
-
-La sincronización posterior de documentación (`4aed01c`) también aprobó [Actions 47499739066](https://github.com/razmorales/red-aprende-internacional/actions/runs/47499739066). Se conservan [suite, escenarios, cargas y restauración](../evidencias/revision_2026-12-05/ci/README.md) para que no dependan de un artefacto temporal.
-
-## Comprobación del despliegue completada
-
-[Doce casos manuales](../evidencias/despliegue_2026-12-05/README.md) cubren las cuatro tareas con dos participantes del mismo grupo, descarga de una constancia y persistencia del mismo folio y pago tras reiniciar. La revisión inicial de consulta descrita arriba es un antecedente, ampliado por esta ejecución. No hay aceptación final ni medición de P95 HTTP.
+No se suman suites de distintos motores. El laboratorio de cierre usa otro grupo ficticio, con A: 100 %, 80/100 tras relevo y B: 0 %, 70/100. El recorrido público mantiene los datos originales y su propio folio. No se revocó al docente ni se alteraron calificaciones del grupo público para demostrar el relevo.
 
 ## Cinco métricas
 
-| Métrica | Evidencia y límite de interpretación |
-|---|---|
-| Q1 · Tiempo de respuesta | [Optimización de reserva](../INTEGRACION_PR6_2026-11-29.md): reintentos cortos y controlados del bloqueo; WAL fue una exploración, no la solución definitiva. La meta local se cumplió. Los tiempos públicos requieren medición separada. |
-| Q2 · Tiempo de corrección de seguridad | [Ejercicio controlado](../evidencias/cierre_2026-11-30/seguridad_ejercicio.json): restauración y verificación de una validación alterada solo en memoria. No equivale al tiempo completo de resolución de un incidente real. |
-| Q3 · Defectos abiertos por gravedad | Mantener CP-007 abierto por solicitud de la clienta y registrar los problemas nuevos con su evidencia. No afirmar cero pendientes globales basándose en una suite aprobada. |
-| Q4 · Porcentaje de pruebas aprobadas | 144/144 en PostgreSQL del laboratorio citado; 143/143 ejecutadas en SQLite, cinco específicas omitidas. Reportar denominador y entorno. |
-| Q5 · Satisfacción de la clienta | Aceptación escrita del avance y observaciones posteriores. No hay puntuación numérica ni aceptación final que puedan deducirse de esa respuesta. |
+- Q1: P95 de consulta 8.757 / 8.195 ms y reserva 96.534 / 96.391 ms en las dos cargas PostgreSQL aisladas; meta de laboratorio 1000 ms. No es P95 HTTP ni garantía del servicio gratuito.
+- Q2: ejercicio controlado de restauración de validación, 0.020467 s, documentado el 30/11. No es duración de desarrollo ni respuesta a un incidente real. La comprobación actual de CP-007 rechaza las tres identidades inválidas sin efectos.
+- Q3: se corrigió la brecha de nuevas capturas después de revocar y se verificó el relevo con historial. CP-007 sigue abierto de seguimiento; no se declara cero pendientes globales.
+- Q4: 148/148 en PostgreSQL y 147/147 ejecutadas en SQLite, con sus cinco omisiones explícitas.
+- Q5: aceptación cualitativa del avance, diseño y alojamiento con observaciones. No existe una valoración numérica ni aceptación final que se pueda deducir de ella.
 
-## Pendientes para la entrega final
+## Entrega y acciones pendientes
 
-- Integración PostgreSQL completada. Se conservó el historial y se usaron exclusivamente datos ficticios.
-- T1–T4, descarga y persistencia tras reinicio completadas en el [recorrido publicado](../evidencias/despliegue_2026-12-05/README.md). Los casos aislados de concurrencia y permisos conservan su propio entorno.
-- Obtener la respuesta sobre autoridad de habilitación docente, efecto de revocación en grupos existentes, diseño de constancia y entrega del piloto gratuito. Las decisiones propuestas no se presentan como reglas aceptadas.
-- Preparar capturas reales, presentación sin internet, prueba de aceptación consolidada, manuales y PDF final con enlaces comprobados y firma privada.
-- Solicitar y anexar aceptación final de la clienta. La aceptación de noviembre corresponde al avance.
+El expediente final incluye las diapositivas, la respuesta íntegra, pruebas vinculadas, versión, SRS actualizado, manuales, cambios y antecedentes fechados. La copia privada lleva firma del líder; la copia pública la omite.
 
-## Límites del producto
+Pendientes externos o de entrega: enviar manualmente por Slack la comprobación específica y el recorrido, entregar cuentas por canal privado, realizar el ensayo cronometrado y obtener la aceptación final y el cierre de CP-007 por Verónica. No se han enviado mensajes automáticamente ni se han entregado credenciales mediante documentos públicos.
 
-Pagos y datos ficticios. Sin cobros reales, devoluciones, conversión de divisas, lista de espera, videollamadas propias ni diseñador de exámenes. El servicio gratuito no incorpora una garantía contractual de disponibilidad. Curso y grupo cuentan con formularios; las constancias se descargan como PDF con revalidación, no como texto.
+## Antecedentes
+
+El [recorrido público del 5/12](../evidencias/despliegue_2026-12-05/README.md), las 143/144 pruebas de cortes anteriores y los informes de integrantes se conservan con sus fechas. Las propuestas de habilitación y diseño descritas como pendientes en esos antecedentes quedaron resueltas por FUE-011 y la implementación del PR #11. No sustituyen este corte.

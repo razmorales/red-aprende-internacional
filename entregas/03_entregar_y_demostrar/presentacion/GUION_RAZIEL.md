@@ -77,7 +77,7 @@ La cuarta tarea es decidir la constancia con los datos del mismo grupo. A asisti
 
 B tiene la misma calificación, pero no asistió: su porcentaje es cero. El sistema rechaza su constancia por asistencia insuficiente. Aprobar la evaluación por sí solo no es suficiente.
 
-La cancelación anterior no se contó como ausencia de ninguno de los dos. El diseño gráfico del PDF sigue siendo una propuesta; no lo presentamos como un diseño ya aprobado por la clienta.
+La cancelación anterior no se contó como ausencia de ninguno de los dos. El diseño gráfico fue aceptado por Verónica el 8 de diciembre. La aceptación del diseño se distingue de la aceptación final del piloto.
 
 **Señalar:** A 100 y 70; B cero y 70; motivo concreto del rechazo. No confundir estas calificaciones ficticias del curso con la evaluación académica del proyecto.
 
@@ -95,7 +95,7 @@ No corregimos registros mediante SQL para conseguir estos resultados. La prepara
 
 Además del recorrido de las capturas, ejecutamos pruebas automatizadas. Para el último cupo se enviaron dos solicitudes concurrentes: solo una consiguió reservarlo y no hubo sobrecupo. También verificamos operaciones autorizadas en la sede propia y el rechazo al intentar operar sobre una sede ajena.
 
-Estas comprobaciones se ejecutaron en un laboratorio aislado. No afirmamos que dos capturas representen concurrencia real en la página pública. En PostgreSQL aprobaron las 144 pruebas de regresión y los ocho escenarios de revisión. Las evidencias incluyen entradas, resultados esperados y resultados obtenidos.
+Estas comprobaciones se ejecutaron en un laboratorio aislado. No afirmamos que dos capturas representen concurrencia real en la página pública. En PostgreSQL aprobaron las 148 pruebas de regresión y los ocho escenarios de revisión. Las evidencias incluyen entradas, resultados esperados y resultados obtenidos.
 
 La captura izquierda muestra otro resultado real: la constancia rechazada para B. Los totales de pruebas de SQLite y PostgreSQL corresponden a ejecuciones distintas y no se suman.
 
@@ -103,7 +103,7 @@ La captura izquierda muestra otro resultado real: la constancia rechazada para B
 
 Entregamos el recorrido de las cuatro tareas, la aplicación web del piloto y el repositorio con el código, los documentos y las pruebas organizados por etapas. Se mantienen los pagos simulados y los datos ficticios del alcance.
 
-El acta y el avance anterior están aceptados. La conformidad final del producto y del diseño de constancia se registrarán cuando la clienta los confirme expresamente. No sustituimos esa respuesta con nuestra aprobación interna de las diapositivas.
+El acta y el avance anterior están aceptados. El diseño de constancia ya fue aceptado. La conformidad final del producto se registrará cuando la clienta la confirme expresamente. No sustituimos esa respuesta con nuestra aprobación interna de las diapositivas.
 
 Con esto termina la demostración. Quedo atento a sus preguntas.
 

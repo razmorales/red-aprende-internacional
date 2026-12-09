@@ -1,0 +1,70 @@
+Browser tab: 2, Title: "Red Aprende Internacional · Streamlit", URL: "https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/".
+1 AXWebArea Red Aprende Internacional · Streamlit, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/
+	2 container
+		3 container streamlitApp
+			4 AXWebArea Red Aprende Internacional, URL: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/
+				5 container
+					41 container
+						42 link Description: Skip to main content, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#stMain
+						84 container Description: Sidebar, ID: stSidebar
+							85 container
+								123 button (expanded) Description: Collapse sidebar, Secondary Actions: Collapse
+								86 text Estudiante B
+								87 text Estudiante
+								88 button Cerrar sesión
+									89 text Cerrar sesión
+								90 heading RAI, Value: 1
+									91 text RAI
+								92 text Red Aprende Internacional
+								93 Description: Menú de navegación, ID: react-aria8973615064-:r38:
+									94 container
+										95 radio button (settable, integer) Description: Inicio, Value: 0
+										96 text Inicio
+									97 container
+										98 radio button (settable, integer) Description: Cursos, Value: 0
+										99 text Cursos
+									100 container
+										101 radio button (settable, integer) Description: Grupos, Value: 0
+										102 text Grupos
+									103 container
+										104 radio button (settable, integer) Description: Inscripciones, Value: 0
+										105 text Inscripciones
+									106 container
+										107 radio button (settable, integer) Description: Sesiones, Value: 0
+										108 text Sesiones
+									109 container
+										110 radio button (settable, integer) Description: Académico, Value: 0
+										111 text Académico
+									112 container
+										113 radio button (settable, integer) Description: Constancias, Value: 1
+										114 text Constancias
+								115 text México · Colombia · España
+								116 text Demostración con pagos simulados
+						76 container
+							78 button Share
+							79 button favorite
+							80 button edit
+							81 button source
+							82 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
+						83 container stMain
+							119 heading Constancias, Value: 1, ID: constancias
+								120 text Constancias
+								121 link (opacity: 0) Description: Link to heading, Value: red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/~/+/#constancias
+							122 text Consulta los requisitos y descarga tus constancias vigentes.
+							124 container
+								125 combo box (collapsed, settable) Description: Grupo, Value: Ciudad de México · Grupo 01, ID: react-aria8973615064-:r3s:, Secondary Actions: Expand
+								126 pop up button (collapsed) Description: Open, ID: react-aria8973615064-:r3o:, Secondary Actions: Expand
+							127 container
+								128 combo box (collapsed, settable) Description: Estudiante, Value: Estudiante B, ID: react-aria8973615064-:r4b:, Secondary Actions: Expand
+								129 pop up button (collapsed) Description: Open, ID: react-aria8973615064-:r47:, Secondary Actions: Expand
+							130 text Asistencia: 0
+							131 text Presentes: 0 / Celebradas aplicables: 1
+							132 text Calificación: 70.0
+							133 text Asistencia inferior al mínimo
+							134 button (collapsed) Información del piloto, Secondary Actions: Expand
+								135 text Información del piloto
+		38 button Manage app
+			39 image
+			40 text Manage app
+
+The focused UI element is 113 radio button (settable, integer) Description: Constancias, Value: 1
