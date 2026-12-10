@@ -1,15 +1,15 @@
 # Presentación de Red Aprende Internacional
 
-Actualizada y guardada en Canva el **10 de diciembre de 2026**, después de la aprobación de Raziel. **Dieciocho diapositivas, cuatro tareas**. Conserva las tarjetas redondeadas y los colores del diseño elegido; las capturas nuevas son reales, más anchas, sin estiramiento y con recortes revisados.
+Actualizada y guardada en Canva el **10 de diciembre de 2026**, después de la aprobación de Raziel. **Diecinueve diapositivas: dieciocho de contenido y una de cierre; cuatro tareas**. Conserva las tarjetas redondeadas y los colores del diseño elegido; las capturas nuevas son reales, más anchas, sin estiramiento y con recortes revisados.
 
 ## Archivos y acceso
 
 - [Diapositivas en PDF para presentar sin internet](502_B_3_Diapositivas.pdf).
-- [Vista previa de las dieciocho páginas](Vista_previa.png).
+- [Vista previa de las diecinueve páginas](Vista_previa.png).
 - [Diseño editable en Canva](https://www.canva.com/design/DAHc2Qslu6M/58NYRsCLxj4GJxx8gAgDqQ/edit).
 - [Entradas, resultados y capturas del recorrido nuevo](../../../docs/evidencias/recorrido_publicado_2026-12-10/README.md).
 
-El PDF incluye dieciocho marcadores y navegación entre páginas. Las capturas funcionan sin conexión; los enlaces externos necesitan internet. La presentación también se integra en el PDF completo de la entrega.
+El PDF incluye diecinueve marcadores y navegación entre páginas. Las capturas funcionan sin conexión; los enlaces externos necesitan internet. La presentación también se integra en el PDF completo de la entrega.
 
 ## Escenario común
 
@@ -24,6 +24,7 @@ Curso **Programa de formación internacional**, grupo **Demostración final · M
 | 13–16 | T4: constancia de A, rechazo real de B, PDF descargado y consulta posterior del mismo pago. |
 | 17 | Pruebas de laboratorio: último cupo y permisos. La captura solo muestra el rechazo publicado de B. |
 | 18 | Código entregado, repositorio y aceptación de la clienta. |
+| 19 | Gracias y preguntas. Cierre visual sin añadir tareas. |
 
 La nueva constancia de A tiene folio **c7d858eb-7f72-4e1f-ad43-e6a7da085f9c** y fecha **10/12/2026**. Los identificadores y capturas de los días 5 y 9 se conservan como antecedentes; no se mezclan con esta nueva ejecución.
 

@@ -16,7 +16,7 @@ Preparación de la entrega del **10 de diciembre de 2026, antes de las 17:30**, 
 
 ## Demostración
 
-[Dieciocho diapositivas y PDF sin conexión](presentacion/README.md). El PDF actualizado el 10 de diciembre identifica el corte d36d62d, las 148 pruebas PostgreSQL y el piloto aceptado con CP-007 cerrado. Los mismos ajustes quedaron guardados y verificados en Canva, con aprobación expresa de Raziel. El ensayo cronometrado sigue pendiente.
+[Diecinueve diapositivas y PDF sin conexión](presentacion/README.md). El PDF actualizado el 10 de diciembre identifica el corte d36d62d, las 148 pruebas PostgreSQL y el piloto aceptado con CP-007 cerrado. Los mismos ajustes quedaron guardados y verificados en Canva, con aprobación expresa de Raziel. El ensayo cronometrado sigue pendiente.
 
 ## Orden del PDF final 502_B_3.pdf
 
