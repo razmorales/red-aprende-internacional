@@ -1,0 +1,72 @@
+- iframe [active]:
+  - log:
+    - generic: 3 options available.
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: Estudiante A
+    - text: Estudiante
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones"
+      - paragraph: Inscripciones
+      - radio "Sesiones"
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias" [checked]
+      - paragraph: Constancias
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Constancias" [level=1]:
+      - text: Constancias
+      - link "Link to heading":
+        - /url: "#constancias"
+    - paragraph: Consulta los requisitos y descarga tus constancias vigentes.
+    - paragraph: Grupo
+    - combobox "Grupo"
+    - button "Open":
+    - paragraph: Estudiante
+    - combobox "Estudiante"
+    - button "Open":
+    - paragraph: "Asistencia: 100"
+    - paragraph: "Presentes: 1 / Celebradas aplicables: 1"
+    - paragraph: "Calificación: 70.0"
+    - heading "Constancia vigente" [level=3]:
+      - text: Constancia vigente
+      - link "Link to heading":
+        - /url: "#constancia-vigente"
+    - paragraph: Estudiante A
+    - paragraph: Programa de formación internacional
+    - paragraph: Demostración final · México · 10 dic
+    - paragraph: Emitida el 10/12/2026
+    - paragraph: "Folio: c7d858eb-7f72-4e1f-ad43-e6a7da085f9c"
+    - button "Descargar constancia" [disabled]:
+      - paragraph: Descargar constancia
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

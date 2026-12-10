@@ -1,47 +1,46 @@
 # Presentación de Red Aprende Internacional
 
-Diseño base aprobado por Raziel el **5 de diciembre de 2026**. PDF actualizado el **9 de diciembre** con 148 pruebas PostgreSQL, evidencia fechada, el diseño de constancia aceptado y la **aceptación del piloto d36d62d y CP-007 cerrado**. Los mismos ajustes quedaron guardados y verificados en Canva tras la aprobación explícita de Raziel. Son dieciocho diapositivas para demostrar las cuatro tareas; la aprobación interna del diseño se distingue de la aceptación de negocio de Verónica.
+Actualizada y guardada en Canva el **10 de diciembre de 2026**, después de la aprobación de Raziel. **Dieciocho diapositivas, cuatro tareas**. Conserva las tarjetas redondeadas y los colores del diseño elegido; las capturas nuevas son reales, más anchas, sin estiramiento y con recortes revisados.
 
-## Archivos
+## Archivos y acceso
 
 - [Diapositivas en PDF para presentar sin internet](502_B_3_Diapositivas.pdf).
 - [Vista previa de las dieciocho páginas](Vista_previa.png).
-- [Diseño editable en Canva](https://www.canva.com/design/DAHc2Qslu6M/58NYRsCLxj4GJxx8gAgDqQ/edit) — requiere acceso a la cuenta titular.
+- [Diseño editable en Canva](https://www.canva.com/design/DAHc2Qslu6M/58NYRsCLxj4GJxx8gAgDqQ/edit).
+- [Entradas, resultados y capturas del recorrido nuevo](../../../docs/evidencias/recorrido_publicado_2026-12-10/README.md).
 
-El PDF contiene dieciocho marcadores, navegación entre páginas y enlaces a la versión aceptada y la respuesta de Verónica en el cierre. Los enlaces externos necesitan conexión; las capturas permanecen visibles sin internet. La presentación está integrada en el documento final; no sustituye por sí sola las pruebas ni los demás anexos.
+El PDF incluye dieciocho marcadores y navegación entre páginas. Las capturas funcionan sin conexión; los enlaces externos necesitan internet. La presentación también se integra en el PDF completo de la entrega.
 
-## Recorrido
+## Escenario común
 
-| Páginas | Contenido |
+Curso **Programa de formación internacional**, grupo **Demostración final · México · 10 dic**, sede Ciudad de México, dos lugares y **350.00 MXN** por pago simulado. Participantes ficticios **A y B**. Código observado en la aplicación: **d36d62d**, etiqueta **entrega-final-2026-12-09**. No se modificó el código aceptado.
+
+| Páginas | Tarea y resultado |
 |---|---|
-| 1–2 | Proyecto, equipo y precondiciones. |
-| 3–5 | T1: grupo disponible, reserva y pago confirmado. |
-| 6–9 | T2: programación, consulta por zona y estados de sesión. |
-| 10–12 | T3: registros de A y B y estado posterior al cierre. |
-| 13–16 | T4: constancia de A, rechazo de B, PDF y persistencia. |
-| 17 | Excepciones y resultados de pruebas de laboratorio. |
-| 18 | Versión aceptada, repositorio y cierre. |
+| 1–2 | Proyecto, equipo, precondiciones y fecha de la evidencia. |
+| 3–5 | T1: consultar grupo, reservar y confirmar el pago simulado de A. Misma inscripción 16c126fa. |
+| 6–9 | T2: sesión registrada; México 16:10, Colombia 17:10 y España 23:10 del 10/12. Una celebrada y otra cancelada. |
+| 10–12 | T3: A 100 % y nota 70; B 0 % y nota 70; cierre por Coordinación. Las vistas muestran los resultados guardados. |
+| 13–16 | T4: constancia de A, rechazo real de B, PDF descargado y consulta posterior del mismo pago. |
+| 17 | Pruebas de laboratorio: último cupo y permisos. La captura solo muestra el rechazo publicado de B. |
+| 18 | Código entregado, repositorio y aceptación de la clienta. |
 
-Duración prevista: 9:30, pendiente de ensayo cronometrado. Las cuatro tareas se muestran mediante capturas reales de un mismo grupo y participantes ficticios. La concurrencia y los permisos cruzados se identifican como pruebas del laboratorio aislado; no se simulan con capturas de la página publicada.
+La nueva constancia de A tiene folio **c7d858eb-7f72-4e1f-ad43-e6a7da085f9c** y fecha **10/12/2026**. Los identificadores y capturas de los días 5 y 9 se conservan como antecedentes; no se mezclan con esta nueva ejecución.
 
-## Fuentes visuales y evidencia
+## Alcance y límites de la demostración
 
-- Diseño basado en [la plantilla de Canva elegida por el equipo](https://www.canva.com/templates/EAG_xEUVVn8/).
-- Capturas propias de la aplicación y PDF descargado: [recorrido y persistencia del 5 de diciembre](../../../docs/evidencias/despliegue_2026-12-05/README.md).
-- El ajuste visual y sus pruebas están en [la revisión de interfaz](../../../docs/evidencias/interfaz_cliente_2026-12-05/README.md). Las capturas anteriores al ajuste conservan las etiquetas de su fecha; se mantuvieron los identificadores y las reglas del mismo recorrido.
-- [Pruebas PostgreSQL y escenarios](../../../docs/evidencias/revision_2026-12-05/ci/README.md).
-- [Evidencia vigente del 9 de diciembre](../../../docs/evidencias/cierre_2026-12-09/README.md): 148 pruebas PostgreSQL, ocho escenarios RV y siete comprobaciones de cierre; no se suman como una sola suite.
-- [Aceptación del piloto y cierre de CP-007](../../../docs/validacion/Minuta_2026-12-09.md), FUE-012, 9/12 a las 13:03:52. La aceptación mantiene los pagos simulados y los límites de alojamiento.
-- Escudo institucional proporcionado por el equipo en la portada de referencia. El resto de las imágenes muestra la aplicación o elementos gráficos de la plantilla; no se atribuyen fotografías de terceros al equipo.
+El 10/12 se ejecutaron manualmente las cuatro tareas principales sobre la aplicación publicada. Las dos inscripciones fueron secuenciales, no una prueba manual de concurrencia. La zona se seleccionó en la interfaz; no se afirma que tres personas se conectaron desde los tres países. El enlace usa example.org y no demuestra una videollamada real.
 
-Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel aprobó también la vista previa actualizada; los cambios quedaron guardados en Canva. Verónica aceptó el piloto el 9 de diciembre; el diseño de constancia había sido aceptado el día 8.
+Concurrencia, revocación, relevo y correcciones mantienen evidencia de laboratorio. Las 148 pruebas PostgreSQL, ocho escenarios RV y siete comprobaciones de cierre se registran por separado y no se suman. El reinicio público del 5/12 conserva su fecha: la página 16 muestra una consulta posterior del 10/12, no otro reinicio.
 
+Duración prevista: **9:30**, pendiente de ensayo cronometrado por el expositor. El límite de diez minutos se mantiene. Las notas personales de Raziel permanecen fuera de GitHub.
 
-## Diseño ampliado aprobado el 10 de diciembre
+## Fuentes y aceptación
 
-La versión anterior de diez páginas fue sustituida por dieciocho. Se recuperaron las tarjetas redondeadas y los colores de la plantilla de referencia; cada paso tiene una captura principal separada del texto. No se añaden tareas ni pruebas nuevas: se conservan los cuatro recorridos y las fechas y entornos de la evidencia. Raziel aprobó la vista previa y el diseño quedó guardado en Canva. Las notas personales del expositor permanecen fuera de GitHub.
+- [Plantilla de Canva elegida por el equipo](https://www.canva.com/templates/EAG_xEUVVn8/).
+- Capturas propias de la aplicación y PDF realmente descargado del piloto, con datos ficticios.
+- [Pruebas y evidencia del código final](../../../docs/evidencias/cierre_2026-12-09/README.md).
+- [Aceptación del piloto y cierre de CP-007](../../../docs/validacion/Minuta_2026-12-09.md).
+- [Confirmación para presentar y límites del acceso de la clienta](../../../docs/validacion/Confirmacion_presentacion_2026-12-10.md).
 
-El número de páginas no amplía el límite de diez minutos. La pauta sigue siendo 9:30 y necesita un ensayo real. Las capturas del 5/12, las consultas del 9/12 y las pruebas aisladas se identifican sin afirmar una nueva ejecución integral del despliegue final.
-
-
-Ajuste visual posterior del 10/12: se ensancharon las capturas verticales y se ampliaron los recortes para conservar completos los botones de inscripción, sesiones, registros académicos y descarga. Las diapositivas mantienen sus dimensiones y numeración. No se modifican datos, reglas ni resultados.
+Se utilizó ChatGPT (OpenAI) como apoyo para organizar la evidencia, revisar el diseño, actualizar las diapositivas y comprobar el PDF. Raziel aprobó expresamente las capturas nuevas antes de guardarlas en Canva. La aceptación de Verónica corresponde al código etiquetado; no se inventa una nueva respuesta sobre las imágenes del 10/12.

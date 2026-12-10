@@ -1,0 +1,99 @@
+- iframe [active]:
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: Estudiante A
+    - text: Estudiante
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones" [checked]
+      - paragraph: Inscripciones
+      - radio "Sesiones"
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias"
+      - paragraph: Constancias
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - img "Running...":
+    - button "Stop"
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Inscripciones" [level=1]:
+      - text: Inscripciones
+      - link "Link to heading":
+        - /url: "#inscripciones"
+    - paragraph: Consulta tus solicitudes, el estado de tu reserva y tus pagos simulados.
+    - heading "Inscripción 16c126fa" [level=3]:
+      - text: Inscripción 16c126fa
+      - link "Link to heading":
+        - /url: "#inscripcion-16c126fa"
+    - paragraph: Demostración final · México · 10 dic
+    - paragraph: Confirmada
+    - paragraph: "Vence (UTC): 2026-12-10T22:30:55.955710+00:00"
+    - paragraph: "Pago simulado: 350.00 MXN"
+    - paragraph: "Intento: a23edc71-0846-4e3d-9b08-1a46bffb1d0c"
+    - paragraph: "Estado del pago: Aprobado"
+    - button "Simular aprobación" [active]:
+      - paragraph: Simular aprobación
+    - button "Simular rechazo":
+      - paragraph: Simular rechazo
+    - heading "Inscripción 46869857" [level=3]:
+      - text: Inscripción 46869857
+      - link "Link to heading":
+        - /url: "#inscripcion-46869857"
+    - paragraph: Madrid · Grupo 01
+    - paragraph: Vencida
+    - paragraph: "Vence (UTC): 2026-12-10T18:28:02.160467+00:00"
+    - paragraph: "Pago simulado: 350.00 EUR"
+    - paragraph: "Intento: dffce2fa-2fa8-4890-acdd-fe3d24c60a8a"
+    - paragraph: "Estado del pago: Vencido"
+    - button "Simular aprobación":
+      - paragraph: Simular aprobación
+    - button "Simular rechazo":
+      - paragraph: Simular rechazo
+    - heading "Inscripción 65979223" [level=3]:
+      - text: Inscripción 65979223
+      - link "Link to heading":
+        - /url: "#inscripcion-65979223"
+    - paragraph: Ciudad de México · Grupo 01
+    - paragraph: Confirmada
+    - paragraph: "Vence (UTC): 2026-12-05T09:13:01.387019+00:00"
+    - paragraph: "Pago simulado: 350.00 MXN"
+    - paragraph: "Intento: 7ba90752-02e4-4649-adda-b7ddc2600a27"
+    - paragraph: "Estado del pago: Aprobado"
+    - heading "Inscripción acd47989" [level=3]:
+      - text: Inscripción acd47989
+      - link "Link to heading":
+        - /url: "#inscripcion-acd47989"
+    - paragraph: Bogotá · Grupo 01
+    - paragraph: Confirmada
+    - paragraph: "Vence (UTC): 2026-12-05T08:59:38.318160+00:00"
+    - paragraph: "Pago simulado: 350.00 COP"
+    - paragraph: "Intento: 60a15c53-0753-4b3c-a934-b8e686236105"
+    - paragraph: "Estado del pago: Aprobado"
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

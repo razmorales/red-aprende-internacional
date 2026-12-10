@@ -29,7 +29,7 @@ Evidencia del corte: [resumen de CI](../evidencias/cierre_2026-12-09/ci/summary.
 | Estado | Qué significa en esta entrega | Consecuencia |
 |---|---|---|
 | Fallidos en la ejecución final | Cero fallos y cero errores en las 148 pruebas PostgreSQL ejecutadas. SQLite: 147 aprobadas y cinco específicas de PostgreSQL omitidas. | No se declara que todo el SRS o todo entorno posible esté probado por el total de la suite. Cuatro pruebas específicas de SQLite no integran la suite PostgreSQL. |
-| Sin probar manualmente en la web del corte | Repetición integral T1–T4 con nuevas operaciones; concurrencia al último lugar; revocación y relevo; correcciones e invalidación; recuperación tras nueva suspensión. | Existen pruebas aisladas y antecedentes fechados, pero falta esa comprobación manual completa en el alojamiento final. Las diapositivas identifican las capturas anteriores como tales. |
+| Sin probar manualmente en la web del corte | Concurrencia al último lugar; revocación y relevo; correcciones e invalidación; recuperación tras nueva suspensión. | Existen pruebas aisladas y antecedentes fechados, para esas excepciones. Las cuatro tareas principales sí se repitieron el 10/12 sobre el alojamiento final, con capturas actuales. |
 | Sin medición válida | P95 HTTP y disponibilidad continua del alojamiento gratuito; satisfacción numérica de la clienta. | No se promete respuesta web de 1000 ms, disponibilidad continua ni una calificación de satisfacción inventada. |
 | Figma: cobertura manual limitada | Informe de Gaytán: cuatro recorridos y acceso anónimo revisados; 102 conexiones examinadas estructuralmente. | No equivale a haber pulsado individualmente las 102 conexiones ni a una comprobación independiente del profesor. |
 | Conformidad obtenida | Verónica aceptó la versión etiquetada y cerró CP-007; aceptó también la evidencia aislada de revocación y relevo. | No queda pendiente otra confirmación sobre este piloto; se mantienen pagos simulados y límites de alojamiento. Fuente: FUE-012 y minuta del 9/12. |
@@ -40,3 +40,8 @@ El estado técnico conforme se refiere al entorno y evidencia citados. La acepta
 ## Confirmación posterior para presentar · FUE-013
 
 El 9/12 a las 23:23:04 Verónica confirmó que la aplicación abre la pantalla de acceso y que la etiqueta corresponde a `d36d62d`; autorizó presentar esa versión el 10/12 y mantuvo CP-007 cerrado. **No confirmó recibir el archivo privado ni iniciar sesión con las cuentas**: las diez quedan verificadas por el equipo. Pidió comprobar antes de presentar que el servicio esté activo y tener disponibles las cuentas de los perfiles. [Confirmación y pendientes](Confirmacion_presentacion_2026-12-10.md). Esta actualización no cambia el código aceptado ni acredita un ensayo o nuevas pruebas manuales.
+
+
+## Ampliación manual del 10/12 · mismo código entregado
+
+T1–T4 se ejecutaron de inicio a resultado con un grupo nuevo: A y B, dos pagos simulados de 350 MXN, horarios 16:10/17:10/23:10, sesión celebrada y cancelada, resultados 100 %/0 % y nota 70 para ambos, cierre por Coordinación, rechazo de B y constancia PDF de A. [Entradas, procedimiento, esperado, obtenido y archivos](../evidencias/recorrido_publicado_2026-12-10/README.md). Las filas anteriores conservan las fuentes y fechas de sus comprobaciones originales; esta ampliación acredita la repetición principal del código d36d62d.

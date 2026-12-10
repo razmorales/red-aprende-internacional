@@ -1,0 +1,92 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: administracion_mx
+    - text: Administración de Sede
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones"
+      - paragraph: Inscripciones
+      - radio "Sesiones" [checked]
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias"
+      - paragraph: Constancias
+      - radio "Usuarios y habilitaciones"
+      - paragraph: Usuarios y habilitaciones
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Sesiones" [level=1]:
+      - text: Sesiones
+      - link "Link to heading":
+        - /url: "#sesiones"
+    - paragraph: Consulta tus sesiones y su horario en la zona que te corresponde.
+    - paragraph: Grupo
+    - combobox "Grupo"
+    - button "Open":
+    - paragraph: Nombre de sesión
+    - textbox "Nombre de sesión":
+      - /placeholder: ""
+    - paragraph: Fecha de sede
+    - group "Fecha de sede":
+      - spinbutton "year, Fecha de sede": "2026"
+      - generic: /
+      - spinbutton "month, Fecha de sede": "12"
+      - generic: /
+      - spinbutton "day, Fecha de sede": "10"
+    - textbox
+    - button "Choose date":
+    - paragraph: Hora de sede
+    - group "Hora de sede":
+      - spinbutton "hora, Hora de sede": "16"
+      - generic: ":"
+      - spinbutton "minuto, Hora de sede": "10"
+    - paragraph: Enlace HTTPS
+    - textbox "Enlace HTTPS":
+      - /placeholder: ""
+    - button "Registrar sesión vinculada":
+      - paragraph: Registrar sesión vinculada
+    - paragraph: Zona del usuario
+    - combobox "Zona del usuario" [active]
+    - button "Open":
+    - heading "Demostración final · sesión principal" [level=3]:
+      - text: Demostración final · sesión principal
+      - link "Link to heading":
+        - /url: "#demostracion-final-sesion-principal"
+    - paragraph: PROGRAMADA
+    - paragraph: "Sede: 10/12/2026 16:10 CST"
+    - paragraph: "Usuario: 10/12/2026 23:10 CET"
+    - button "Cancelar sesión vinculada":
+      - paragraph: Cancelar sesión vinculada
+    - button "Marcar celebrada":
+      - paragraph: Marcar celebrada
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

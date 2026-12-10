@@ -1,0 +1,78 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: docente
+    - text: Docente
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones"
+      - paragraph: Inscripciones
+      - radio "Sesiones"
+      - paragraph: Sesiones
+      - radio "Académico" [checked]
+      - paragraph: Académico
+      - radio "Constancias"
+      - paragraph: Constancias
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Académico" [level=1]:
+      - text: Académico
+      - link "Link to heading":
+        - /url: "#academico"
+    - paragraph: Revisa la asistencia, la evaluación y el cierre de cada grupo.
+    - paragraph: Grupo
+    - combobox "Grupo"
+    - button "Open":
+    - paragraph: Estudiante
+    - combobox "Estudiante"
+    - button "Open":
+    - paragraph: "Asistencia: 100"
+    - paragraph: "Presentes: 1 / Celebradas aplicables: 1"
+    - paragraph: "Calificación: 70.0"
+    - alert:
+      - paragraph: Grupo sin cierre académico
+    - paragraph: Calificación final
+    - spinbutton "Calificación final"
+    - button "Decrement":
+    - button "Increment":
+    - paragraph: Motivo de corrección o solicitud
+    - textbox "Motivo de corrección o solicitud":
+      - /placeholder: ""
+    - button "Guardar calificación":
+      - paragraph: Guardar calificación
+    - checkbox "Presente · Demostración final · sesión principal" [checked]
+    - paragraph: Presente · Demostración final · sesión principal
+    - paragraph: Motivo de corrección o solicitud
+    - textbox "Motivo de corrección o solicitud":
+      - /placeholder: ""
+    - button "Guardar asistencia" [active]:
+      - paragraph: Guardar asistencia
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

@@ -52,3 +52,8 @@ El [recorrido público del 5/12](../evidencias/despliegue_2026-12-05/README.md),
 ## Confirmación posterior para presentar · FUE-013
 
 El 9/12 a las 23:23:04 Verónica confirmó que la aplicación abre la pantalla de acceso y que la etiqueta corresponde a `d36d62d`; autorizó presentar esa versión el 10/12 y mantuvo CP-007 cerrado. **No confirmó recibir el archivo privado ni iniciar sesión con las cuentas**: las diez quedan verificadas por el equipo. Pidió comprobar antes de presentar que el servicio esté activo y tener disponibles las cuentas de los perfiles. [Confirmación y pendientes](Confirmacion_presentacion_2026-12-10.md). Esta actualización no cambia el código aceptado ni acredita un ensayo o nuevas pruebas manuales.
+
+
+## Repetición manual del 10 de diciembre
+
+Se ejecutaron las cuatro tareas en un grupo nuevo del piloto publicado, con A y B, pago simulado de 350 MXN y versión d36d62d observada. A: 100 % y 70/100, constancia emitida; B: 0 % y 70/100, emisión rechazada. P-03 queda cerrado con [evidencia real y límites](../evidencias/recorrido_publicado_2026-12-10/README.md). No se repitieron manualmente concurrencia, revocación/relevo, correcciones ni reinicio. No cambia el código ni la aceptación del cliente.

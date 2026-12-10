@@ -1,0 +1,75 @@
+- iframe [active]:
+  - log:
+    - generic: 3 options available.
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: Estudiante A
+    - text: Estudiante
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones"
+      - paragraph: Inscripciones
+      - radio "Sesiones" [checked]
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias"
+      - paragraph: Constancias
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Sesiones" [level=1]:
+      - text: Sesiones
+      - link "Link to heading":
+        - /url: "#sesiones"
+    - paragraph: Consulta tus sesiones y su horario en la zona que te corresponde.
+    - paragraph: Grupo
+    - combobox "Grupo" [active]
+    - button "Open":
+    - paragraph: Zona del usuario
+    - combobox "Zona del usuario"
+    - button "Open":
+    - heading "Demostración final · sesión principal" [level=3]:
+      - text: Demostración final · sesión principal
+      - link "Link to heading":
+        - /url: "#demostracion-final-sesion-principal"
+    - paragraph: PROGRAMADA
+    - paragraph: "Sede: 10/12/2026 16:10 CST"
+    - paragraph: "Usuario: 10/12/2026 16:10 CST"
+    - link "Acceder a sesión":
+      - /url: https://example.org/rai/demostracion
+      - paragraph: Acceder a sesión
+    - heading "Demostración final · sesión cancelada" [level=3]:
+      - text: Demostración final · sesión cancelada
+      - link "Link to heading":
+        - /url: "#demostracion-final-sesion-cancelada"
+    - paragraph: CANCELADA
+    - paragraph: "Sede: 10/12/2026 16:20 CST"
+    - paragraph: "Usuario: 10/12/2026 16:20 CST"
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

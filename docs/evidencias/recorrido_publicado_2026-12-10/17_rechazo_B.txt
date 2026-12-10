@@ -1,0 +1,68 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: administracion_mx
+    - text: Administración de Sede
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones"
+      - paragraph: Inscripciones
+      - radio "Sesiones"
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias" [checked]
+      - paragraph: Constancias
+      - radio "Usuarios y habilitaciones"
+      - paragraph: Usuarios y habilitaciones
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Constancias" [level=1]:
+      - text: Constancias
+      - link "Link to heading":
+        - /url: "#constancias"
+    - paragraph: Consulta los requisitos y descarga tus constancias vigentes.
+    - paragraph: Grupo
+    - combobox "Grupo"
+    - button "Open":
+    - paragraph: Estudiante
+    - combobox "Estudiante"
+    - button "Open":
+    - paragraph: "Asistencia: 0"
+    - paragraph: "Presentes: 0 / Celebradas aplicables: 1"
+    - paragraph: "Calificación: 70.0"
+    - alert:
+      - paragraph: Asistencia inferior al mínimo
+    - button "Emitir constancia" [active]:
+      - paragraph: Emitir constancia
+    - alert:
+      - paragraph: Asistencia inferior al mínimo
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

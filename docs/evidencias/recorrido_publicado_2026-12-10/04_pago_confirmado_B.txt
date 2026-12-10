@@ -1,0 +1,75 @@
+- iframe [active]:
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: Estudiante B
+    - text: Estudiante
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones" [checked]
+      - paragraph: Inscripciones
+      - radio "Sesiones"
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias"
+      - paragraph: Constancias
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - img "Running...":
+    - button "Stop"
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main:
+    - heading "Inscripciones" [level=1]:
+      - text: Inscripciones
+      - link "Link to heading":
+        - /url: "#inscripciones"
+    - paragraph: Consulta tus solicitudes, el estado de tu reserva y tus pagos simulados.
+    - heading "Inscripción 94ca286f" [level=3]:
+      - text: Inscripción 94ca286f
+      - link "Link to heading":
+        - /url: "#inscripcion-94ca286f"
+    - paragraph: Demostración final · México · 10 dic
+    - paragraph: Confirmada
+    - paragraph: "Vence (UTC): 2026-12-10T22:32:58.923762+00:00"
+    - paragraph: "Pago simulado: 350.00 MXN"
+    - paragraph: "Intento: 8d9f695a-ffda-4a35-b4ef-2798bd04b2c0"
+    - paragraph: "Estado del pago: Aprobado"
+    - button "Simular aprobación" [active]:
+      - paragraph: Simular aprobación
+    - button "Simular rechazo":
+      - paragraph: Simular rechazo
+    - heading "Inscripción 0f1021d0" [level=3]:
+      - text: Inscripción 0f1021d0
+      - link "Link to heading":
+        - /url: "#inscripcion-0f1021d0"
+    - paragraph: Ciudad de México · Grupo 01
+    - paragraph: Confirmada
+    - paragraph: "Vence (UTC): 2026-12-05T09:15:49.384883+00:00"
+    - paragraph: "Pago simulado: 350.00 MXN"
+    - paragraph: "Intento: 7d090c54-9325-431f-b651-1c98cba275b5"
+    - paragraph: "Estado del pago: Aprobado"
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

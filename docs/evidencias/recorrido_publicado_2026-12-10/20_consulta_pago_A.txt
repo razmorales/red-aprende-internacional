@@ -1,0 +1,80 @@
+- iframe [active]:
+  - log
+  - log
+  - link "Skip to main content":
+    - /url: "#stMain"
+  - region "Sidebar":
+    - strong: Estudiante A
+    - text: Estudiante
+    - button "Cerrar sesión":
+      - paragraph: Cerrar sesión
+    - heading "RAI" [level=1]
+    - paragraph: Red Aprende Internacional
+    - separator
+    - paragraph: Menú de navegación
+    - radiogroup "Menú de navegación":
+      - radio "Inicio"
+      - paragraph: Inicio
+      - radio "Cursos"
+      - paragraph: Cursos
+      - radio "Grupos"
+      - paragraph: Grupos
+      - radio "Inscripciones" [checked]
+      - paragraph: Inscripciones
+      - radio "Sesiones"
+      - paragraph: Sesiones
+      - radio "Académico"
+      - paragraph: Académico
+      - radio "Constancias"
+      - paragraph: Constancias
+    - separator
+    - paragraph: México · Colombia · España
+    - paragraph: Demostración con pagos simulados
+  - banner:
+    - img "Running...":
+    - button "Stop"
+    - button "Share":
+      - generic: Share
+    - button "favorite"
+    - button "edit"
+    - button "source"
+    - button "Main menu":
+  - main [active]:
+    - heading "Inscripciones" [level=1]:
+      - text: Inscripciones
+      - link "Link to heading":
+        - /url: "#inscripciones"
+    - paragraph: Consulta tus solicitudes, el estado de tu reserva y tus pagos simulados.
+    - heading "Inscripción 16c126fa" [level=3]:
+      - text: Inscripción 16c126fa
+      - link "Link to heading":
+        - /url: "#inscripcion-16c126fa"
+    - paragraph: Demostración final · México · 10 dic
+    - paragraph: Confirmada
+    - paragraph: "Vence (UTC): 2026-12-10T22:30:55.955710+00:00"
+    - paragraph: "Pago simulado: 350.00 MXN"
+    - paragraph: "Intento: a23edc71-0846-4e3d-9b08-1a46bffb1d0c"
+    - paragraph: "Estado del pago: Aprobado"
+    - paragraph: Estudiante
+    - combobox "Estudiante"
+    - button "Open":
+    - paragraph: "Asistencia: 100"
+    - paragraph: "Presentes: 1 / Celebradas aplicables: 1"
+    - paragraph: "Calificación: 70.0"
+    - heading "Constancia vigente" [level=3]:
+      - text: Constancia vigente
+      - link "Link to heading":
+        - /url: "#constancia-vigente"
+    - paragraph: Estudiante A
+    - paragraph: Programa de formación internacional
+    - paragraph: Demostración final · México · 10 dic
+    - paragraph: Emitida el 10/12/2026
+    - paragraph: "Folio: c7d858eb-7f72-4e1f-ad43-e6a7da085f9c"
+    - button "Descargar constancia":
+      - paragraph: Descargar constancia
+    - generic "Información del piloto":
+      - generic: keyboard_arrow_right
+      - paragraph: Información del piloto
+- button "Manage app":
+  - text: Manage app
+- iframe

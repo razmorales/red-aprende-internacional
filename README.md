@@ -13,7 +13,7 @@ Desarrollamos una aplicación web para organizar cursos, inscripciones, pagos si
 | Prototipo: cuatro recorridos | [Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) |
 | Entrega final completa | [PDF público de la tercera etapa](entregas/03_entregar_y_demostrar/502_B_3.pdf) |
 | Requisitos vigentes | [SRS 1.4 y aceptación de la versión](docs/validacion/SRS_1_4_Cierre.md) |
-| Estado, evidencias y pendientes | [Corte del 9 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
+| Estado, evidencias y pendientes | [Estado actualizado del 10 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
 | Instalación y uso | [Guía de ejecución](docs/usuario/EJECUCION.md) |
 | Diapositivas sin internet | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
 | Documentación e informes individuales | [Índice de documentación](docs/README.md) |
@@ -76,3 +76,8 @@ Usamos Python 3.12, Streamlit y PostgreSQL para el piloto publicado; SQLite qued
 Seguimos el modelo en espiral de Boehm. Las cinco métricas son tiempo de respuesta, tiempo de corrección de fallos de seguridad, defectos abiertos por gravedad, porcentaje de pruebas aprobadas y satisfacción de la clienta. Sus alcances y evidencias se consultan en el [estado de calidad](docs/validacion/ESTADO_ACTUAL.md).
 
 Se utilizó ChatGPT (OpenAI) como apoyo en entrevistas, documentación, código, pruebas y organización de evidencias. El equipo revisa el contenido y asume la responsabilidad de la versión entregada. Las copias públicas omiten la firma manuscrita; el PDF académico privado lleva la firma del líder.
+
+
+### Demostración actualizada del 10 de diciembre
+
+[Recorrido manual nuevo y capturas](docs/evidencias/recorrido_publicado_2026-12-10/README.md): cuatro tareas completas sobre d36d62d, mismo grupo con A y B, pago simulado de 350 MXN y constancia real descargada. [Diapositivas sin conexión](entregas/03_entregar_y_demostrar/presentacion/502_B_3_Diapositivas.pdf). Se mantienen los límites y las excepciones aisladas documentadas.
