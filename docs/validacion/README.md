@@ -7,6 +7,7 @@ La versión de código aceptada es `entrega-final-2026-12-09`, commit `d36d62d`.
 | Estado de la entrega y resultados | [Estado actual](ESTADO_ACTUAL.md) |
 | Requisitos y reglas | [SRS 1.4](SRS_1_4_Cierre.md) |
 | Aceptación del piloto y cierre de CP-007 | [Minuta del 9/12](Minuta_2026-12-09.md), [respuesta íntegra FUE-012](Respuesta_Veronica_2026-12-09.txt) |
+| Confirmación para presentar y recepción aún pendiente | [FUE-013 y acciones](Confirmacion_presentacion_2026-12-10.md), [respuesta íntegra](Respuesta_Veronica_2026-12-09_2323.txt) |
 | Pruebas contra requisitos | [Cobertura de aceptación](Cobertura_aceptacion_final.md) |
 | Limitaciones y acciones de entrega | [Pendientes e impacto](Pendientes_e_impacto_final.md) |
 | Organización y escritura | [Revisión editorial del 9/12](Revision_editorial_2026-12-09.md) |

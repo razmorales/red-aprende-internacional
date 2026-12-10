@@ -47,3 +47,8 @@ Raziel envió el expediente por Slack el 9/12 a las 12:51:33; Verónica lo acept
 ## Antecedentes
 
 El [recorrido público del 5/12](../evidencias/despliegue_2026-12-05/README.md), las 143/144 pruebas de cortes anteriores y los informes de integrantes se conservan con sus fechas. Las propuestas de habilitación y diseño descritas como pendientes en esos antecedentes quedaron resueltas por FUE-011 y la implementación del PR #11. No sustituyen este corte.
+
+
+## Confirmación posterior para presentar · FUE-013
+
+El 9/12 a las 23:23:04 Verónica confirmó que la aplicación abre la pantalla de acceso y que la etiqueta corresponde a `d36d62d`; autorizó presentar esa versión el 10/12 y mantuvo CP-007 cerrado. **No confirmó recibir el archivo privado ni iniciar sesión con las cuentas**: las diez quedan verificadas por el equipo. Pidió comprobar antes de presentar que el servicio esté activo y tener disponibles las cuentas de los perfiles. [Confirmación y pendientes](Confirmacion_presentacion_2026-12-10.md). Esta actualización no cambia el código aceptado ni acredita un ensayo o nuevas pruebas manuales.

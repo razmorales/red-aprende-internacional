@@ -33,3 +33,8 @@ La [cobertura final](../../docs/validacion/Cobertura_aceptacion_final.md) distin
 ## Expediente final
 
 [PDF completo de la entrega, copia pública sin firma](502_B_3.pdf). [SRS 1.4](../../docs/validacion/SRS_1_4_Cierre.md), [minuta de aceptación del 9/12](../../docs/validacion/Minuta_2026-12-09.md), [antecedente del 8/12](../../docs/validacion/Minuta_2026-12-08.md) y [evidencias del corte](../../docs/evidencias/cierre_2026-12-09/README.md). La aceptación cubre el piloto etiquetado, los pagos simulados y las limitaciones de alojamiento acordadas.
+
+
+## Confirmación previa a la exposición
+
+La [respuesta FUE-013](../../docs/validacion/Confirmacion_presentacion_2026-12-10.md) autoriza presentar el piloto d36d62d el 10/12 y mantiene CP-007 cerrado. Solo confirma pantalla de acceso y etiqueta; recepción y acceso de la clienta siguen pendientes. El equipo debe comprobar antes de exponer que el servicio esté activo y tener las cuentas privadas disponibles.

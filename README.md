@@ -39,6 +39,8 @@ Como antecedente, la adaptación a PostgreSQL del [PR #9](https://github.com/raz
 
 También se completaron [las cuatro tareas por interfaz en el piloto publicado](docs/evidencias/despliegue_2026-12-05/README.md): dos participantes, pagos ficticios, horarios, cancelación, registro y cierre, emisión y rechazo. Se descargó el PDF de la constancia y se comprobó que el folio, la inscripción, el importe y la moneda persisten después de reiniciar Streamlit. La evidencia conserva sus fechas y entornos; Verónica aceptó el expediente y las pruebas aisladas de revocación y relevo en FUE-012.
 
+Verónica ratificó a las 23:23 del 9/12 que puede presentarse esa versión y que CP-007 permanece cerrado. Confirmó la pantalla de acceso y la etiqueta; la recepción del archivo privado y su inicio de sesión siguen pendientes. [Confirmación FUE-013 y preparación](docs/validacion/Confirmacion_presentacion_2026-12-10.md).
+
 ## Organización del repositorio
 
 ```text

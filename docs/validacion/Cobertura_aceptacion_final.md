@@ -35,3 +35,8 @@ Evidencia del corte: [resumen de CI](../evidencias/cierre_2026-12-09/ci/summary.
 | Conformidad obtenida | Verónica aceptó la versión etiquetada y cerró CP-007; aceptó también la evidencia aislada de revocación y relevo. | No queda pendiente otra confirmación sobre este piloto; se mantienen pagos simulados y límites de alojamiento. Fuente: FUE-012 y minuta del 9/12. |
 
 El estado técnico conforme se refiere al entorno y evidencia citados. La aceptación de negocio quedó confirmada por Verónica, no deducida de un resultado automatizado. [Aceptación original](https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796843032090519).
+
+
+## Confirmación posterior para presentar · FUE-013
+
+El 9/12 a las 23:23:04 Verónica confirmó que la aplicación abre la pantalla de acceso y que la etiqueta corresponde a `d36d62d`; autorizó presentar esa versión el 10/12 y mantuvo CP-007 cerrado. **No confirmó recibir el archivo privado ni iniciar sesión con las cuentas**: las diez quedan verificadas por el equipo. Pidió comprobar antes de presentar que el servicio esté activo y tener disponibles las cuentas de los perfiles. [Confirmación y pendientes](Confirmacion_presentacion_2026-12-10.md). Esta actualización no cambia el código aceptado ni acredita un ensayo o nuevas pruebas manuales.

@@ -1,0 +1,13 @@
+Fuente: FUE-013 · Slack #general · mensaje 1796880184.280969
+Fecha: 9 de diciembre de 2026, 23:23:04 CST (Ciudad de México)
+Cuenta emisora: Mario A Moreno Rocha, en el papel de Verónica Castillo
+Enlace: https://502-b-3-k3h8956.slack.com/archives/C0C0WDPV58T/p1796880184280969
+
+Hola, equipo.
+
+Confirmo que la aplicación publicada abre la pantalla de inicio de sesión y que la etiqueta de entrega corresponde al commit `d36d62d`. *Pueden presentar mañana esa versión del piloto. CP-007 queda cerrado.*
+
+La recepción del archivo privado y el inicio de sesión con las cuentas quedan pendientes de mi confirmación. Las diez cuentas que mencionan quedan registradas como verificadas por el equipo. Para la presentación, comprueben con antelación que la aplicación esté activa y tengan listas las cuentas de los perfiles que usarán en el recorrido.
+
+Saludos,
+Verónica Castillo

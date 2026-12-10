@@ -89,3 +89,8 @@ Errores y límites conocidos: la interfaz del alojamiento gratuito puede tardar 
 | CA-DIC-06 | Reinicio de Streamlit y nueva consulta | Mismos identificadores y datos confirmados en PostgreSQL; versión visible y sin credenciales en documentos públicos. |
 
 La matriz de pruebas de aceptación del PDF final vincula estos criterios con las ejecuciones. No se presenta una ejecución de laboratorio como una demostración simultánea en la página publicada.
+
+
+## Confirmación posterior para presentar · FUE-013
+
+El 9/12 a las 23:23:04 Verónica confirmó que la aplicación abre la pantalla de acceso y que la etiqueta corresponde a `d36d62d`; autorizó presentar esa versión el 10/12 y mantuvo CP-007 cerrado. **No confirmó recibir el archivo privado ni iniciar sesión con las cuentas**: las diez quedan verificadas por el equipo. Pidió comprobar antes de presentar que el servicio esté activo y tener disponibles las cuentas de los perfiles. [Confirmación y pendientes](Confirmacion_presentacion_2026-12-10.md). Esta actualización no cambia el código aceptado ni acredita un ensayo o nuevas pruebas manuales.
