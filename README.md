@@ -9,7 +9,8 @@ Piloto web de gestión de capacitación para Ciudad de México, Bogotá y Madrid
 | Las tres entregas y sus documentos | [Índice de entregas](entregas/README.md) |
 | Aplicación publicada para el piloto | [Abrir Red Aprende Internacional](https://red-aprende-internacional-3bp8eub5w7ldjecb8duslw.streamlit.app/) |
 | Prototipo: cuatro recorridos | [Figma](https://www.figma.com/proto/tUi9McwlIkP7Bf9GTXhFOg/Red-Aprende-Internacional---Equipo-III?node-id=35-458) |
-| SRS y documento compartido | [Documento de trabajo](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit) |
+| Entrega final completa | [PDF público de la tercera etapa](entregas/03_entregar_y_demostrar/502_B_3.pdf) |
+| Requisitos vigentes | [SRS 1.4 y aceptación de la versión](docs/validacion/SRS_1_4_Cierre.md) |
 | Estado, evidencias y pendientes | [Corte del 9 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
 | Instalación y uso | [Guía de ejecución](docs/usuario/EJECUCION.md) |
 | Diapositivas sin internet y guion | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
@@ -32,7 +33,7 @@ La publicación de cursos, la apertura de grupos y las cuentas ficticias son pre
 
 **Verónica aceptó el piloto y cerró CP-007 el 9 de diciembre de 2026 a las 13:03:52.** La conformidad corresponde a `entrega-final-2026-12-09`, commit `d36d62d`, con pagos simulados y límites de alojamiento acordados. [Aceptación y minuta](docs/validacion/Minuta_2026-12-09.md). El corte aprobó 148 pruebas PostgreSQL y 147 ejecutadas en SQLite. La [validación vigente](docs/validacion/ESTADO_ACTUAL.md) conserva los entornos, las limitaciones y las acciones de entrega.
 
-La adaptación a PostgreSQL del [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9) quedó integrada en `develop` y `main` el 5 de diciembre, conservando los commits de Fabián. El laboratorio aprobó **144 pruebas PostgreSQL**, ocho escenarios, dos cargas y una restauración. La referencia SQLite aprobó 143 pruebas y omitió cinco exclusivas de PostgreSQL. Son ejecuciones distintas y **no se suman**.
+Como antecedente, la adaptación a PostgreSQL del [PR #9](https://github.com/razmorales/red-aprende-internacional/pull/9) se integró el 5 de diciembre con 144 pruebas PostgreSQL y 143 pruebas SQLite ejecutadas. El cierre vigente del 9 de diciembre registró 148 y 147, respectivamente. Son ejecuciones de versiones distintas; **no se suman** ni se presentan los resultados anteriores como actuales.
 
 También se completaron [las cuatro tareas por interfaz en el piloto publicado](docs/evidencias/despliegue_2026-12-05/README.md): dos participantes, pagos ficticios, horarios, cancelación, registro y cierre, emisión y rechazo. Se descargó el PDF de la constancia y se comprobó que el folio, la inscripción, el importe y la moneda persisten después de reiniciar Streamlit. La evidencia conserva sus fechas y entornos; Verónica aceptó el expediente y las pruebas aisladas de revocación y relevo en FUE-012.
 
@@ -50,6 +51,8 @@ docs/              Guías, alcance, validación y antecedentes
 ```
 
 Los documentos anteriores conservan su ruta para no romper enlaces enviados a la clienta. El índice distingue los cortes históricos del estado actual. Las bases, contraseñas, secretos, respaldos y entornos locales no se publican.
+
+Para localizar cada recurso: [módulos](app/README.md), [pruebas](tests/README.md), [ejemplos de ejecución](examples/README.md), [evidencias por corte](docs/evidencias/README.md) y [validación vigente](docs/validacion/README.md). El [documento anterior de Drive](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit) se conserva como antecedente de trabajo; el PDF de esta entrega y el SRS 1.4 son las referencias actuales.
 
 ## Ejecutar y colaborar
 

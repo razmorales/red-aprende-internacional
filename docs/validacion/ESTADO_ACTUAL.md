@@ -42,7 +42,7 @@ El expediente final incluye las diapositivas, la respuesta íntegra, pruebas vin
 
 La [tabla de cobertura y estado](Cobertura_aceptacion_final.md) distingue criterios comprobados, fallidos y sin probar, con entorno y evidencia. El [registro de pendientes e impacto](Pendientes_e_impacto_final.md) identifica proceso afectado, consecuencia para la clienta y acción. Ambos están integrados en el PDF final; no ocultan las verificaciones manuales que faltan sobre la versión publicada.
 
-Raziel envió el expediente por Slack el 9/12 a las 12:51:33; Verónica lo aceptó a las 13:03:52. No se necesita otra confirmación sobre esta versión. Acciones de entrega aún por confirmar: recepción privada de cuentas, ensayo cronometrado y entrega académica. No se han enviado mensajes automáticamente ni se han publicado credenciales.
+Raziel envió el expediente por Slack el 9/12 a las 12:51:33; Verónica lo aceptó a las 13:03:52. No se necesita otra confirmación sobre esta versión. Las diez cuentas se comprobaron y Raziel las envió por mensaje directo a las 15:03; falta el acuse de recepción. También quedan por confirmar el ensayo cronometrado y la entrega académica. Las credenciales no forman parte del repositorio ni del expediente público.
 
 ## Antecedentes
 

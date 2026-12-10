@@ -58,4 +58,4 @@ Reiniciar Streamlit borra su memoria de trabajo; puede ser necesario volver a in
 
 ## Consultar la versión y el estado de una constancia
 
-Después de entrar, abrir «Información del piloto» al pie de la página. El identificador de cuarenta caracteres corresponde a la copia ejecutada. Contrastar ese valor con la versión registrada en el informe. En Constancias, elegir el grupo y consultar el folio vigente; descargar vuelve a validar identidad, vigencia y criterios académicos. El diseño fue aceptado por Verónica el 8 de diciembre; eso no equivale a aceptación final del piloto.
+Después de entrar, abrir «Información del piloto» al pie de la página. El identificador de cuarenta caracteres corresponde a la copia ejecutada. Contrastar ese valor con la versión registrada en el informe. En Constancias, elegir el grupo y consultar el folio vigente; descargar vuelve a validar identidad, vigencia y criterios académicos. Verónica aceptó el diseño el 8 de diciembre y el piloto d36d62d el día 9; el alcance de ambas decisiones se registra en la [minuta de aceptación](../validacion/Minuta_2026-12-09.md).

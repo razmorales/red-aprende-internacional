@@ -1,3 +1,5 @@
+> **Antecedente de integración.** Estas instrucciones describen la aportación individual de noviembre. Para ejecutar el piloto integrado y autenticado, usar la [guía vigente](usuario/EJECUCION.md) y el [estado actual](validacion/ESTADO_ACTUAL.md).
+
 # Interfaces, horarios y sesiones — entrega individual
 Rama solicitada: `feature/interfaces-gaytan`. Base de revisión: `develop`. Copia reconstruida de los dos ZIP disponibles; no es exportación exacta del último commit local. No reemplazar archivos de compañeros ni publicar bases SQLite, secretos o capturas con identificadores innecesarios.
 

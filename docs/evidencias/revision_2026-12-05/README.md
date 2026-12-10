@@ -20,4 +20,4 @@ La revisión fue de consulta, sin modificar inscripciones ni registros académic
 
 ## Organización y enlaces
 
-Se revisaron nueve documentos de navegación y 75 enlaces a rutas locales: ninguno roto. Las rutas originales de PDFs e informes se conservaron para no romper referencias previas. Las credenciales y la conexión privada no se incluyeron en los archivos.
+Se revisaron nueve documentos de navegación y 75 enlaces a rutas locales: ninguno roto. Las rutas originales de archivos PDF e informes se conservaron para no romper referencias previas. Las credenciales y la conexión privada no se incluyeron en los archivos.
