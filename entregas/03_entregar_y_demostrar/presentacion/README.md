@@ -42,3 +42,6 @@ Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de eviden
 La versión anterior de diez páginas fue sustituida por dieciocho. Se recuperaron las tarjetas redondeadas y los colores de la plantilla de referencia; cada paso tiene una captura principal separada del texto. No se añaden tareas ni pruebas nuevas: se conservan los cuatro recorridos y las fechas y entornos de la evidencia. Raziel aprobó la vista previa y el diseño quedó guardado en Canva. Las notas personales del expositor permanecen fuera de GitHub.
 
 El número de páginas no amplía el límite de diez minutos. La pauta sigue siendo 9:30 y necesita un ensayo real. Las capturas del 5/12, las consultas del 9/12 y las pruebas aisladas se identifican sin afirmar una nueva ejecución integral del despliegue final.
+
+
+Ajuste visual posterior del 10/12: se ensancharon las capturas verticales y se ampliaron los recortes para conservar completos los botones de inscripción, sesiones, registros académicos y descarga. Las diapositivas mantienen sus dimensiones y numeración. No se modifican datos, reglas ni resultados.
