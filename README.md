@@ -15,7 +15,7 @@ Desarrollamos una aplicación web para organizar cursos, inscripciones, pagos si
 | Requisitos vigentes | [SRS 1.4 y aceptación de la versión](docs/validacion/SRS_1_4_Cierre.md) |
 | Estado, evidencias y pendientes | [Corte del 9 de diciembre](docs/validacion/ESTADO_ACTUAL.md) |
 | Instalación y uso | [Guía de ejecución](docs/usuario/EJECUCION.md) |
-| Diapositivas sin internet y guion | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
+| Diapositivas sin internet | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
 | Documentación e informes individuales | [Índice de documentación](docs/README.md) |
 
 ## Alcance del proyecto

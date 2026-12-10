@@ -5,7 +5,6 @@ Diseño base aprobado por Raziel el **5 de diciembre de 2026**. PDF actualizado 
 ## Archivos
 
 - [Diapositivas en PDF para presentar sin internet](502_B_3_Diapositivas.pdf).
-- [Guion de Raziel, con tiempos y advertencias de uso](GUION_RAZIEL.md).
 - [Vista previa de las diez páginas](Vista_previa.png).
 - [Diseño editable en Canva](https://www.canva.com/design/DAHc2Qslu6M/58NYRsCLxj4GJxx8gAgDqQ/edit) — requiere acceso a la cuenta titular.
 

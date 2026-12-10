@@ -1,6 +1,6 @@
-# Guion de demostración · cuatro tareas
+# Escenarios de demostración · cuatro tareas
 
-La presentación vigente y su explicación por página se encuentran en el [guion de Raziel](presentacion/GUION_RAZIEL.md). El [índice de presentación](presentacion/README.md) contiene el PDF para usar sin internet, la vista previa y el diseño de Canva.
+El [índice de presentación](presentacion/README.md) contiene el PDF para usar sin internet, la vista previa y el diseño de Canva. Este documento resume los escenarios verificables del producto; las notas personales del expositor se conservan fuera del repositorio.
 
 Son diez diapositivas y cuatro tareas: inscripción y pago, sesiones, registro y cierre académico, y constancias. La duración prevista es 9:30; el ensayo real con cronómetro sigue pendiente.
 
