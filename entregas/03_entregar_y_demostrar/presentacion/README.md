@@ -35,3 +35,8 @@ Duración prevista: 9:30, pendiente de ensayo cronometrado. Las cuatro tareas se
 - Escudo institucional proporcionado por el equipo en la portada de referencia. El resto de las imágenes muestra la aplicación o elementos gráficos de la plantilla; no se atribuyen fotografías de terceros al equipo.
 
 Se utilizó ChatGPT (OpenAI) para apoyar la selección y organización de evidencias, la redacción del guion, la adaptación de la plantilla y la comprobación del PDF. Raziel aprobó también la vista previa actualizada; los cambios quedaron guardados en Canva. Verónica aceptó el piloto el 9 de diciembre; el diseño de constancia había sido aceptado el día 8.
+
+
+## Mejora visual del 10 de diciembre
+
+Raziel aprobó la ampliación de las diapositivas 3–8. Se separaron las capturas de grupo, reserva y confirmación; configuración y consulta horaria; celebración y cancelación; registro de ambos participantes y estado posterior al cierre; emisión/rechazo y PDF descargado. Se retiraron los elementos que tapaban las capturas. Se mantienen diez diapositivas y las fechas/entornos de las evidencias: no se presenta esta mejora como nuevas pruebas del producto. El diseño se guardó en Canva tras aprobar la vista previa. Las notas personales del expositor siguen fuera del repositorio.
