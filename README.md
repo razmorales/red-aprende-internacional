@@ -1,8 +1,10 @@
 # Red Aprende Internacional
 
-Piloto web de gestión de capacitación para Ciudad de México, Bogotá y Madrid. Universidad Tecnológica de la Mixteca · Ingeniería de Software · **502-B, equipo III**.
+**Universidad Tecnológica de la Mixteca · Ingeniería de Software · Grupo 502-B · Equipo III**
 
-## Empezar aquí
+Desarrollamos una aplicación web para organizar cursos, inscripciones, pagos simulados, sesiones y constancias en Ciudad de México, Bogotá y Madrid. El piloto permite seguir a un participante desde su inscripción hasta la decisión sobre su constancia, con permisos y reglas acordados con la clienta, Verónica Castillo.
+
+## Acceso a la entrega
 
 | Consultar | Acceso |
 |---|---|
@@ -16,7 +18,7 @@ Piloto web de gestión de capacitación para Ciudad de México, Bogotá y Madrid
 | Diapositivas sin internet y guion | [Presentación de las cuatro tareas](entregas/03_entregar_y_demostrar/presentacion/README.md) |
 | Documentación e informes individuales | [Índice de documentación](docs/README.md) |
 
-## Qué hace el piloto
+## Alcance del proyecto
 
 | Tarea seleccionada | Recorrido completo |
 |---|---|
@@ -29,7 +31,7 @@ La publicación de cursos, la apertura de grupos y las cuentas ficticias son pre
 
 [PDF completo de la entrega final, copia pública sin firma](entregas/03_entregar_y_demostrar/502_B_3.pdf).
 
-## Estado comprobado
+## Versión aceptada y pruebas
 
 **Verónica aceptó el piloto y cerró CP-007 el 9 de diciembre de 2026 a las 13:03:52.** La conformidad corresponde a `entrega-final-2026-12-09`, commit `d36d62d`, con pagos simulados y límites de alojamiento acordados. [Aceptación y minuta](docs/validacion/Minuta_2026-12-09.md). El corte aprobó 148 pruebas PostgreSQL y 147 ejecutadas en SQLite. La [validación vigente](docs/validacion/ESTADO_ACTUAL.md) conserva los entornos, las limitaciones y las acciones de entrega.
 
@@ -37,7 +39,7 @@ Como antecedente, la adaptación a PostgreSQL del [PR #9](https://github.com/raz
 
 También se completaron [las cuatro tareas por interfaz en el piloto publicado](docs/evidencias/despliegue_2026-12-05/README.md): dos participantes, pagos ficticios, horarios, cancelación, registro y cierre, emisión y rechazo. Se descargó el PDF de la constancia y se comprobó que el folio, la inscripción, el importe y la moneda persisten después de reiniciar Streamlit. La evidencia conserva sus fechas y entornos; Verónica aceptó el expediente y las pruebas aisladas de revocación y relevo en FUE-012.
 
-## Estructura
+## Organización del repositorio
 
 ```text
 entregas/          Tres etapas, documentos y estado de cada entrega
@@ -54,7 +56,7 @@ Los documentos anteriores conservan su ruta para no romper enlaces enviados a la
 
 Para localizar cada recurso: [módulos](app/README.md), [pruebas](tests/README.md), [ejemplos de ejecución](examples/README.md), [evidencias por corte](docs/evidencias/README.md) y [validación vigente](docs/validacion/README.md). El [documento anterior de Drive](https://docs.google.com/document/d/1GEitF_KFj9-gHPolN_PtgmkuqZyHBR3T0ByCuYxL9qg/edit) se conserva como antecedente de trabajo; el PDF de esta entrega y el SRS 1.4 son las referencias actuales.
 
-## Ejecutar y colaborar
+## Ejecución y colaboración
 
 Usamos Python 3.12, Streamlit y PostgreSQL para el piloto publicado; SQLite queda disponible para desarrollo local. Sigue la [guía de ejecución](docs/usuario/EJECUCION.md). Para contribuir, revisa [CONTRIBUTING.md](CONTRIBUTING.md).
 

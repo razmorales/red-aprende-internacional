@@ -28,6 +28,8 @@ Las correcciones editoriales de las copias históricas no cambian fechas, requis
 
 ## Comprobaciones de cierre
 
+Se mejoró la presentación académica del expediente: portada con el escudo institucional, índice interactivo separado por contenido y anexos, jerarquía de títulos, tipografía uniforme, tablas con encabezados destacados y un solo sistema de numeración. La revisión conserva los nombres completos, la firma privada, la declaración de IA y las evidencias del alcance aceptado.
+
 Se revisaron los enlaces relativos del repositorio y los destinos internos del PDF final; los encabezados y marcadores permiten navegar entre secciones. La copia pública omite la firma manuscrita y las contraseñas; el PDF privado conserva la firma del líder. Las diez diapositivas mantienen la aceptación del piloto, CP-007 cerrado y los resultados de 148 pruebas PostgreSQL.
 
 La revisión se realizó con apoyo de ChatGPT (OpenAI). El guion sigue pendiente de ensayo real con cronómetro por Raziel; la entrega privada de cuentas ya se realizó y su recepción continúa por confirmar.
