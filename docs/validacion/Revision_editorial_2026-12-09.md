@@ -33,3 +33,6 @@ Se mejoró la presentación académica del expediente: portada con el escudo ins
 Se revisaron los enlaces relativos del repositorio y los destinos internos del PDF final; los encabezados y marcadores permiten navegar entre secciones. La copia pública omite la firma manuscrita y las contraseñas; el PDF privado conserva la firma del líder. Las diez diapositivas mantienen la aceptación del piloto, CP-007 cerrado y los resultados de 148 pruebas PostgreSQL.
 
 La revisión se realizó con apoyo de ChatGPT (OpenAI). El guion sigue pendiente de ensayo real con cronómetro por Raziel; la entrega privada de cuentas ya se realizó y su recepción continúa por confirmar.
+
+
+Actualización del 10/12: el corte de diez diapositivas descrito arriba es histórico. La presentación vigente tiene dieciocho páginas, una captura principal por paso y el diseño aprobado por Raziel. Se conserva el mismo código aceptado y el expediente distingue las fechas de evidencia.
